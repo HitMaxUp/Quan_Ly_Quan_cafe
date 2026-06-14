@@ -1,12 +1,15 @@
 package com.brewmaster.client.controller;
 
 import com.brewmaster.client.service.AuthClientException;
+import com.brewmaster.client.service.ClientSession;
 import com.brewmaster.client.service.PaymentClientService;
 import com.brewmaster.client.util.LogoutSupport;
 import com.brewmaster.client.util.UiFormatters;
 import com.brewmaster.shared.dto.response.PaymentResponse;
 import com.brewmaster.shared.enums.PaymentMethod;
 import com.brewmaster.shared.enums.PaymentStatus;
+import com.brewmaster.shared.enums.Permission;
+import com.brewmaster.shared.enums.Role;
 import javafx.collections.FXCollections;
 import javafx.collections.ObservableList;
 import javafx.concurrent.Task;
@@ -32,7 +35,25 @@ public class PaymentController {
     private Label messageLabel;
 
     @FXML
+    private Label pageTitleLabel;
+
+    @FXML
+    private Label screenSubtitleLabel;
+
+    @FXML
     private Button refreshHistoryButton;
+
+    @FXML
+    private Button dashboardNavButton;
+
+    @FXML
+    private Button menuNavButton;
+
+    @FXML
+    private Button employeeNavButton;
+
+    @FXML
+    private Button csvNavButton;
 
     @FXML
     private TableView<PaymentResponse> historyTable;
@@ -60,6 +81,7 @@ public class PaymentController {
 
     @FXML
     private void initialize() {
+        applyRoleNavigation();
         paymentIdColumn.setCellValueFactory(new PropertyValueFactory<>("paymentCode"));
         orderIdColumn.setCellValueFactory(new PropertyValueFactory<>("orderCode"));
         methodColumn.setCellValueFactory(new PropertyValueFactory<>("paymentMethod"));
@@ -149,6 +171,28 @@ public class PaymentController {
 
     private void setBusy(boolean busy) {
         refreshHistoryButton.setDisable(busy);
+    }
+
+    private void applyRoleNavigation() {
+        boolean staff = ClientSession.getCurrentUser() != null
+                && ClientSession.getCurrentUser().getRole() == Role.STAFF;
+        if (staff) {
+            pageTitleLabel.setText("Lịch sử bán hàng trong ca");
+            screenSubtitleLabel.setText("Ca làm việc");
+        }
+        setNavVisible(dashboardNavButton, ClientSession.hasPermission(Permission.DASHBOARD_VIEW.name()));
+        setNavVisible(menuNavButton, ClientSession.hasPermission(Permission.MENU_MANAGE.name()));
+        setNavVisible(employeeNavButton, ClientSession.hasPermission(Permission.EMPLOYEE_MANAGE.name()));
+        setNavVisible(csvNavButton, ClientSession.hasPermission(Permission.CSV_IMPORT.name())
+                || ClientSession.hasPermission(Permission.CSV_EXPORT.name()));
+    }
+
+    private static void setNavVisible(Button button, boolean visible) {
+        if (button == null) {
+            return;
+        }
+        button.setVisible(visible);
+        button.setManaged(visible);
     }
 
     private void showError(String message) {

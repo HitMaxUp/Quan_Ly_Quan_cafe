@@ -21,31 +21,29 @@
                 <Insets top="28.0" right="20.0" bottom="28.0" left="20.0"/>
             </padding>
             <Label text="BrewMaster" styleClass="sidebar-title"/>
-            <Label text="Doanh thu" styleClass="sidebar-subtitle"/>
-            <Button text="Tổng quan" onAction="#openDashboardScreen" styleClass="secondary-button"/>
+            <Label fx:id="screenSubtitleLabel" text="Hóa đơn" styleClass="sidebar-subtitle"/>
+            <Button fx:id="dashboardNavButton" text="Tổng quan" onAction="#openDashboardScreen" styleClass="secondary-button"/>
             <Button text="POS" onAction="#openPosScreen" styleClass="secondary-button"/>
-            <Button text="Doanh thu" onAction="#openPaymentScreen" styleClass="secondary-button active-sidebar-button"/>
-            <Button text="Thực đơn" onAction="#openMenuScreen" styleClass="secondary-button"/>
-            <Button text="Bàn" onAction="#openTableScreen" styleClass="secondary-button"/>
-            <Button text="Kho" onAction="#openInventoryScreen" styleClass="secondary-button"/>
-            <Button text="Nhân viên" onAction="#openEmployeeScreen" styleClass="secondary-button"/>
-            <Button text="CSV" onAction="#openCsvScreen" styleClass="secondary-button"/>
+            <Button text="Hóa đơn" onAction="#openPaymentScreen" styleClass="secondary-button active-sidebar-button"/>
+            <Button fx:id="menuNavButton" text="Thực đơn" onAction="#openMenuScreen" styleClass="secondary-button"/>
+            <Button fx:id="employeeNavButton" text="Nhân viên" onAction="#openEmployeeScreen" styleClass="secondary-button"/>
+            <Button fx:id="csvNavButton" text="Import/Export" onAction="#openCsvScreen" styleClass="secondary-button"/>
             <Region VBox.vgrow="ALWAYS"/>
             <Button text="Đăng xuất" onAction="#handleLogout" styleClass="danger-button"/>
-            <Label text="Xem lịch sử thanh toán và doanh thu" wrapText="true" styleClass="sidebar-user"/>
+            <Label text="Xem hóa đơn và lịch sử ca" wrapText="true" styleClass="sidebar-user"/>
         </VBox>
     </left>
     <center>
         <ScrollPane fitToHeight="true" fitToWidth="true" hbarPolicy="AS_NEEDED" vbarPolicy="AS_NEEDED" styleClass="screen-scroll-pane">
         <VBox spacing="16.0" styleClass="content-pane wide-screen-content">
             <HBox alignment="CENTER_LEFT" spacing="12.0">
-                <Label text="Doanh thu &amp; lịch sử thanh toán" styleClass="page-title"/>
+                <Label fx:id="pageTitleLabel" text="Hóa đơn &amp; lịch sử bán hàng" styleClass="page-title"/>
                 <Region HBox.hgrow="ALWAYS"/>
-                <Button fx:id="refreshHistoryButton" text="Làm mới lịch sử" onAction="#handleRefreshHistory" styleClass="secondary-button"/>
+                <Button fx:id="refreshHistoryButton" text="Làm mới" onAction="#handleRefreshHistory" styleClass="secondary-button"/>
             </HBox>
 
             <VBox spacing="10.0" VBox.vgrow="ALWAYS">
-                <Label text="Lịch sử thanh toán" styleClass="section-title"/>
+                <Label text="Danh sách hóa đơn" styleClass="section-title"/>
                 <TableView fx:id="historyTable" VBox.vgrow="ALWAYS">
                     <columns>
                         <TableColumn fx:id="paymentIdColumn" text="Mã thanh toán" prefWidth="125.0"/>

@@ -22,7 +22,13 @@ public class DashboardService {
             SELECT
                 COALESCE(SUM(CASE WHEN status = 'PAID' AND paid_at::date = CURRENT_DATE THEN total_amount ELSE 0 END), 0) AS revenue_today,
                 COUNT(CASE WHEN status = 'PAID' AND paid_at::date = CURRENT_DATE THEN 1 END) AS orders_today,
-                (SELECT COUNT(*) FROM cafe_tables WHERE status = 'OCCUPIED') AS active_tables
+                (
+                    SELECT COALESCE(SUM(oi.quantity), 0)
+                    FROM order_items oi
+                    JOIN orders o ON o.id = oi.order_id
+                    WHERE o.status = 'PAID'
+                      AND o.paid_at::date = CURRENT_DATE
+                ) AS active_tables
             FROM orders
             """;
     private static final String REVENUE_TREND_SQL = """

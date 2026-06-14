@@ -24,15 +24,13 @@
             <Label text="Công cụ CSV" styleClass="sidebar-subtitle"/>
             <Button text="Tổng quan" onAction="#openDashboardScreen" styleClass="secondary-button"/>
             <Button text="POS" onAction="#openPosScreen" styleClass="secondary-button"/>
-            <Button text="Doanh thu" onAction="#openPaymentScreen" styleClass="secondary-button"/>
+            <Button text="Hóa đơn" onAction="#openPaymentScreen" styleClass="secondary-button"/>
             <Button text="Thực đơn" onAction="#openMenuScreen" styleClass="secondary-button"/>
-            <Button text="Bàn" onAction="#openTableScreen" styleClass="secondary-button"/>
-            <Button text="Kho" onAction="#openInventoryScreen" styleClass="secondary-button"/>
             <Button text="Nhân viên" onAction="#openEmployeeScreen" styleClass="secondary-button"/>
-            <Button text="CSV" onAction="#openCsvScreen" styleClass="secondary-button active-sidebar-button"/>
+            <Button text="Import/Export" onAction="#openCsvScreen" styleClass="secondary-button active-sidebar-button"/>
             <Region VBox.vgrow="ALWAYS"/>
             <Button text="Đăng xuất" onAction="#handleLogout" styleClass="danger-button"/>
-            <Label text="Nhập/xuất dữ liệu món, kho và nhân viên" wrapText="true" styleClass="sidebar-user"/>
+            <Label text="Nhập/xuất danh sách thực đơn" wrapText="true" styleClass="sidebar-user"/>
         </VBox>
     </left>
     <center>

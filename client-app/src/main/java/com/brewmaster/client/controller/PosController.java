@@ -147,12 +147,6 @@ public class PosController {
     private Button menuNavButton;
 
     @FXML
-    private Button tableNavButton;
-
-    @FXML
-    private Button inventoryNavButton;
-
-    @FXML
     private Button employeeNavButton;
 
     @FXML
@@ -361,8 +355,8 @@ public class PosController {
 
     @FXML
     private void openPaymentScreen() {
-        if (!hasPermission(Permission.REPORT_VIEW)) {
-            showError("Tài khoản hiện tại không có quyền xem doanh thu.");
+        if (!hasPermission(Permission.REPORT_VIEW) && !hasPermission(Permission.ORDER_CHECKOUT)) {
+            showError("Tài khoản hiện tại không có quyền xem lịch sử bán hàng.");
             return;
         }
         switchRoot("/fxml/payment.fxml", "Không thể mở màn hình thanh toán.");
@@ -577,15 +571,16 @@ public class PosController {
 
     private void applyRoleNavigation() {
         setNavVisible(dashboardNavButton, hasPermission(Permission.DASHBOARD_VIEW));
-        setNavVisible(paymentNavButton, hasPermission(Permission.REPORT_VIEW));
+        setNavVisible(paymentNavButton, hasPermission(Permission.REPORT_VIEW) || hasPermission(Permission.ORDER_CHECKOUT));
         setNavVisible(menuNavButton, hasPermission(Permission.MENU_MANAGE));
-        setNavVisible(tableNavButton, hasPermission(Permission.TABLE_MANAGE));
-        setNavVisible(inventoryNavButton, hasPermission(Permission.INVENTORY_MANAGE));
         setNavVisible(employeeNavButton, hasPermission(Permission.EMPLOYEE_MANAGE));
         setNavVisible(csvNavButton, hasPermission(Permission.CSV_IMPORT) || hasPermission(Permission.CSV_EXPORT));
     }
 
     private static void setNavVisible(Button button, boolean visible) {
+        if (button == null) {
+            return;
+        }
         button.setVisible(visible);
         button.setManaged(visible);
     }

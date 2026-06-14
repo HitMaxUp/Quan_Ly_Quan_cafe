@@ -6,7 +6,6 @@ import com.brewmaster.client.util.LogoutSupport;
 import com.brewmaster.client.util.UiFormatters;
 import com.brewmaster.shared.dto.response.BestSellingItemResponse;
 import com.brewmaster.shared.dto.response.DashboardSummaryResponse;
-import com.brewmaster.shared.dto.response.IngredientResponse;
 import com.brewmaster.shared.dto.response.RevenueTrendPointResponse;
 import javafx.beans.property.ReadOnlyIntegerWrapper;
 import javafx.collections.FXCollections;
@@ -35,7 +34,6 @@ public class DashboardController {
     private static final DecimalFormat WHOLE_NUMBER_FORMATTER = new DecimalFormat("#,##0");
 
     private final DashboardClientService dashboardClientService = new DashboardClientService();
-    private final ObservableList<IngredientResponse> lowStockAlerts = FXCollections.observableArrayList();
     private final ObservableList<BestSellingItemResponse> bestSellingItems = FXCollections.observableArrayList();
 
     @FXML
@@ -46,9 +44,6 @@ public class DashboardController {
 
     @FXML
     private Label activeTablesLabel;
-
-    @FXML
-    private Label lowStockCountLabel;
 
     @FXML
     private LineChart<String, Number> revenueTrendChart;
@@ -75,21 +70,6 @@ public class DashboardController {
     private TableColumn<BestSellingItemResponse, BigDecimal> bestSellingRevenueColumn;
 
     @FXML
-    private TableView<IngredientResponse> lowStockTable;
-
-    @FXML
-    private TableColumn<IngredientResponse, String> ingredientNameColumn;
-
-    @FXML
-    private TableColumn<IngredientResponse, String> unitColumn;
-
-    @FXML
-    private TableColumn<IngredientResponse, BigDecimal> quantityColumn;
-
-    @FXML
-    private TableColumn<IngredientResponse, BigDecimal> thresholdColumn;
-
-    @FXML
     private Button refreshButton;
 
     @FXML
@@ -97,13 +77,6 @@ public class DashboardController {
 
     @FXML
     private void initialize() {
-        ingredientNameColumn.setCellValueFactory(new PropertyValueFactory<>("name"));
-        unitColumn.setCellValueFactory(new PropertyValueFactory<>("unit"));
-        quantityColumn.setCellValueFactory(new PropertyValueFactory<>("quantityOnHand"));
-        thresholdColumn.setCellValueFactory(new PropertyValueFactory<>("lowStockThreshold"));
-        UiFormatters.useNumberFormat(quantityColumn);
-        UiFormatters.useNumberFormat(thresholdColumn);
-        lowStockTable.setItems(lowStockAlerts);
         bestSellingRankColumn.setCellValueFactory(cell ->
                 new ReadOnlyIntegerWrapper(bestSellingTable.getItems().indexOf(cell.getValue()) + 1));
         bestSellingItemColumn.setCellValueFactory(new PropertyValueFactory<>("itemName"));
@@ -163,7 +136,7 @@ public class DashboardController {
 
     @FXML
     private void handleLogout() {
-        String errorMessage = LogoutSupport.logoutToLogin(lowStockTable);
+        String errorMessage = LogoutSupport.logoutToLogin(refreshButton);
         if (errorMessage != null) {
             showError(errorMessage);
         }
@@ -182,8 +155,6 @@ public class DashboardController {
             revenueTodayLabel.setText(UiFormatters.money(summary.getRevenueToday()));
             ordersTodayLabel.setText(Integer.toString(summary.getOrdersToday()));
             activeTablesLabel.setText(Integer.toString(summary.getActiveTables()));
-            lowStockAlerts.setAll(summary.getLowStockAlerts());
-            lowStockCountLabel.setText(Integer.toString(summary.getLowStockAlerts().size()));
             updateRevenueTrend(summary);
             bestSellingItems.setAll(summary.getBestSellingItems());
             showSuccess("Dashboard đã cập nhật.");
@@ -251,7 +222,7 @@ public class DashboardController {
     private void switchRoot(String fxmlPath, String errorMessage) {
         try {
             Parent root = FXMLLoader.load(getClass().getResource(fxmlPath));
-            lowStockTable.getScene().setRoot(root);
+            refreshButton.getScene().setRoot(root);
         } catch (IOException exception) {
             showError(errorMessage);
         }

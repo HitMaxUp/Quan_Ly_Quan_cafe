@@ -15,20 +15,17 @@ public class RoleValidator {
             case ADMIN -> names(EnumSet.allOf(Permission.class));
             case MANAGER -> names(EnumSet.of(
                     Permission.DASHBOARD_VIEW,
-                    Permission.TABLE_VIEW,
                     Permission.ORDER_CREATE,
                     Permission.ORDER_UPDATE,
                     Permission.ORDER_CHECKOUT,
                     Permission.MENU_VIEW,
                     Permission.MENU_MANAGE,
-                    Permission.TABLE_MANAGE,
-                    Permission.INVENTORY_MANAGE,
+                    Permission.EMPLOYEE_MANAGE,
                     Permission.REPORT_VIEW,
                     Permission.CSV_IMPORT,
                     Permission.CSV_EXPORT
             ));
             case STAFF -> names(EnumSet.of(
-                    Permission.TABLE_VIEW,
                     Permission.ORDER_CREATE,
                     Permission.ORDER_UPDATE,
                     Permission.ORDER_CHECKOUT,

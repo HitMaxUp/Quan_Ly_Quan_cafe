@@ -28,15 +28,13 @@
             <Label text="Tổng quan" styleClass="sidebar-subtitle"/>
             <Button text="Tổng quan" onAction="#openDashboardScreen" styleClass="secondary-button active-sidebar-button"/>
             <Button text="POS" onAction="#openPosScreen" styleClass="secondary-button"/>
-            <Button text="Doanh thu" onAction="#openPaymentScreen" styleClass="secondary-button"/>
+            <Button text="Hóa đơn" onAction="#openPaymentScreen" styleClass="secondary-button"/>
             <Button text="Thực đơn" onAction="#openMenuScreen" styleClass="secondary-button"/>
-            <Button text="Bàn" onAction="#openTableScreen" styleClass="secondary-button"/>
-            <Button text="Kho" onAction="#openInventoryScreen" styleClass="secondary-button"/>
             <Button text="Nhân viên" onAction="#openEmployeeScreen" styleClass="secondary-button"/>
-            <Button text="CSV" onAction="#openCsvScreen" styleClass="secondary-button"/>
+            <Button text="Import/Export" onAction="#openCsvScreen" styleClass="secondary-button"/>
             <Region VBox.vgrow="ALWAYS"/>
             <Button text="Đăng xuất" onAction="#handleLogout" styleClass="danger-button"/>
-            <Label text="Doanh thu, bàn đang dùng và cảnh báo tồn kho" wrapText="true" styleClass="sidebar-user"/>
+            <Label text="Doanh thu, số đơn và món bán chạy" wrapText="true" styleClass="sidebar-user"/>
         </VBox>
     </left>
     <center>
@@ -58,16 +56,12 @@
                     <Label fx:id="ordersTodayLabel" text="0" styleClass="page-title"/>
                 </VBox>
                 <VBox spacing="8.0" styleClass="form-panel" GridPane.columnIndex="2" GridPane.rowIndex="0">
-                    <Label text="Bàn đang dùng" styleClass="field-label"/>
+                    <Label text="Món đã bán hôm nay" styleClass="field-label"/>
                     <Label fx:id="activeTablesLabel" text="0" styleClass="page-title"/>
-                </VBox>
-                <VBox spacing="8.0" styleClass="form-panel" GridPane.columnIndex="3" GridPane.rowIndex="0">
-                    <Label text="Cảnh báo tồn kho" styleClass="field-label"/>
-                    <Label fx:id="lowStockCountLabel" text="0" styleClass="page-title"/>
                 </VBox>
             </GridPane>
 
-            <HBox spacing="16.0" prefHeight="320.0">
+            <HBox spacing="16.0" VBox.vgrow="ALWAYS">
                 <VBox spacing="10.0" HBox.hgrow="ALWAYS" styleClass="form-panel chart-panel">
                     <Label text="Xu hướng doanh thu" styleClass="section-title"/>
                     <LineChart fx:id="revenueTrendChart" animated="false" createSymbols="true" horizontalGridLinesVisible="true" verticalGridLinesVisible="false" VBox.vgrow="ALWAYS">
@@ -91,18 +85,6 @@
                     </TableView>
                 </VBox>
             </HBox>
-
-            <VBox spacing="10.0" VBox.vgrow="ALWAYS">
-                <Label text="Cảnh báo tồn kho" styleClass="section-title"/>
-                <TableView fx:id="lowStockTable" VBox.vgrow="ALWAYS">
-                    <columns>
-                        <TableColumn fx:id="ingredientNameColumn" text="Nguyên liệu" prefWidth="220.0"/>
-                        <TableColumn fx:id="unitColumn" text="Đơn vị" prefWidth="100.0"/>
-                        <TableColumn fx:id="quantityColumn" text="Tồn hiện có" prefWidth="140.0"/>
-                        <TableColumn fx:id="thresholdColumn" text="Ngưỡng cảnh báo" prefWidth="140.0"/>
-                    </columns>
-                </TableView>
-            </VBox>
             <Label fx:id="messageLabel" wrapText="true" styleClass="message-label"/>
         </VBox>
         </ScrollPane>

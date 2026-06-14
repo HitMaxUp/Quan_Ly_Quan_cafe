@@ -25,12 +25,10 @@
             <Label text="POS bán hàng" styleClass="sidebar-subtitle"/>
             <Button fx:id="dashboardNavButton" text="Tổng quan" onAction="#openDashboardScreen" styleClass="secondary-button"/>
             <Button text="POS" onAction="#openPosScreen" styleClass="secondary-button active-sidebar-button"/>
-            <Button fx:id="paymentNavButton" text="Doanh thu" onAction="#openPaymentScreen" styleClass="secondary-button"/>
+            <Button fx:id="paymentNavButton" text="Hóa đơn" onAction="#openPaymentScreen" styleClass="secondary-button"/>
             <Button fx:id="menuNavButton" text="Thực đơn" onAction="#openMenuScreen" styleClass="secondary-button"/>
-            <Button fx:id="tableNavButton" text="Bàn" onAction="#openTableScreen" styleClass="secondary-button"/>
-            <Button fx:id="inventoryNavButton" text="Kho" onAction="#openInventoryScreen" styleClass="secondary-button"/>
             <Button fx:id="employeeNavButton" text="Nhân viên" onAction="#openEmployeeScreen" styleClass="secondary-button"/>
-            <Button fx:id="csvNavButton" text="CSV" onAction="#openCsvScreen" styleClass="secondary-button"/>
+            <Button fx:id="csvNavButton" text="Import/Export" onAction="#openCsvScreen" styleClass="secondary-button"/>
             <Region VBox.vgrow="ALWAYS"/>
             <Button text="Đăng xuất" onAction="#handleLogout" styleClass="danger-button"/>
             <Label text="Tạo đơn tại quầy - thanh toán - lấy số nhận nước" wrapText="true" styleClass="sidebar-user"/>

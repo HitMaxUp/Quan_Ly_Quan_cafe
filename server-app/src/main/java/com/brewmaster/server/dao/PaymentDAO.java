@@ -67,6 +67,14 @@ public class PaymentDAO {
             ORDER BY paid_at DESC, id DESC
             LIMIT 100
             """;
+    private static final String PAYMENT_HISTORY_FOR_USER_TODAY_SQL = """
+            SELECT id, order_id, payment_method, status, amount, change_amount, paid_at
+            FROM payments
+            WHERE user_id = ?
+              AND paid_at::date = CURRENT_DATE
+            ORDER BY paid_at DESC, id DESC
+            LIMIT 100
+            """;
 
     private final DatabaseConfig databaseConfig;
     private final AuditDAO auditDAO;
@@ -118,6 +126,22 @@ public class PaymentDAO {
             return payments;
         } catch (SQLException exception) {
             throw new DataAccessException("Unable to load payment history", exception);
+        }
+    }
+
+    public List<Payment> historyForUserToday(long userId) {
+        try (Connection connection = openConnection();
+             PreparedStatement statement = connection.prepareStatement(PAYMENT_HISTORY_FOR_USER_TODAY_SQL)) {
+            statement.setLong(1, userId);
+            try (ResultSet resultSet = statement.executeQuery()) {
+                List<Payment> payments = new ArrayList<>();
+                while (resultSet.next()) {
+                    payments.add(mapPayment(resultSet));
+                }
+                return payments;
+            }
+        } catch (SQLException exception) {
+            throw new DataAccessException("Unable to load user payment history", exception);
         }
     }
 

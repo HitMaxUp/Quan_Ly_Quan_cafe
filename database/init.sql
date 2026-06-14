@@ -65,6 +65,19 @@ CREATE INDEX IF NOT EXISTS idx_menu_items_status ON menu_items(status);
 CREATE INDEX IF NOT EXISTS idx_menu_items_name ON menu_items(name);
 CREATE INDEX IF NOT EXISTS idx_menu_items_code ON menu_items(code);
 
+CREATE OR REPLACE VIEW products AS
+SELECT
+    id,
+    code,
+    name,
+    category,
+    price,
+    description,
+    status,
+    created_at,
+    updated_at
+FROM menu_items;
+
 CREATE TABLE IF NOT EXISTS cafe_tables (
     id BIGSERIAL PRIMARY KEY,
     table_code VARCHAR(20) UNIQUE,
@@ -367,6 +380,7 @@ CREATE TABLE IF NOT EXISTS audit_logs (
 
 CREATE INDEX IF NOT EXISTS idx_payments_order_id ON payments(order_id);
 CREATE INDEX IF NOT EXISTS idx_payments_paid_at ON payments(paid_at);
+CREATE INDEX IF NOT EXISTS idx_payments_user_paid_at ON payments(user_id, paid_at DESC);
 CREATE INDEX IF NOT EXISTS idx_ingredients_status ON ingredients(status);
 CREATE INDEX IF NOT EXISTS idx_inventory_logs_ingredient_id ON inventory_logs(ingredient_id);
 CREATE INDEX IF NOT EXISTS idx_audit_logs_action ON audit_logs(action);

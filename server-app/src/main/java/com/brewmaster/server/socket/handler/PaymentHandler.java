@@ -40,7 +40,13 @@ public class PaymentHandler {
                 );
             }
             if (request.getType() == CommandType.PAYMENT_HISTORY) {
-                return ResponseBuilder.success(request.getRequestId(), "Đã tải lịch sử thanh toán.", paymentService.history());
+                return ResponseBuilder.success(
+                        request.getRequestId(),
+                        session.getRole().name().equals("STAFF")
+                                ? "Đã tải lịch sử bán hàng trong ca hôm nay."
+                                : "Đã tải lịch sử hóa đơn.",
+                        paymentService.historyForSession(session.getUserId(), session.getRole())
+                );
             }
             return ResponseBuilder.failure(request.getRequestId(), ErrorCode.VALIDATION_ERROR, "Thao tác thanh toán không được hỗ trợ.");
         } catch (ClassCastException exception) {

@@ -6,6 +6,7 @@ import com.brewmaster.server.model.Payment;
 import com.brewmaster.shared.dto.request.PaymentRequest;
 import com.brewmaster.shared.dto.response.PaymentResponse;
 import com.brewmaster.shared.enums.PaymentMethod;
+import com.brewmaster.shared.enums.Role;
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
 
@@ -39,6 +40,13 @@ public class PaymentService {
 
     public List<PaymentResponse> history() {
         return paymentDAO.history().stream()
+                .map(PaymentService::toResponse)
+                .toList();
+    }
+
+    public List<PaymentResponse> historyForSession(long userId, Role role) {
+        boolean staffScope = role == Role.STAFF;
+        return (staffScope ? paymentDAO.historyForUserToday(userId) : paymentDAO.history()).stream()
                 .map(PaymentService::toResponse)
                 .toList();
     }
