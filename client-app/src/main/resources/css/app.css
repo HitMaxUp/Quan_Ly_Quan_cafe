@@ -321,8 +321,14 @@
 }
 
 .pos-menu-pane {
-    -fx-min-width: 500;
+    -fx-min-width: 620;
     -fx-padding: 0 4 0 0;
+}
+
+.pos-menu-table .scroll-bar:horizontal {
+    -fx-pref-height: 0;
+    -fx-max-height: 0;
+    -fx-opacity: 0;
 }
 
 .pos-order-panel {

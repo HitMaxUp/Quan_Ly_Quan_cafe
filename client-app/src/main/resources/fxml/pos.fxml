@@ -54,16 +54,16 @@
                             <Button text="Tìm" onAction="#handleSearchMenu" styleClass="secondary-button pos-action-button"/>
                             <Button text="Xóa lọc" onAction="#handleClearMenuSearch" styleClass="secondary-button pos-action-button"/>
                         </HBox>
-                        <TableView fx:id="menuTable" VBox.vgrow="ALWAYS" minHeight="320.0">
+                        <TableView fx:id="menuTable" VBox.vgrow="ALWAYS" minHeight="320.0" styleClass="pos-menu-table">
                             <columns>
-                                <TableColumn fx:id="menuCodeColumn" text="Mã" prefWidth="90.0"/>
-	                                <TableColumn fx:id="menuNameColumn" text="Tên món" prefWidth="260.0"/>
-	                                <TableColumn fx:id="menuCategoryColumn" text="Nhóm món" prefWidth="150.0"/>
-	                                <TableColumn fx:id="menuPriceColumn" text="Giá" prefWidth="110.0"/>
-	                                <TableColumn fx:id="menuActionColumn" text="" prefWidth="90.0"/>
-	                            </columns>
-	                        </TableView>
-	                    </VBox>
+                                <TableColumn fx:id="menuCodeColumn" text="Mã" minWidth="70.0" prefWidth="78.0"/>
+                                <TableColumn fx:id="menuNameColumn" text="Tên món" minWidth="210.0" prefWidth="260.0"/>
+                                <TableColumn fx:id="menuCategoryColumn" text="Nhóm món" minWidth="120.0" prefWidth="140.0"/>
+                                <TableColumn fx:id="menuPriceColumn" text="Giá" minWidth="96.0" prefWidth="112.0"/>
+                                <TableColumn fx:id="menuActionColumn" text="" minWidth="82.0" prefWidth="86.0"/>
+                            </columns>
+                        </TableView>
+                    </VBox>
 
                     <VBox spacing="12.0" HBox.hgrow="NEVER" styleClass="form-panel pos-order-panel">
                         <HBox alignment="CENTER_LEFT" spacing="10.0">

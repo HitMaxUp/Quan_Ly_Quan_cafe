@@ -154,6 +154,8 @@ public class PosController {
         menuPriceColumn.setCellValueFactory(new PropertyValueFactory<>("price"));
         UiFormatters.useMoneyFormat(menuPriceColumn);
         configureMenuActionColumn();
+        menuTable.setColumnResizePolicy(TableView.CONSTRAINED_RESIZE_POLICY_FLEX_LAST_COLUMN);
+        bindMenuColumnWidths();
         menuTable.setPlaceholder(new Label("Không có món phù hợp."));
         menuTable.setItems(menuItems);
 
@@ -528,6 +530,15 @@ public class PosController {
                 setGraphic(empty ? null : addButton);
             }
         });
+    }
+
+    private void bindMenuColumnWidths() {
+        var availableWidth = menuTable.widthProperty().subtract(18);
+        menuCodeColumn.prefWidthProperty().bind(availableWidth.multiply(0.12));
+        menuNameColumn.prefWidthProperty().bind(availableWidth.multiply(0.36));
+        menuCategoryColumn.prefWidthProperty().bind(availableWidth.multiply(0.21));
+        menuPriceColumn.prefWidthProperty().bind(availableWidth.multiply(0.17));
+        menuActionColumn.prefWidthProperty().bind(availableWidth.multiply(0.14));
     }
 
     private static void startTask(Task<?> task) {
