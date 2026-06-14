@@ -274,10 +274,6 @@ public class PaymentController {
     private void applyRoleNavigation() {
         boolean staff = ClientSession.getCurrentUser() != null
                 && ClientSession.getCurrentUser().getRole() == Role.STAFF;
-        if (staff) {
-            pageTitleLabel.setText("Lịch sử bán hàng trong ca");
-            screenSubtitleLabel.setText("Ca làm việc");
-        }
         setNavVisible(dashboardNavButton, ClientSession.hasPermission(Permission.DASHBOARD_VIEW.name()));
         setNavVisible(posNavButton, staff);
         setNavVisible(menuNavButton, ClientSession.hasPermission(Permission.MENU_MANAGE.name()));

@@ -157,9 +157,6 @@ public class ProfileController {
     private void applyRoleNavigation() {
         boolean staff = ClientSession.getCurrentUser() != null
                 && ClientSession.getCurrentUser().getRole() == Role.STAFF;
-        if (staff) {
-            paymentNavButton.setText("Lịch sử ca");
-        }
         setNavVisible(dashboardNavButton, ClientSession.hasPermission(Permission.DASHBOARD_VIEW.name()));
         setNavVisible(posNavButton, staff);
         setNavVisible(paymentNavButton, ClientSession.hasPermission(Permission.REPORT_VIEW.name())

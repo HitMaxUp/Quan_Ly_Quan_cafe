@@ -576,9 +576,6 @@ public class PosController {
     }
 
     private void applyRoleNavigation() {
-        if (ClientSession.getCurrentUser() != null && ClientSession.getCurrentUser().getRole() == Role.STAFF) {
-            paymentNavButton.setText("Lịch sử ca");
-        }
         setNavVisible(dashboardNavButton, hasPermission(Permission.DASHBOARD_VIEW));
         setNavVisible(paymentNavButton, hasPermission(Permission.REPORT_VIEW) || hasPermission(Permission.ORDER_CHECKOUT));
         setNavVisible(menuNavButton, hasPermission(Permission.MENU_MANAGE));
