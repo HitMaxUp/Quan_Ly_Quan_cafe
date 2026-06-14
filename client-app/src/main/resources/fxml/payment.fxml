@@ -37,7 +37,10 @@
     </left>
     <center>
         <ScrollPane fitToHeight="true" fitToWidth="true" hbarPolicy="AS_NEEDED" vbarPolicy="AS_NEEDED" styleClass="screen-scroll-pane">
-        <VBox spacing="16.0" styleClass="content-pane wide-screen-content">
+            <BorderPane.margin>
+                <Insets left="18.0"/>
+            </BorderPane.margin>
+        <VBox spacing="22.0" styleClass="content-pane wide-screen-content">
             <HBox alignment="CENTER_LEFT" spacing="12.0">
                 <Label fx:id="pageTitleLabel" text="Hóa đơn &amp; lịch sử bán hàng" styleClass="page-title"/>
                 <Region HBox.hgrow="ALWAYS"/>
@@ -53,7 +56,7 @@
                 <Button text="Xóa lọc" onAction="#handleClearFilter" styleClass="secondary-button"/>
             </HBox>
 
-            <VBox spacing="10.0" VBox.vgrow="ALWAYS">
+            <VBox spacing="14.0" VBox.vgrow="ALWAYS">
                 <Label text="Danh sách hóa đơn" styleClass="section-title"/>
                 <TableView fx:id="historyTable" VBox.vgrow="ALWAYS">
                     <columns>

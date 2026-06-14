@@ -39,7 +39,10 @@
     </left>
     <center>
         <ScrollPane fitToHeight="true" fitToWidth="true" hbarPolicy="AS_NEEDED" vbarPolicy="AS_NEEDED" styleClass="screen-scroll-pane">
-        <VBox spacing="16.0" styleClass="content-pane screen-content">
+            <BorderPane.margin>
+                <Insets left="18.0"/>
+            </BorderPane.margin>
+        <VBox spacing="22.0" styleClass="content-pane screen-content">
             <HBox alignment="CENTER_LEFT" spacing="12.0">
                 <Label text="Quản lý nhân viên" styleClass="page-title"/>
                 <Region HBox.hgrow="ALWAYS"/>
@@ -58,9 +61,9 @@
                 </columns>
             </TableView>
 
-            <VBox spacing="12.0" styleClass="form-panel">
+            <VBox spacing="16.0" styleClass="form-panel">
                 <Label text="Chi tiết nhân viên" styleClass="section-title"/>
-                <GridPane hgap="12.0" vgap="10.0">
+                <GridPane hgap="16.0" vgap="14.0">
                     <Label text="Tài khoản" GridPane.columnIndex="0" GridPane.rowIndex="0" styleClass="field-label"/>
                     <TextField fx:id="usernameField" GridPane.columnIndex="1" GridPane.rowIndex="0"/>
                     <Label text="Mật khẩu" GridPane.columnIndex="2" GridPane.rowIndex="0" styleClass="field-label"/>

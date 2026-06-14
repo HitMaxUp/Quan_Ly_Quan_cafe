@@ -35,12 +35,15 @@
     </left>
     <center>
         <ScrollPane fitToHeight="true" fitToWidth="true" hbarPolicy="AS_NEEDED" vbarPolicy="AS_NEEDED" styleClass="screen-scroll-pane">
-            <VBox spacing="18.0" styleClass="content-pane screen-content">
+            <BorderPane.margin>
+                <Insets left="18.0"/>
+            </BorderPane.margin>
+            <VBox spacing="22.0" styleClass="content-pane screen-content">
                 <Label text="Cá nhân" styleClass="page-title"/>
 
-                <VBox spacing="12.0" styleClass="form-panel">
+                <VBox spacing="16.0" styleClass="form-panel">
                     <Label text="Thông tin tài khoản" styleClass="section-title"/>
-                    <GridPane hgap="14.0" vgap="12.0">
+                    <GridPane hgap="16.0" vgap="14.0">
                         <Label text="Tên đăng nhập" styleClass="field-label" GridPane.columnIndex="0" GridPane.rowIndex="0"/>
                         <Label fx:id="usernameLabel" styleClass="section-title" GridPane.columnIndex="1" GridPane.rowIndex="0"/>
                         <Label text="Vai trò" styleClass="field-label" GridPane.columnIndex="0" GridPane.rowIndex="1"/>
@@ -50,7 +53,7 @@
                     </GridPane>
                 </VBox>
 
-                <VBox spacing="12.0" styleClass="form-panel">
+                <VBox spacing="16.0" styleClass="form-panel">
                     <Label text="Đổi mật khẩu" styleClass="section-title"/>
                     <PasswordField fx:id="currentPasswordField" promptText="Mật khẩu hiện tại"/>
                     <PasswordField fx:id="newPasswordField" promptText="Mật khẩu mới, ít nhất 8 ký tự"/>

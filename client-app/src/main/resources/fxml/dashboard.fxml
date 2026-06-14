@@ -39,14 +39,17 @@
     </left>
     <center>
         <ScrollPane fitToHeight="true" fitToWidth="true" hbarPolicy="AS_NEEDED" vbarPolicy="AS_NEEDED" styleClass="screen-scroll-pane">
-        <VBox spacing="18.0" styleClass="content-pane dashboard-content">
+            <BorderPane.margin>
+                <Insets left="18.0"/>
+            </BorderPane.margin>
+        <VBox spacing="24.0" styleClass="content-pane dashboard-content">
             <HBox alignment="CENTER_LEFT" spacing="12.0">
                 <Label text="Tổng quan" styleClass="page-title"/>
                 <Region HBox.hgrow="ALWAYS"/>
                 <Button fx:id="refreshButton" text="Làm mới" onAction="#handleRefresh" styleClass="secondary-button"/>
             </HBox>
 
-            <GridPane hgap="14.0" vgap="14.0">
+            <GridPane hgap="18.0" vgap="18.0">
                 <VBox spacing="8.0" styleClass="form-panel" GridPane.columnIndex="0" GridPane.rowIndex="0">
                     <Label text="Doanh thu hôm nay" styleClass="field-label"/>
                     <Label fx:id="revenueTodayLabel" text="0.00" styleClass="page-title"/>
@@ -61,8 +64,8 @@
                 </VBox>
             </GridPane>
 
-            <HBox spacing="16.0" VBox.vgrow="ALWAYS">
-                <VBox spacing="10.0" HBox.hgrow="ALWAYS" styleClass="form-panel chart-panel">
+            <HBox spacing="20.0" VBox.vgrow="ALWAYS">
+                <VBox spacing="14.0" HBox.hgrow="ALWAYS" styleClass="form-panel chart-panel">
                     <Label text="Xu hướng doanh thu" styleClass="section-title"/>
                     <LineChart fx:id="revenueTrendChart" animated="false" createSymbols="true" horizontalGridLinesVisible="true" verticalGridLinesVisible="false" VBox.vgrow="ALWAYS">
                         <xAxis>
@@ -73,7 +76,7 @@
                         </yAxis>
                     </LineChart>
                 </VBox>
-                <VBox spacing="10.0" HBox.hgrow="ALWAYS" styleClass="form-panel chart-panel">
+                <VBox spacing="14.0" HBox.hgrow="ALWAYS" styleClass="form-panel chart-panel">
                     <Label text="Món bán chạy" styleClass="section-title"/>
                     <TableView fx:id="bestSellingTable" VBox.vgrow="ALWAYS">
                         <columns>

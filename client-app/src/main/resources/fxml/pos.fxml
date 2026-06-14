@@ -36,8 +36,11 @@
         </VBox>
     </left>
     <center>
-        <VBox spacing="12.0" styleClass="content-pane pos-main-layout">
-                <HBox alignment="CENTER_LEFT" spacing="12.0">
+        <VBox spacing="20.0" styleClass="content-pane pos-main-layout">
+            <BorderPane.margin>
+                <Insets left="18.0"/>
+            </BorderPane.margin>
+                <HBox alignment="CENTER_LEFT" spacing="14.0">
                     <Label text="POS bán hàng" styleClass="page-title"/>
                     <Region HBox.hgrow="ALWAYS"/>
                     <Label text="Loại đơn" styleClass="field-label"/>
@@ -46,9 +49,9 @@
                     <ComboBox fx:id="tableComboBox" prefWidth="330.0"/>
                 </HBox>
 
-                <HBox spacing="18.0" VBox.vgrow="ALWAYS">
-                    <VBox spacing="10.0" HBox.hgrow="ALWAYS" styleClass="pos-menu-pane">
-                        <HBox alignment="CENTER_LEFT" spacing="10.0">
+                <HBox spacing="22.0" VBox.vgrow="ALWAYS">
+                    <VBox spacing="14.0" HBox.hgrow="ALWAYS" styleClass="pos-menu-pane">
+                        <HBox alignment="CENTER_LEFT" spacing="12.0">
                             <Label text="Danh sách món" styleClass="section-title"/>
                             <Region HBox.hgrow="ALWAYS"/>
                             <TextField fx:id="menuSearchField" promptText="Tìm mã, món hoặc danh mục" onAction="#handleSearchMenu" HBox.hgrow="ALWAYS" minWidth="260.0"/>
@@ -66,13 +69,13 @@
                         <Button fx:id="addItemButton" text="Thêm món" onAction="#handleAddItem" styleClass="primary-button" minWidth="160.0"/>
                     </VBox>
 
-                    <VBox spacing="8.0" HBox.hgrow="NEVER" styleClass="form-panel pos-order-panel">
-                        <HBox alignment="CENTER_LEFT" spacing="8.0">
+                    <VBox spacing="12.0" HBox.hgrow="NEVER" styleClass="form-panel pos-order-panel">
+                        <HBox alignment="CENTER_LEFT" spacing="10.0">
                             <Label text="Số nhận nước / đơn hiện tại" styleClass="section-title"/>
                             <Region HBox.hgrow="ALWAYS"/>
                             <Label fx:id="currentOrderCreatedAtLabel" styleClass="field-label"/>
                         </HBox>
-                        <HBox alignment="CENTER_LEFT" spacing="8.0">
+                        <HBox alignment="CENTER_LEFT" spacing="10.0">
                             <Label fx:id="currentOrderLabel" text="Chưa có đơn mở" styleClass="field-label"/>
                             <Region HBox.hgrow="ALWAYS"/>
                             <Label fx:id="currentOrderTotalLabel" text="0 đ" styleClass="section-title"/>

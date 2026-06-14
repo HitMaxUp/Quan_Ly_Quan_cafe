@@ -35,7 +35,10 @@
     </left>
     <center>
         <ScrollPane fitToHeight="true" fitToWidth="true" hbarPolicy="AS_NEEDED" vbarPolicy="AS_NEEDED" styleClass="screen-scroll-pane">
-        <VBox spacing="18.0" styleClass="content-pane screen-content">
+            <BorderPane.margin>
+                <Insets left="18.0"/>
+            </BorderPane.margin>
+        <VBox spacing="22.0" styleClass="content-pane screen-content">
             <HBox alignment="CENTER_LEFT" spacing="12.0">
                 <Label text="Nhập/Xuất CSV" styleClass="page-title"/>
                 <Region HBox.hgrow="ALWAYS"/>
@@ -44,7 +47,7 @@
                 <Button fx:id="exportButton" text="Xuất CSV" onAction="#handleExport" styleClass="secondary-button"/>
             </HBox>
 
-            <VBox spacing="10.0" VBox.vgrow="ALWAYS" styleClass="form-panel">
+            <VBox spacing="14.0" VBox.vgrow="ALWAYS" styleClass="form-panel">
                 <Label text="Kết quả" styleClass="section-title"/>
                 <TextArea fx:id="resultArea" editable="false" wrapText="true" VBox.vgrow="ALWAYS"/>
                 <Label fx:id="messageLabel" wrapText="true" styleClass="message-label"/>

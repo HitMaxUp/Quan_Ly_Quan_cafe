@@ -38,15 +38,18 @@
     </left>
     <center>
         <ScrollPane fitToHeight="true" fitToWidth="true" hbarPolicy="AS_NEEDED" vbarPolicy="AS_NEEDED" styleClass="screen-scroll-pane">
-        <VBox spacing="16.0" styleClass="content-pane wide-screen-content">
+            <BorderPane.margin>
+                <Insets left="18.0"/>
+            </BorderPane.margin>
+        <VBox spacing="22.0" styleClass="content-pane wide-screen-content">
             <HBox alignment="CENTER_LEFT" spacing="12.0">
                 <Label text="Quản lý kho" styleClass="page-title"/>
                 <Region HBox.hgrow="ALWAYS"/>
                 <Button text="Làm mới" onAction="#handleRefresh" styleClass="secondary-button"/>
             </HBox>
 
-            <HBox spacing="16.0" VBox.vgrow="ALWAYS">
-                <VBox spacing="10.0" HBox.hgrow="ALWAYS">
+            <HBox spacing="20.0" VBox.vgrow="ALWAYS">
+                <VBox spacing="14.0" HBox.hgrow="ALWAYS">
                     <Label text="Nguyên liệu" styleClass="section-title"/>
                     <TableView fx:id="ingredientTable" VBox.vgrow="ALWAYS">
                         <columns>
@@ -73,9 +76,9 @@
                     </TableView>
                 </VBox>
 
-                <VBox spacing="12.0" prefWidth="390.0" styleClass="form-panel">
+                <VBox spacing="16.0" prefWidth="390.0" styleClass="form-panel">
                     <Label text="Chi tiết nguyên liệu" styleClass="section-title"/>
-                    <GridPane hgap="12.0" vgap="10.0">
+                    <GridPane hgap="16.0" vgap="14.0">
                         <Label text="Tên nguyên liệu" GridPane.columnIndex="0" GridPane.rowIndex="0" styleClass="field-label"/>
                         <TextField fx:id="nameField" GridPane.columnIndex="1" GridPane.rowIndex="0"/>
 
