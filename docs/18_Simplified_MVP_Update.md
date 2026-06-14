@@ -23,6 +23,8 @@ Staff chi tap trung ban hang:
 - Them mon vao gio.
 - Thanh toan tien mat hoac mo phong the.
 - Xem lich su ban hang cua chinh minh trong ngay.
+- Loc lich su ca theo ma don/ma thanh toan va khung gio `HH:mm`.
+- Xem thong tin tai khoan va doi mat khau ca nhan.
 - Dang xuat.
 
 Staff khong quan ly menu, nhan vien, kho, ban hay import/export.
@@ -36,6 +38,16 @@ Admin quan ly cua hang:
 - Quan ly nhan vien: tao tai khoan, gan role, khoa/mo tai khoan.
 - Quan ly hoa don: xem lich su thanh toan cua cua hang.
 - Import/export CSV danh sach thuc don.
+- Xem thong tin tai khoan va doi mat khau ca nhan.
+
+## 3.1. Tai khoan demo chinh
+
+He thong demo chi giu 2 tai khoan dang nhap de tranh roi:
+
+| Username | Password | Vai tro | Man hinh sau dang nhap |
+|---|---|---|---|
+| `admin` | `Admin@123` | Admin quan ly cua hang | Dashboard |
+| `staff` | `Admin@123` | Nhan vien ban hang/thu ngan | POS |
 
 ## 4. Database trinh bay
 
@@ -53,4 +65,3 @@ He thong van giu cac bang phu nhu `payments`, `employees`, `audit_logs` de dap u
 - Sai mat khau 5 lan lien tiep thi bi khoa tam thoi 10 giay.
 - Het 10 giay co the dang nhap lai.
 - Dang nhap dung se reset bo dem sai.
-

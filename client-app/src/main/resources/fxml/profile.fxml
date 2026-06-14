@@ -1,0 +1,65 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.geometry.Insets?>
+<?import javafx.scene.control.Button?>
+<?import javafx.scene.control.Label?>
+<?import javafx.scene.control.PasswordField?>
+<?import javafx.scene.control.ScrollPane?>
+<?import javafx.scene.layout.BorderPane?>
+<?import javafx.scene.layout.GridPane?>
+<?import javafx.scene.layout.Region?>
+<?import javafx.scene.layout.VBox?>
+
+<BorderPane styleClass="app-root"
+            xmlns="http://javafx.com/javafx/21"
+            xmlns:fx="http://javafx.com/fxml/1"
+            fx:controller="com.brewmaster.client.controller.ProfileController">
+    <left>
+        <VBox spacing="12.0" styleClass="sidebar">
+            <padding>
+                <Insets top="28.0" right="20.0" bottom="28.0" left="20.0"/>
+            </padding>
+            <Label text="BrewMaster" styleClass="sidebar-title"/>
+            <Label text="Cá nhân" styleClass="sidebar-subtitle"/>
+            <Button fx:id="dashboardNavButton" text="Tổng quan" onAction="#openDashboardScreen" styleClass="secondary-button"/>
+            <Button fx:id="posNavButton" text="POS" onAction="#openPosScreen" styleClass="secondary-button"/>
+            <Button fx:id="paymentNavButton" text="Hóa đơn" onAction="#openPaymentScreen" styleClass="secondary-button"/>
+            <Button fx:id="menuNavButton" text="Thực đơn" onAction="#openMenuScreen" styleClass="secondary-button"/>
+            <Button fx:id="employeeNavButton" text="Nhân viên" onAction="#openEmployeeScreen" styleClass="secondary-button"/>
+            <Button fx:id="csvNavButton" text="Import/Export" onAction="#openCsvScreen" styleClass="secondary-button"/>
+            <Button text="Cá nhân" onAction="#openProfileScreen" styleClass="secondary-button active-sidebar-button"/>
+            <Region VBox.vgrow="ALWAYS"/>
+            <Button text="Đăng xuất" onAction="#handleLogout" styleClass="danger-button"/>
+            <Label text="Thông tin tài khoản và đổi mật khẩu" wrapText="true" styleClass="sidebar-user"/>
+        </VBox>
+    </left>
+    <center>
+        <ScrollPane fitToHeight="true" fitToWidth="true" hbarPolicy="AS_NEEDED" vbarPolicy="AS_NEEDED" styleClass="screen-scroll-pane">
+            <VBox spacing="18.0" styleClass="content-pane screen-content">
+                <Label text="Cá nhân" styleClass="page-title"/>
+
+                <VBox spacing="12.0" styleClass="form-panel">
+                    <Label text="Thông tin tài khoản" styleClass="section-title"/>
+                    <GridPane hgap="14.0" vgap="12.0">
+                        <Label text="Tên đăng nhập" styleClass="field-label" GridPane.columnIndex="0" GridPane.rowIndex="0"/>
+                        <Label fx:id="usernameLabel" styleClass="section-title" GridPane.columnIndex="1" GridPane.rowIndex="0"/>
+                        <Label text="Vai trò" styleClass="field-label" GridPane.columnIndex="0" GridPane.rowIndex="1"/>
+                        <Label fx:id="roleLabel" styleClass="section-title" GridPane.columnIndex="1" GridPane.rowIndex="1"/>
+                        <Label text="Phạm vi chức năng" styleClass="field-label" GridPane.columnIndex="0" GridPane.rowIndex="2"/>
+                        <Label fx:id="scopeLabel" wrapText="true" styleClass="field-label" GridPane.columnIndex="1" GridPane.rowIndex="2"/>
+                    </GridPane>
+                </VBox>
+
+                <VBox spacing="12.0" styleClass="form-panel">
+                    <Label text="Đổi mật khẩu" styleClass="section-title"/>
+                    <PasswordField fx:id="currentPasswordField" promptText="Mật khẩu hiện tại"/>
+                    <PasswordField fx:id="newPasswordField" promptText="Mật khẩu mới, ít nhất 8 ký tự"/>
+                    <PasswordField fx:id="confirmPasswordField" promptText="Nhập lại mật khẩu mới"/>
+                    <Button fx:id="changePasswordButton" text="Đổi mật khẩu" onAction="#handleChangePassword" styleClass="primary-button"/>
+                </VBox>
+
+                <Label fx:id="messageLabel" wrapText="true" styleClass="message-label"/>
+            </VBox>
+        </ScrollPane>
+    </center>
+</BorderPane>

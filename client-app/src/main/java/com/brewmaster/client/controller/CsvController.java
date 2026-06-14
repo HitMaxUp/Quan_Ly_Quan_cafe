@@ -159,6 +159,11 @@ public class CsvController {
     }
 
     @FXML
+    private void openProfileScreen() {
+        switchRoot("/fxml/profile.fxml", "Không thể mở màn hình cá nhân.");
+    }
+
+    @FXML
     private void handleLogout() {
         String errorMessage = LogoutSupport.logoutToLogin(resultArea);
         if (errorMessage != null) {

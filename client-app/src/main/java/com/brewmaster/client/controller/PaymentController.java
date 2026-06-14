@@ -20,15 +20,23 @@ import javafx.scene.control.Button;
 import javafx.scene.control.Label;
 import javafx.scene.control.TableColumn;
 import javafx.scene.control.TableView;
+import javafx.scene.control.TextField;
 import javafx.scene.control.cell.PropertyValueFactory;
 
 import java.io.IOException;
 import java.math.BigDecimal;
 import java.time.LocalDateTime;
+import java.time.LocalTime;
+import java.time.format.DateTimeFormatter;
+import java.time.format.DateTimeParseException;
 import java.util.List;
+import java.util.Locale;
 
 public class PaymentController {
+    private static final DateTimeFormatter TIME_FILTER_FORMATTER = DateTimeFormatter.ofPattern("HH:mm");
+
     private final PaymentClientService paymentClientService = new PaymentClientService();
+    private final ObservableList<PaymentResponse> allPaymentHistory = FXCollections.observableArrayList();
     private final ObservableList<PaymentResponse> paymentHistory = FXCollections.observableArrayList();
 
     @FXML
@@ -47,6 +55,9 @@ public class PaymentController {
     private Button dashboardNavButton;
 
     @FXML
+    private Button posNavButton;
+
+    @FXML
     private Button menuNavButton;
 
     @FXML
@@ -54,6 +65,15 @@ public class PaymentController {
 
     @FXML
     private Button csvNavButton;
+
+    @FXML
+    private TextField historySearchField;
+
+    @FXML
+    private TextField fromTimeField;
+
+    @FXML
+    private TextField toTimeField;
 
     @FXML
     private TableView<PaymentResponse> historyTable;
@@ -103,6 +123,24 @@ public class PaymentController {
     }
 
     @FXML
+    private void handleApplyFilter() {
+        try {
+            applyHistoryFilter();
+        } catch (IllegalArgumentException exception) {
+            showError(exception.getMessage());
+        }
+    }
+
+    @FXML
+    private void handleClearFilter() {
+        historySearchField.clear();
+        fromTimeField.clear();
+        toTimeField.clear();
+        paymentHistory.setAll(allPaymentHistory);
+        showSuccess("Đã xóa bộ lọc.");
+    }
+
+    @FXML
     private void openPosScreen() {
         switchRoot("/fxml/pos.fxml", "Không thể mở màn hình POS.");
     }
@@ -143,6 +181,11 @@ public class PaymentController {
     }
 
     @FXML
+    private void openProfileScreen() {
+        switchRoot("/fxml/profile.fxml", "Không thể mở màn hình cá nhân.");
+    }
+
+    @FXML
     private void handleLogout() {
         String errorMessage = LogoutSupport.logoutToLogin(historyTable);
         if (errorMessage != null) {
@@ -159,7 +202,13 @@ public class PaymentController {
             }
         };
         task.setOnSucceeded(event -> {
-            paymentHistory.setAll(task.getValue());
+            allPaymentHistory.setAll(task.getValue());
+            try {
+                applyHistoryFilter();
+            } catch (IllegalArgumentException exception) {
+                paymentHistory.setAll(allPaymentHistory);
+                showError(exception.getMessage());
+            }
             setBusy(false);
         });
         task.setOnFailed(event -> {
@@ -171,6 +220,55 @@ public class PaymentController {
 
     private void setBusy(boolean busy) {
         refreshHistoryButton.setDisable(busy);
+        historySearchField.setDisable(busy);
+        fromTimeField.setDisable(busy);
+        toTimeField.setDisable(busy);
+    }
+
+    private void applyHistoryFilter() {
+        String keyword = normalize(historySearchField.getText());
+        LocalTime fromTime = parseTime(fromTimeField.getText(), "Từ giờ");
+        LocalTime toTime = parseTime(toTimeField.getText(), "Đến giờ");
+        if (fromTime != null && toTime != null && fromTime.isAfter(toTime)) {
+            throw new IllegalArgumentException("Từ giờ không được lớn hơn đến giờ.");
+        }
+        paymentHistory.setAll(allPaymentHistory.stream()
+                .filter(payment -> matchesKeyword(payment, keyword))
+                .filter(payment -> matchesTimeRange(payment, fromTime, toTime))
+                .toList());
+        showSuccess("Đã lọc danh sách hóa đơn.");
+    }
+
+    private static boolean matchesKeyword(PaymentResponse payment, String keyword) {
+        if (keyword.isBlank()) {
+            return true;
+        }
+        return normalize(payment.getPaymentCode()).contains(keyword)
+                || normalize(payment.getOrderCode()).contains(keyword);
+    }
+
+    private static boolean matchesTimeRange(PaymentResponse payment, LocalTime fromTime, LocalTime toTime) {
+        if (payment.getPaidAt() == null || (fromTime == null && toTime == null)) {
+            return true;
+        }
+        LocalTime paidTime = payment.getPaidAt().toLocalTime();
+        return (fromTime == null || !paidTime.isBefore(fromTime))
+                && (toTime == null || !paidTime.isAfter(toTime));
+    }
+
+    private static LocalTime parseTime(String value, String fieldName) {
+        if (value == null || value.isBlank()) {
+            return null;
+        }
+        try {
+            return LocalTime.parse(value.trim(), TIME_FILTER_FORMATTER);
+        } catch (DateTimeParseException exception) {
+            throw new IllegalArgumentException(fieldName + " phải đúng định dạng HH:mm.");
+        }
+    }
+
+    private static String normalize(String value) {
+        return value == null ? "" : value.trim().toLowerCase(Locale.ROOT);
     }
 
     private void applyRoleNavigation() {
@@ -181,6 +279,7 @@ public class PaymentController {
             screenSubtitleLabel.setText("Ca làm việc");
         }
         setNavVisible(dashboardNavButton, ClientSession.hasPermission(Permission.DASHBOARD_VIEW.name()));
+        setNavVisible(posNavButton, staff);
         setNavVisible(menuNavButton, ClientSession.hasPermission(Permission.MENU_MANAGE.name()));
         setNavVisible(employeeNavButton, ClientSession.hasPermission(Permission.EMPLOYEE_MANAGE.name()));
         setNavVisible(csvNavButton, ClientSession.hasPermission(Permission.CSV_IMPORT.name())

@@ -94,7 +94,7 @@ public class EmployeeController {
         statusColumn.setCellValueFactory(new PropertyValueFactory<>("status"));
         employeeTable.setItems(employees);
 
-        roleComboBox.setItems(FXCollections.observableArrayList(Role.values()));
+        roleComboBox.setItems(FXCollections.observableArrayList(Role.ADMIN, Role.STAFF));
         roleComboBox.setValue(Role.STAFF);
         statusComboBox.setItems(FXCollections.observableArrayList(UserStatus.values()));
         statusComboBox.setValue(UserStatus.ACTIVE);
@@ -210,6 +210,11 @@ public class EmployeeController {
     @FXML
     private void openCsvScreen() {
         switchRoot("/fxml/csv.fxml", "Không thể mở công cụ CSV.");
+    }
+
+    @FXML
+    private void openProfileScreen() {
+        switchRoot("/fxml/profile.fxml", "Không thể mở màn hình cá nhân.");
     }
 
     @FXML

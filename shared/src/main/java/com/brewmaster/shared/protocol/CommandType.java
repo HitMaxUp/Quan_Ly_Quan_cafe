@@ -4,6 +4,7 @@ public enum CommandType {
     PING,
     LOGIN,
     LOGOUT,
+    AUTH_CHANGE_PASSWORD,
     DASHBOARD_SUMMARY,
     ORDER_CREATE,
     ORDER_OPEN_BY_TABLE,

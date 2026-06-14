@@ -6,6 +6,7 @@ import com.brewmaster.server.service.AccountLockedException;
 import com.brewmaster.server.service.AuthService;
 import com.brewmaster.server.service.AuthenticationException;
 import com.brewmaster.server.service.ValidationException;
+import com.brewmaster.shared.dto.request.ChangePasswordRequest;
 import com.brewmaster.shared.dto.request.LoginRequest;
 import com.brewmaster.shared.dto.response.LoginResponse;
 import com.brewmaster.shared.protocol.CommandType;
@@ -36,6 +37,23 @@ public class LoginHandler {
             return failure(requestId, ErrorCode.AUTH_ACCOUNT_LOCKED, exception.getMessage());
         } catch (DataAccessException exception) {
             return failure(requestId, ErrorCode.SERVER_ERROR, "Không thể đăng nhập lúc này.");
+        }
+    }
+
+    public ResponseEnvelope<Void> handleChangePassword(RequestEnvelope<ChangePasswordRequest> request) {
+        String requestId = request == null ? null : request.getRequestId();
+        if (request == null || request.getType() != CommandType.AUTH_CHANGE_PASSWORD) {
+            return ResponseBuilder.failure(requestId, ErrorCode.VALIDATION_ERROR, "Yêu cầu đổi mật khẩu không hợp lệ.");
+        }
+        try {
+            authService.changePassword(request.getAuthToken(), request.getPayload());
+            return ResponseBuilder.success(requestId, "Đã đổi mật khẩu.", null);
+        } catch (ValidationException exception) {
+            return ResponseBuilder.failure(requestId, ErrorCode.VALIDATION_ERROR, exception.getMessage());
+        } catch (AuthenticationException exception) {
+            return ResponseBuilder.failure(requestId, ErrorCode.AUTH_INVALID_CREDENTIALS, exception.getMessage());
+        } catch (DataAccessException exception) {
+            return ResponseBuilder.failure(requestId, ErrorCode.SERVER_ERROR, "Không thể đổi mật khẩu lúc này.");
         }
     }
 

@@ -22,12 +22,6 @@ SET employee_code = EXCLUDED.employee_code,
 INSERT INTO users (username, password_hash, role, status)
 VALUES
     (
-        'manager',
-        '$2a$12$R.wnTysXljBpy.QcqSUBWu5GUT3KuLXnYDUmM8jABTfHr430ELoQ2',
-        'MANAGER',
-        'ACTIVE'
-    ),
-    (
         'staff',
         '$2a$12$R.wnTysXljBpy.QcqSUBWu5GUT3KuLXnYDUmM8jABTfHr430ELoQ2',
         'STAFF',
@@ -43,7 +37,6 @@ INSERT INTO employees (employee_code, user_id, full_name, phone_encrypted, email
 SELECT employee_code, id, full_name, NULL, NULL
 FROM (
     VALUES
-        ('manager', 'MGR001', 'Quản lý ca'),
         ('staff', 'STF001', 'Nhân viên bán hàng')
 ) AS seeded_employees(username, employee_code, full_name)
 JOIN users ON users.username = seeded_employees.username
@@ -84,7 +77,7 @@ ON CONFLICT (menu_item_id, ingredient_id) DO NOTHING;
 
 -- Demo dataset for manual testing.
 -- IDs 1001-1020 are reserved for predictable product/order/inventory test data.
--- Login accounts are intentionally limited to admin, manager and staff.
+-- Login accounts are intentionally limited to admin and staff.
 -- Old demo records 1021-1050 are removed to keep the MVP dataset compact.
 DELETE FROM audit_logs WHERE id BETWEEN 1021 AND 1050 OR entity_id BETWEEN 1021 AND 1050;
 DELETE FROM inventory_logs
@@ -110,29 +103,30 @@ DELETE FROM users WHERE id BETWEEN 1021 AND 1050;
 
 UPDATE orders
 SET user_id = (SELECT id FROM users WHERE username = 'staff')
-WHERE user_id IN (SELECT id FROM users WHERE username LIKE 'demo_user_%' OR username LIKE 'review_user_%');
+WHERE user_id IN (SELECT id FROM users WHERE username = 'manager' OR username LIKE 'demo_user_%' OR username LIKE 'review_user_%');
 
 UPDATE orders
 SET cashier_id = (SELECT id FROM users WHERE username = 'staff')
-WHERE cashier_id IN (SELECT id FROM users WHERE username LIKE 'demo_user_%' OR username LIKE 'review_user_%');
+WHERE cashier_id IN (SELECT id FROM users WHERE username = 'manager' OR username LIKE 'demo_user_%' OR username LIKE 'review_user_%');
 
 UPDATE payments
 SET user_id = (SELECT id FROM users WHERE username = 'staff')
-WHERE user_id IN (SELECT id FROM users WHERE username LIKE 'demo_user_%' OR username LIKE 'review_user_%');
+WHERE user_id IN (SELECT id FROM users WHERE username = 'manager' OR username LIKE 'demo_user_%' OR username LIKE 'review_user_%');
 
 UPDATE inventory_logs
-SET user_id = (SELECT id FROM users WHERE username = 'manager')
-WHERE user_id IN (SELECT id FROM users WHERE username LIKE 'demo_user_%' OR username LIKE 'review_user_%');
+SET user_id = (SELECT id FROM users WHERE username = 'admin')
+WHERE user_id IN (SELECT id FROM users WHERE username = 'manager' OR username LIKE 'demo_user_%' OR username LIKE 'review_user_%');
 
 UPDATE audit_logs
 SET user_id = (SELECT id FROM users WHERE username = 'admin')
-WHERE user_id IN (SELECT id FROM users WHERE username LIKE 'demo_user_%' OR username LIKE 'review_user_%');
+WHERE user_id IN (SELECT id FROM users WHERE username = 'manager' OR username LIKE 'demo_user_%' OR username LIKE 'review_user_%');
 
 DELETE FROM employees
-WHERE user_id IN (SELECT id FROM users WHERE username LIKE 'demo_user_%' OR username LIKE 'review_user_%');
+WHERE user_id IN (SELECT id FROM users WHERE username = 'manager' OR username LIKE 'demo_user_%' OR username LIKE 'review_user_%');
 
 DELETE FROM users
-WHERE username LIKE 'demo_user_%'
+WHERE username = 'manager'
+   OR username LIKE 'demo_user_%'
    OR username LIKE 'review_user_%';
 
 INSERT INTO cafe_tables (id, table_code, table_name, capacity, status)
@@ -403,7 +397,7 @@ INSERT INTO inventory_logs (id, ingredient_id, user_id, order_id, movement_type,
 SELECT
     1000 + n,
     1000 + n,
-    (SELECT id FROM users WHERE username = 'manager'),
+    (SELECT id FROM users WHERE username = 'admin'),
     1000 + n,
     CASE WHEN n % 4 = 0 THEN 'STOCK_IN' ELSE 'SALE_DEDUCTION' END,
     CASE WHEN n % 4 = 0 THEN 100 ELSE -(5 + (n % 10)) END,

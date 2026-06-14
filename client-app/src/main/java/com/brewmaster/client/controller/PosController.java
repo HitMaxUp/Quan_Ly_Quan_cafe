@@ -20,6 +20,7 @@ import com.brewmaster.shared.enums.MenuItemStatus;
 import com.brewmaster.shared.enums.OrderType;
 import com.brewmaster.shared.enums.PaymentMethod;
 import com.brewmaster.shared.enums.Permission;
+import com.brewmaster.shared.enums.Role;
 import javafx.collections.FXCollections;
 import javafx.collections.ObservableList;
 import javafx.concurrent.Task;
@@ -399,6 +400,11 @@ public class PosController {
     }
 
     @FXML
+    private void openProfileScreen() {
+        switchRoot("/fxml/profile.fxml", "Không thể mở màn hình cá nhân.");
+    }
+
+    @FXML
     private void handleLogout() {
         String errorMessage = LogoutSupport.logoutToLogin(menuTable);
         if (errorMessage != null) {
@@ -570,6 +576,9 @@ public class PosController {
     }
 
     private void applyRoleNavigation() {
+        if (ClientSession.getCurrentUser() != null && ClientSession.getCurrentUser().getRole() == Role.STAFF) {
+            paymentNavButton.setText("Lịch sử ca");
+        }
         setNavVisible(dashboardNavButton, hasPermission(Permission.DASHBOARD_VIEW));
         setNavVisible(paymentNavButton, hasPermission(Permission.REPORT_VIEW) || hasPermission(Permission.ORDER_CHECKOUT));
         setNavVisible(menuNavButton, hasPermission(Permission.MENU_MANAGE));

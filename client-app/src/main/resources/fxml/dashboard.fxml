@@ -27,11 +27,11 @@
             <Label text="BrewMaster" styleClass="sidebar-title"/>
             <Label text="Tổng quan" styleClass="sidebar-subtitle"/>
             <Button text="Tổng quan" onAction="#openDashboardScreen" styleClass="secondary-button active-sidebar-button"/>
-            <Button text="POS" onAction="#openPosScreen" styleClass="secondary-button"/>
             <Button text="Hóa đơn" onAction="#openPaymentScreen" styleClass="secondary-button"/>
             <Button text="Thực đơn" onAction="#openMenuScreen" styleClass="secondary-button"/>
             <Button text="Nhân viên" onAction="#openEmployeeScreen" styleClass="secondary-button"/>
             <Button text="Import/Export" onAction="#openCsvScreen" styleClass="secondary-button"/>
+            <Button text="Cá nhân" onAction="#openProfileScreen" styleClass="secondary-button"/>
             <Region VBox.vgrow="ALWAYS"/>
             <Button text="Đăng xuất" onAction="#handleLogout" styleClass="danger-button"/>
             <Label text="Doanh thu, số đơn và món bán chạy" wrapText="true" styleClass="sidebar-user"/>

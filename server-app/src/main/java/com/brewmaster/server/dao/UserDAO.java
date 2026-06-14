@@ -34,6 +34,12 @@ public class UserDAO {
               AND (failed_login_attempts <> 0 OR locked_until IS NOT NULL)
             """;
 
+    private static final String UPDATE_PASSWORD_SQL = """
+            UPDATE users
+            SET password_hash = ?, updated_at = CURRENT_TIMESTAMP
+            WHERE id = ?
+            """;
+
     private final DatabaseConfig databaseConfig;
 
     public UserDAO(DatabaseConfig databaseConfig) {
@@ -78,6 +84,17 @@ public class UserDAO {
             statement.executeUpdate();
         } catch (SQLException exception) {
             throw new DataAccessException("Unable to reset login failure state", exception);
+        }
+    }
+
+    public void updatePasswordHash(long userId, String passwordHash) {
+        try (Connection connection = openConnection();
+             PreparedStatement statement = connection.prepareStatement(UPDATE_PASSWORD_SQL)) {
+            statement.setString(1, passwordHash);
+            statement.setLong(2, userId);
+            statement.executeUpdate();
+        } catch (SQLException exception) {
+            throw new DataAccessException("Unable to update password", exception);
         }
     }
 

@@ -6,6 +6,7 @@
 <?import javafx.scene.control.ScrollPane?>
 <?import javafx.scene.control.TableColumn?>
 <?import javafx.scene.control.TableView?>
+<?import javafx.scene.control.TextField?>
 <?import javafx.scene.layout.BorderPane?>
 <?import javafx.scene.layout.HBox?>
 <?import javafx.scene.layout.Region?>
@@ -23,11 +24,12 @@
             <Label text="BrewMaster" styleClass="sidebar-title"/>
             <Label fx:id="screenSubtitleLabel" text="Hóa đơn" styleClass="sidebar-subtitle"/>
             <Button fx:id="dashboardNavButton" text="Tổng quan" onAction="#openDashboardScreen" styleClass="secondary-button"/>
-            <Button text="POS" onAction="#openPosScreen" styleClass="secondary-button"/>
+            <Button fx:id="posNavButton" text="POS" onAction="#openPosScreen" styleClass="secondary-button"/>
             <Button text="Hóa đơn" onAction="#openPaymentScreen" styleClass="secondary-button active-sidebar-button"/>
             <Button fx:id="menuNavButton" text="Thực đơn" onAction="#openMenuScreen" styleClass="secondary-button"/>
             <Button fx:id="employeeNavButton" text="Nhân viên" onAction="#openEmployeeScreen" styleClass="secondary-button"/>
             <Button fx:id="csvNavButton" text="Import/Export" onAction="#openCsvScreen" styleClass="secondary-button"/>
+            <Button text="Cá nhân" onAction="#openProfileScreen" styleClass="secondary-button"/>
             <Region VBox.vgrow="ALWAYS"/>
             <Button text="Đăng xuất" onAction="#handleLogout" styleClass="danger-button"/>
             <Label text="Xem hóa đơn và lịch sử ca" wrapText="true" styleClass="sidebar-user"/>
@@ -40,6 +42,15 @@
                 <Label fx:id="pageTitleLabel" text="Hóa đơn &amp; lịch sử bán hàng" styleClass="page-title"/>
                 <Region HBox.hgrow="ALWAYS"/>
                 <Button fx:id="refreshHistoryButton" text="Làm mới" onAction="#handleRefreshHistory" styleClass="secondary-button"/>
+            </HBox>
+
+            <HBox alignment="CENTER_LEFT" spacing="10.0">
+                <Label text="Lọc" styleClass="field-label"/>
+                <TextField fx:id="historySearchField" promptText="Mã hóa đơn hoặc mã đơn" onAction="#handleApplyFilter" prefWidth="220.0"/>
+                <TextField fx:id="fromTimeField" promptText="Từ giờ HH:mm" onAction="#handleApplyFilter" prefWidth="130.0"/>
+                <TextField fx:id="toTimeField" promptText="Đến giờ HH:mm" onAction="#handleApplyFilter" prefWidth="130.0"/>
+                <Button text="Áp dụng" onAction="#handleApplyFilter" styleClass="secondary-button"/>
+                <Button text="Xóa lọc" onAction="#handleClearFilter" styleClass="secondary-button"/>
             </HBox>
 
             <VBox spacing="10.0" VBox.vgrow="ALWAYS">

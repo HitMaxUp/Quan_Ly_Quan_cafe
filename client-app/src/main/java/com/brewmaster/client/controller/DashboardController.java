@@ -135,6 +135,11 @@ public class DashboardController {
     }
 
     @FXML
+    private void openProfileScreen() {
+        switchRoot("/fxml/profile.fxml", "Không thể mở màn hình cá nhân.");
+    }
+
+    @FXML
     private void handleLogout() {
         String errorMessage = LogoutSupport.logoutToLogin(refreshButton);
         if (errorMessage != null) {

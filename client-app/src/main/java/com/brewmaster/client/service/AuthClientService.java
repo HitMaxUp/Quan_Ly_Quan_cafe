@@ -1,6 +1,7 @@
 package com.brewmaster.client.service;
 
 import com.brewmaster.shared.constants.AppConstants;
+import com.brewmaster.shared.dto.request.ChangePasswordRequest;
 import com.brewmaster.shared.dto.request.LoginRequest;
 import com.brewmaster.shared.dto.response.LoginResponse;
 import com.brewmaster.shared.protocol.CommandType;
@@ -56,5 +57,17 @@ public class AuthClientService {
             throw new AuthClientException(envelope.getMessage());
         }
         ClientSession.clear();
+    }
+
+    public void changePassword(String currentPassword, String newPassword) throws AuthClientException {
+        ResponseEnvelope<?> envelope = socketClient.send(new RequestEnvelope<>(
+                UUID.randomUUID().toString(),
+                CommandType.AUTH_CHANGE_PASSWORD,
+                ClientSession.getAuthToken(),
+                new ChangePasswordRequest(currentPassword, newPassword)
+        ));
+        if (!envelope.isSuccess()) {
+            throw new AuthClientException(envelope.getMessage());
+        }
     }
 }

@@ -221,6 +221,11 @@ public class MenuController {
     }
 
     @FXML
+    private void openProfileScreen() {
+        switchRoot("/fxml/profile.fxml", "Không thể mở màn hình cá nhân.");
+    }
+
+    @FXML
     private void handleLogout() {
         String errorMessage = LogoutSupport.logoutToLogin(menuTable);
         if (errorMessage != null) {

@@ -11,6 +11,7 @@ import com.brewmaster.server.socket.handler.OrderHandler;
 import com.brewmaster.server.socket.handler.PaymentHandler;
 import com.brewmaster.server.socket.handler.PingHandler;
 import com.brewmaster.server.socket.handler.TableHandler;
+import com.brewmaster.shared.dto.request.ChangePasswordRequest;
 import com.brewmaster.shared.dto.request.LoginRequest;
 import com.brewmaster.shared.dto.request.PingRequest;
 import com.brewmaster.shared.protocol.CommandType;
@@ -143,6 +144,9 @@ public class RequestDispatcher {
         if (request.getType() == CommandType.LOGOUT) {
             return dispatchLogout(request);
         }
+        if (request.getType() == CommandType.AUTH_CHANGE_PASSWORD) {
+            return dispatchChangePassword(request);
+        }
         if (isMenuCommand(request.getType())) {
             return dispatchMenu(request);
         }
@@ -199,6 +203,19 @@ public class RequestDispatcher {
             return ResponseBuilder.failure(request.getRequestId(), ErrorCode.VALIDATION_ERROR, "Chưa cấu hình xử lý đăng xuất.");
         }
         return logoutHandler.handle(request);
+    }
+
+    private ResponseEnvelope<?> dispatchChangePassword(RequestEnvelope<?> request) {
+        Object payload = request.getPayload();
+        if (!(payload instanceof ChangePasswordRequest changePasswordRequest)) {
+            return ResponseBuilder.failure(request.getRequestId(), ErrorCode.VALIDATION_ERROR, "Dữ liệu đổi mật khẩu không hợp lệ.");
+        }
+        return loginHandler.handleChangePassword(new RequestEnvelope<>(
+                request.getRequestId(),
+                request.getType(),
+                request.getAuthToken(),
+                changePasswordRequest
+        ));
     }
 
     private ResponseEnvelope<?> dispatchMenu(RequestEnvelope<?> request) {

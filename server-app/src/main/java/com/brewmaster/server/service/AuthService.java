@@ -6,6 +6,7 @@ import com.brewmaster.server.model.UserSession;
 import com.brewmaster.server.security.PasswordHasher;
 import com.brewmaster.server.security.RoleValidator;
 import com.brewmaster.server.security.SessionManager;
+import com.brewmaster.shared.dto.request.ChangePasswordRequest;
 import com.brewmaster.shared.dto.request.LoginRequest;
 import com.brewmaster.shared.dto.response.LoginResponse;
 import com.brewmaster.shared.enums.UserStatus;
@@ -101,9 +102,38 @@ public class AuthService {
         });
     }
 
+    public void changePassword(String authToken, ChangePasswordRequest request) {
+        UserSession session = sessionManager.resolve(authToken)
+                .orElseThrow(() -> new AuthenticationException("Phiên đăng nhập đã hết hạn."));
+        validateChangePasswordRequest(request);
+        User user = userDAO.findByUsername(session.getUsername())
+                .orElseThrow(() -> new AuthenticationException("Không tìm thấy tài khoản."));
+        if (!passwordHasher.verify(request.getCurrentPassword(), user.getPasswordHash())) {
+            auditService.record(session.getUserId(), "CHANGE_PASSWORD", "USER", session.getUserId(),
+                    AuditService.RESULT_FAILURE, "Invalid current password for username=" + session.getUsername());
+            throw new AuthenticationException("Mật khẩu hiện tại không đúng.");
+        }
+        userDAO.updatePasswordHash(session.getUserId(), passwordHasher.hash(request.getNewPassword()));
+        auditService.record(session.getUserId(), "CHANGE_PASSWORD", "USER", session.getUserId(),
+                AuditService.RESULT_SUCCESS, "Password changed for username=" + session.getUsername());
+        LOGGER.info("Password changed username={} userId={}", session.getUsername(), session.getUserId());
+    }
+
     private static void validateRequest(LoginRequest request) {
         if (request == null || isBlank(request.getUsername()) || isBlank(request.getPassword())) {
             throw new ValidationException("Tên đăng nhập và mật khẩu là bắt buộc.");
+        }
+    }
+
+    private static void validateChangePasswordRequest(ChangePasswordRequest request) {
+        if (request == null || isBlank(request.getCurrentPassword()) || isBlank(request.getNewPassword())) {
+            throw new ValidationException("Mật khẩu hiện tại và mật khẩu mới là bắt buộc.");
+        }
+        if (request.getNewPassword().length() < 8) {
+            throw new ValidationException("Mật khẩu mới phải có ít nhất 8 ký tự.");
+        }
+        if (request.getNewPassword().equals(request.getCurrentPassword())) {
+            throw new ValidationException("Mật khẩu mới phải khác mật khẩu hiện tại.");
         }
     }
 

@@ -69,19 +69,16 @@ mvn -pl client-app javafx:run
 Dùng các tài khoản này để test local:
 
 ```text
-admin   / Admin@123   Quản trị viên
-manager / Admin@123   Quản lý
-staff   / Admin@123   Nhân viên bán hàng
+admin / Admin@123   Quản trị viên cửa hàng
+staff / Admin@123   Nhân viên bán hàng/thu ngân
 ```
 
 ## Dữ liệu demo
 
-`database/seed.sql` có bộ dữ liệu demo chạy lặp lại được, dùng ID `1001-1050`.
+`database/seed.sql` có bộ dữ liệu demo chạy lặp lại được. Tài khoản đăng nhập chỉ giữ 2 tài khoản chính: `admin` và `staff`.
 
-Mỗi bảng sau có 50 record demo dễ kiểm tra trong khoảng ID đó:
+Các bảng nghiệp vụ vẫn có dữ liệu demo để test POS, hóa đơn, thực đơn, nhân viên và dashboard:
 
-- `users`
-- `employees`
 - `menu_items`
 - `cafe_tables`
 - `orders`
