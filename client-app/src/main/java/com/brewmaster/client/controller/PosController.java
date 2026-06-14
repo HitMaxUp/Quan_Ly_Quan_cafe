@@ -32,13 +32,16 @@ import javafx.scene.control.Alert;
 import javafx.scene.control.Button;
 import javafx.scene.control.ButtonType;
 import javafx.scene.control.ComboBox;
+import javafx.scene.control.DialogPane;
 import javafx.scene.control.Label;
 import javafx.scene.control.TableCell;
 import javafx.scene.control.TableColumn;
 import javafx.scene.control.TableView;
 import javafx.scene.control.TextField;
 import javafx.scene.control.cell.PropertyValueFactory;
+import javafx.scene.input.MouseButton;
 import javafx.scene.layout.HBox;
+import javafx.scene.layout.VBox;
 
 import java.io.IOException;
 import java.math.BigDecimal;
@@ -179,6 +182,7 @@ public class PosController {
         bindPendingOrderColumnWidths();
         currentOrderTable.setPlaceholder(new Label("Chưa có đơn chờ món."));
         currentOrderTable.setItems(pendingOrders);
+        configurePendingOrderDetailsDialog();
 
         cartNameColumn.setCellValueFactory(new PropertyValueFactory<>("name"));
         cartQuantityColumn.setCellValueFactory(new PropertyValueFactory<>("quantity"));
@@ -241,6 +245,47 @@ public class PosController {
             }
             showSuccess("Đã hoàn thành " + orderDisplayName(order) + ".");
         }
+    }
+
+    private void showPendingOrderDetails(OrderResponse order) {
+        TableView<OrderItemResponse> detailTable = new TableView<>();
+        detailTable.setColumnResizePolicy(TableView.CONSTRAINED_RESIZE_POLICY_FLEX_LAST_COLUMN);
+        detailTable.setPrefHeight(260);
+
+        TableColumn<OrderItemResponse, String> itemColumn = new TableColumn<>("Món");
+        itemColumn.setCellValueFactory(new PropertyValueFactory<>("itemName"));
+        itemColumn.setMinWidth(180);
+
+        TableColumn<OrderItemResponse, Integer> quantityColumn = new TableColumn<>("SL");
+        quantityColumn.setCellValueFactory(new PropertyValueFactory<>("quantity"));
+        quantityColumn.setMinWidth(56);
+        quantityColumn.setMaxWidth(70);
+
+        TableColumn<OrderItemResponse, BigDecimal> priceColumn = new TableColumn<>("Đơn giá");
+        priceColumn.setCellValueFactory(new PropertyValueFactory<>("unitPrice"));
+        priceColumn.setMinWidth(100);
+        UiFormatters.useMoneyFormat(priceColumn);
+
+        TableColumn<OrderItemResponse, BigDecimal> totalColumn = new TableColumn<>("Thành tiền");
+        totalColumn.setCellValueFactory(new PropertyValueFactory<>("lineTotal"));
+        totalColumn.setMinWidth(110);
+        UiFormatters.useMoneyFormat(totalColumn);
+
+        detailTable.getColumns().addAll(itemColumn, quantityColumn, priceColumn, totalColumn);
+        detailTable.setItems(FXCollections.observableArrayList(order.getItems()));
+        detailTable.getStyleClass().add("pos-fixed-table");
+
+        Label totalLabel = new Label("Tổng đơn: " + UiFormatters.money(order.getTotalAmount()));
+        totalLabel.getStyleClass().add("section-title");
+        VBox content = new VBox(12, detailTable, totalLabel);
+
+        Alert alert = new Alert(Alert.AlertType.INFORMATION);
+        alert.setTitle("Chi tiết đơn chờ món");
+        alert.setHeaderText(orderDisplayName(order));
+        alert.getDialogPane().setContent(content);
+        DialogPane dialogPane = alert.getDialogPane();
+        dialogPane.setPrefWidth(620);
+        alert.showAndWait();
     }
 
     @FXML
@@ -555,6 +600,18 @@ public class PosController {
 
     private void bindPendingOrderColumnWidths() {
         currentOrderItemsColumn.prefWidthProperty().bind(currentOrderTable.widthProperty().subtract(424));
+    }
+
+    private void configurePendingOrderDetailsDialog() {
+        currentOrderTable.setOnMouseClicked(event -> {
+            if (event.getButton() != MouseButton.PRIMARY || event.getClickCount() != 2) {
+                return;
+            }
+            OrderResponse selectedOrder = currentOrderTable.getSelectionModel().getSelectedItem();
+            if (selectedOrder != null) {
+                showPendingOrderDetails(selectedOrder);
+            }
+        });
     }
 
     private void configureMenuActionColumn() {
