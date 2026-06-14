@@ -25,9 +25,12 @@ import javafx.concurrent.Task;
 import javafx.fxml.FXML;
 import javafx.fxml.FXMLLoader;
 import javafx.beans.property.ReadOnlyStringWrapper;
+import javafx.beans.property.ReadOnlyObjectWrapper;
 import javafx.geometry.Pos;
 import javafx.scene.Parent;
+import javafx.scene.control.Alert;
 import javafx.scene.control.Button;
+import javafx.scene.control.ButtonType;
 import javafx.scene.control.ComboBox;
 import javafx.scene.control.Label;
 import javafx.scene.control.TableCell;
@@ -40,6 +43,8 @@ import javafx.scene.layout.HBox;
 import java.io.IOException;
 import java.math.BigDecimal;
 import java.util.List;
+import java.util.Optional;
+import java.util.stream.Collectors;
 
 public class PosController {
     private final MenuClientService menuClientService = new MenuClientService();
@@ -47,7 +52,7 @@ public class PosController {
     private final PaymentClientService paymentClientService = new PaymentClientService();
     private final ObservableList<MenuItemResponse> allMenuItems = FXCollections.observableArrayList();
     private final ObservableList<MenuItemResponse> menuItems = FXCollections.observableArrayList();
-    private final ObservableList<OrderItemResponse> currentOrderItems = FXCollections.observableArrayList();
+    private final ObservableList<OrderResponse> pendingOrders = FXCollections.observableArrayList();
     private final ObservableList<CartItemViewModel> cartItems = FXCollections.observableArrayList();
     private OrderResponse currentOrder;
 
@@ -85,22 +90,22 @@ public class PosController {
     private Label currentOrderCreatedAtLabel;
 
     @FXML
-    private TableView<OrderItemResponse> currentOrderTable;
+    private TableView<OrderResponse> currentOrderTable;
 
     @FXML
-    private TableColumn<OrderItemResponse, String> currentOrderCodeColumn;
+    private TableColumn<OrderResponse, String> currentOrderCodeColumn;
 
     @FXML
-    private TableColumn<OrderItemResponse, String> currentOrderNameColumn;
+    private TableColumn<OrderResponse, String> currentOrderItemsColumn;
 
     @FXML
-    private TableColumn<OrderItemResponse, Integer> currentOrderQuantityColumn;
+    private TableColumn<OrderResponse, Integer> currentOrderQuantityColumn;
 
     @FXML
-    private TableColumn<OrderItemResponse, BigDecimal> currentOrderPriceColumn;
+    private TableColumn<OrderResponse, BigDecimal> currentOrderTotalColumn;
 
     @FXML
-    private TableColumn<OrderItemResponse, BigDecimal> currentOrderTotalColumn;
+    private TableColumn<OrderResponse, Void> currentOrderActionColumn;
 
     @FXML
     private Label currentOrderTotalLabel;
@@ -164,17 +169,15 @@ public class PosController {
         menuTable.setPlaceholder(new Label("Không có món phù hợp."));
         menuTable.setItems(menuItems);
 
-        currentOrderCodeColumn.setCellValueFactory(data -> new ReadOnlyStringWrapper(
-                currentOrder == null ? "" : UiFormatters.orderCode(currentOrder.getId())));
-        currentOrderNameColumn.setCellValueFactory(new PropertyValueFactory<>("itemName"));
-        currentOrderQuantityColumn.setCellValueFactory(new PropertyValueFactory<>("quantity"));
-        currentOrderPriceColumn.setCellValueFactory(new PropertyValueFactory<>("unitPrice"));
-        currentOrderTotalColumn.setCellValueFactory(new PropertyValueFactory<>("lineTotal"));
-        UiFormatters.useMoneyFormat(currentOrderPriceColumn);
+        currentOrderCodeColumn.setCellValueFactory(data -> new ReadOnlyStringWrapper(UiFormatters.orderCode(data.getValue().getId())));
+        currentOrderItemsColumn.setCellValueFactory(data -> new ReadOnlyStringWrapper(formatOrderItems(data.getValue())));
+        currentOrderQuantityColumn.setCellValueFactory(data -> new ReadOnlyObjectWrapper<>(totalQuantity(data.getValue())));
+        currentOrderTotalColumn.setCellValueFactory(new PropertyValueFactory<>("totalAmount"));
         UiFormatters.useMoneyFormat(currentOrderTotalColumn);
+        configureCurrentOrderActionColumn();
         currentOrderTable.setColumnResizePolicy(TableView.CONSTRAINED_RESIZE_POLICY_FLEX_LAST_COLUMN);
-        currentOrderTable.setPlaceholder(new Label("Chưa có món đã gọi."));
-        currentOrderTable.setItems(currentOrderItems);
+        currentOrderTable.setPlaceholder(new Label("Chưa có đơn chờ món."));
+        currentOrderTable.setItems(pendingOrders);
 
         cartNameColumn.setCellValueFactory(new PropertyValueFactory<>("name"));
         cartQuantityColumn.setCellValueFactory(new PropertyValueFactory<>("quantity"));
@@ -221,6 +224,22 @@ public class PosController {
     private void handleClearCart() {
         cartItems.clear();
         updateSummary();
+    }
+
+    private void completePendingOrder(OrderResponse order) {
+        Alert alert = new Alert(Alert.AlertType.CONFIRMATION);
+        alert.setTitle("Xác nhận hoàn thành");
+        alert.setHeaderText("Hoàn thành " + orderDisplayName(order) + "?");
+        alert.setContentText("Đơn sẽ biến mất khỏi danh sách chờ món.");
+        Optional<ButtonType> result = alert.showAndWait();
+        if (result.isPresent() && result.get() == ButtonType.OK) {
+            pendingOrders.remove(order);
+            if (currentOrder != null && currentOrder.getId() == order.getId()) {
+                currentOrder = null;
+                updateCurrentOrderSummary(null);
+            }
+            showSuccess("Đã hoàn thành " + orderDisplayName(order) + ".");
+        }
     }
 
     @FXML
@@ -270,7 +289,7 @@ public class PosController {
         task.setOnSucceeded(event -> {
             OrderResponse order = task.getValue();
             currentOrder = order;
-            currentOrderItems.setAll(order.getItems());
+            pendingOrders.add(0, order);
             currentOrderTable.refresh();
             updateCurrentOrderSummary(order);
             showSuccess("Đã thanh toán " + orderDisplayName(order) + " - Tổng: " + UiFormatters.money(order.getTotalAmount()));
@@ -521,6 +540,18 @@ public class PosController {
         return value != null && value.toLowerCase().contains(keyword);
     }
 
+    private static String formatOrderItems(OrderResponse order) {
+        return order.getItems().stream()
+                .map(item -> item.getQuantity() + "x " + item.getItemName())
+                .collect(Collectors.joining(", "));
+    }
+
+    private static int totalQuantity(OrderResponse order) {
+        return order.getItems().stream()
+                .mapToInt(OrderItemResponse::getQuantity)
+                .sum();
+    }
+
     private void configureMenuActionColumn() {
         menuActionColumn.setCellFactory(column -> new TableCell<>() {
             private final Button addButton = new Button("Thêm");
@@ -541,6 +572,29 @@ public class PosController {
             protected void updateItem(Void item, boolean empty) {
                 super.updateItem(item, empty);
                 setGraphic(empty ? null : addButton);
+            }
+        });
+    }
+
+    private void configureCurrentOrderActionColumn() {
+        currentOrderActionColumn.setCellFactory(column -> new TableCell<>() {
+            private final Button completeButton = new Button("Hoàn thành");
+
+            {
+                completeButton.getStyleClass().addAll("primary-button", "table-action-button");
+                completeButton.setMaxWidth(Double.MAX_VALUE);
+                completeButton.setOnAction(event -> {
+                    if (getIndex() < 0 || getIndex() >= getTableView().getItems().size()) {
+                        return;
+                    }
+                    completePendingOrder(getTableView().getItems().get(getIndex()));
+                });
+            }
+
+            @Override
+            protected void updateItem(Void item, boolean empty) {
+                super.updateItem(item, empty);
+                setGraphic(empty ? null : completeButton);
             }
         });
     }

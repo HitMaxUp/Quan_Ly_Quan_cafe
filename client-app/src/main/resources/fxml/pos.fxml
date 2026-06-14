@@ -67,7 +67,7 @@
 
                     <VBox spacing="12.0" HBox.hgrow="NEVER" styleClass="form-panel pos-order-panel">
                         <HBox alignment="CENTER_LEFT" spacing="10.0">
-                            <Label text="Số nhận nước / đơn hiện tại" styleClass="section-title"/>
+                            <Label text="Đơn chờ món" styleClass="section-title"/>
                             <Region HBox.hgrow="ALWAYS"/>
                             <Label fx:id="currentOrderCreatedAtLabel" styleClass="field-label"/>
                         </HBox>
@@ -79,10 +79,10 @@
                         <TableView fx:id="currentOrderTable" prefHeight="170.0" minHeight="130.0" styleClass="pos-table-large pos-fixed-table">
                             <columns>
                                 <TableColumn fx:id="currentOrderCodeColumn" text="Mã đơn" minWidth="82.0" prefWidth="88.0"/>
-                                <TableColumn fx:id="currentOrderNameColumn" text="Món đã gọi" minWidth="170.0" prefWidth="200.0"/>
+                                <TableColumn fx:id="currentOrderItemsColumn" text="Món đã gọi" minWidth="230.0" prefWidth="260.0" styleClass="text-list-column"/>
                                 <TableColumn fx:id="currentOrderQuantityColumn" text="SL" minWidth="56.0" prefWidth="60.0"/>
-                                <TableColumn fx:id="currentOrderPriceColumn" text="Đơn giá" minWidth="96.0" prefWidth="104.0"/>
-                                <TableColumn fx:id="currentOrderTotalColumn" text="Thành tiền" minWidth="108.0" prefWidth="118.0"/>
+                                <TableColumn fx:id="currentOrderTotalColumn" text="Tổng tiền" minWidth="100.0" prefWidth="110.0"/>
+                                <TableColumn fx:id="currentOrderActionColumn" text="" minWidth="104.0" prefWidth="110.0"/>
                             </columns>
                         </TableView>
 
