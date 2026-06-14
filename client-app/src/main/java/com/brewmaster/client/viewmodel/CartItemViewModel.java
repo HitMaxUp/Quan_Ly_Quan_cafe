@@ -33,6 +33,12 @@ public class CartItemViewModel {
         quantity++;
     }
 
+    public void decreaseQuantity() {
+        if (quantity > 1) {
+            quantity--;
+        }
+    }
+
     public BigDecimal getLineTotal() {
         return menuItem.getPrice().multiply(BigDecimal.valueOf(quantity));
     }

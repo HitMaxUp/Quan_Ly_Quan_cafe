@@ -341,6 +341,26 @@
     -fx-background-insets: 0;
 }
 
+.pos-fixed-table .scroll-bar:horizontal {
+    -fx-pref-height: 0;
+    -fx-max-height: 0;
+    -fx-opacity: 0;
+}
+
+.pos-fixed-table .column-header,
+.pos-fixed-table .table-cell {
+    -fx-alignment: CENTER;
+}
+
+.pos-fixed-table .table-row-cell {
+    -fx-cell-size: 38;
+}
+
+.pos-fixed-table .filler {
+    -fx-padding: 0;
+    -fx-background-insets: 0;
+}
+
 .pos-order-panel {
     -fx-min-width: 500;
     -fx-pref-width: 560;
@@ -360,6 +380,20 @@
     -fx-pref-height: 30;
     -fx-padding: 6 10;
     -fx-font-size: 13;
+}
+
+.quantity-button {
+    -fx-min-width: 28;
+    -fx-pref-width: 28;
+    -fx-min-height: 26;
+    -fx-pref-height: 26;
+    -fx-padding: 0;
+}
+
+.quantity-label {
+    -fx-min-width: 24;
+    -fx-alignment: CENTER;
+    -fx-font-weight: 700;
 }
 
 .pos-cart-actions .button {

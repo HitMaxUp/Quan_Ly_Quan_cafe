@@ -76,22 +76,23 @@
                             <Region HBox.hgrow="ALWAYS"/>
                             <Label fx:id="currentOrderTotalLabel" text="0 đ" styleClass="section-title"/>
                         </HBox>
-                        <TableView fx:id="currentOrderTable" prefHeight="170.0" minHeight="130.0" styleClass="pos-table-large">
+                        <TableView fx:id="currentOrderTable" prefHeight="170.0" minHeight="130.0" styleClass="pos-table-large pos-fixed-table">
                             <columns>
-                                <TableColumn fx:id="currentOrderNameColumn" text="Món đã gọi" prefWidth="250.0"/>
-                                <TableColumn fx:id="currentOrderQuantityColumn" text="SL" prefWidth="60.0"/>
-                                <TableColumn fx:id="currentOrderPriceColumn" text="Đơn giá" prefWidth="120.0"/>
-                                <TableColumn fx:id="currentOrderTotalColumn" text="Thành tiền" prefWidth="130.0"/>
+                                <TableColumn fx:id="currentOrderCodeColumn" text="Mã đơn" minWidth="82.0" prefWidth="88.0"/>
+                                <TableColumn fx:id="currentOrderNameColumn" text="Món đã gọi" minWidth="170.0" prefWidth="200.0"/>
+                                <TableColumn fx:id="currentOrderQuantityColumn" text="SL" minWidth="56.0" prefWidth="60.0"/>
+                                <TableColumn fx:id="currentOrderPriceColumn" text="Đơn giá" minWidth="96.0" prefWidth="104.0"/>
+                                <TableColumn fx:id="currentOrderTotalColumn" text="Thành tiền" minWidth="108.0" prefWidth="118.0"/>
                             </columns>
                         </TableView>
 
                         <Label text="Món sắp thêm" styleClass="section-title"/>
-                        <TableView fx:id="cartTable" prefHeight="145.0" minHeight="120.0">
+                        <TableView fx:id="cartTable" prefHeight="165.0" minHeight="165.0" maxHeight="165.0" styleClass="pos-fixed-table">
                             <columns>
-                                <TableColumn fx:id="cartNameColumn" text="Món" prefWidth="250.0"/>
-                                <TableColumn fx:id="cartQuantityColumn" text="SL" prefWidth="60.0"/>
-                                <TableColumn fx:id="cartPriceColumn" text="Giá" prefWidth="120.0"/>
-                                <TableColumn fx:id="cartTotalColumn" text="Tổng" prefWidth="130.0"/>
+                                <TableColumn fx:id="cartNameColumn" text="Món" minWidth="190.0" prefWidth="210.0"/>
+                                <TableColumn fx:id="cartQuantityColumn" text="SL" minWidth="112.0" prefWidth="116.0"/>
+                                <TableColumn fx:id="cartPriceColumn" text="Giá" minWidth="100.0" prefWidth="108.0"/>
+                                <TableColumn fx:id="cartTotalColumn" text="Tổng" minWidth="108.0" prefWidth="118.0"/>
                             </columns>
                         </TableView>
                         <HBox spacing="10.0" styleClass="pos-cart-actions">

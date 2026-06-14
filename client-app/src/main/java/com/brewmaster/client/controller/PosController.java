@@ -24,6 +24,8 @@ import javafx.collections.ObservableList;
 import javafx.concurrent.Task;
 import javafx.fxml.FXML;
 import javafx.fxml.FXMLLoader;
+import javafx.beans.property.ReadOnlyStringWrapper;
+import javafx.geometry.Pos;
 import javafx.scene.Parent;
 import javafx.scene.control.Button;
 import javafx.scene.control.ComboBox;
@@ -33,6 +35,7 @@ import javafx.scene.control.TableColumn;
 import javafx.scene.control.TableView;
 import javafx.scene.control.TextField;
 import javafx.scene.control.cell.PropertyValueFactory;
+import javafx.scene.layout.HBox;
 
 import java.io.IOException;
 import java.math.BigDecimal;
@@ -83,6 +86,9 @@ public class PosController {
 
     @FXML
     private TableView<OrderItemResponse> currentOrderTable;
+
+    @FXML
+    private TableColumn<OrderItemResponse, String> currentOrderCodeColumn;
 
     @FXML
     private TableColumn<OrderItemResponse, String> currentOrderNameColumn;
@@ -158,12 +164,15 @@ public class PosController {
         menuTable.setPlaceholder(new Label("Không có món phù hợp."));
         menuTable.setItems(menuItems);
 
+        currentOrderCodeColumn.setCellValueFactory(data -> new ReadOnlyStringWrapper(
+                currentOrder == null ? "" : UiFormatters.orderCode(currentOrder.getId())));
         currentOrderNameColumn.setCellValueFactory(new PropertyValueFactory<>("itemName"));
         currentOrderQuantityColumn.setCellValueFactory(new PropertyValueFactory<>("quantity"));
         currentOrderPriceColumn.setCellValueFactory(new PropertyValueFactory<>("unitPrice"));
         currentOrderTotalColumn.setCellValueFactory(new PropertyValueFactory<>("lineTotal"));
         UiFormatters.useMoneyFormat(currentOrderPriceColumn);
         UiFormatters.useMoneyFormat(currentOrderTotalColumn);
+        currentOrderTable.setColumnResizePolicy(TableView.CONSTRAINED_RESIZE_POLICY_FLEX_LAST_COLUMN);
         currentOrderTable.setPlaceholder(new Label("Chưa có món đã gọi."));
         currentOrderTable.setItems(currentOrderItems);
 
@@ -173,6 +182,8 @@ public class PosController {
         cartTotalColumn.setCellValueFactory(new PropertyValueFactory<>("lineTotal"));
         UiFormatters.useMoneyFormat(cartPriceColumn);
         UiFormatters.useMoneyFormat(cartTotalColumn);
+        configureCartQuantityColumn();
+        cartTable.setColumnResizePolicy(TableView.CONSTRAINED_RESIZE_POLICY_FLEX_LAST_COLUMN);
         cartTable.setPlaceholder(new Label("Chưa có món sắp thêm."));
         cartTable.setItems(cartItems);
 
@@ -260,6 +271,7 @@ public class PosController {
             OrderResponse order = task.getValue();
             currentOrder = order;
             currentOrderItems.setAll(order.getItems());
+            currentOrderTable.refresh();
             updateCurrentOrderSummary(order);
             showSuccess("Đã thanh toán " + orderDisplayName(order) + " - Tổng: " + UiFormatters.money(order.getTotalAmount()));
             cartItems.clear();
@@ -374,9 +386,6 @@ public class PosController {
             protected void succeeded() {
                 allMenuItems.setAll(loadedMenu);
                 applyMenuFilter();
-                currentOrder = null;
-                currentOrderItems.clear();
-                updateCurrentOrderSummary(null);
                 showSuccess("Đã tải dữ liệu POS.");
                 setBusy(false);
             }
@@ -415,11 +424,13 @@ public class PosController {
             currentOrderLabel.setText("Chưa có mã giao mở");
             currentOrderCreatedAtLabel.setText("");
             currentOrderTotalLabel.setText(UiFormatters.money(BigDecimal.ZERO));
+            currentOrderTable.refresh();
             return;
         }
         currentOrderLabel.setText(orderDisplayName(order));
         currentOrderCreatedAtLabel.setText(UiFormatters.dateTime(order.getCreatedAt()));
         currentOrderTotalLabel.setText(UiFormatters.money(order.getTotalAmount()));
+        currentOrderTable.refresh();
     }
 
     private void updatePaymentMethodState() {
@@ -518,6 +529,9 @@ public class PosController {
                 addButton.getStyleClass().addAll("primary-button", "table-action-button");
                 addButton.setMaxWidth(Double.MAX_VALUE);
                 addButton.setOnAction(event -> {
+                    if (getIndex() < 0 || getIndex() >= getTableView().getItems().size()) {
+                        return;
+                    }
                     MenuItemResponse item = getTableView().getItems().get(getIndex());
                     addMenuItemToCart(item);
                 });
@@ -527,6 +541,55 @@ public class PosController {
             protected void updateItem(Void item, boolean empty) {
                 super.updateItem(item, empty);
                 setGraphic(empty ? null : addButton);
+            }
+        });
+    }
+
+    private void configureCartQuantityColumn() {
+        cartQuantityColumn.setCellFactory(column -> new TableCell<>() {
+            private final Button decreaseButton = new Button("-");
+            private final Button increaseButton = new Button("+");
+            private final Label quantityLabel = new Label();
+            private final HBox controls = new HBox(6, decreaseButton, quantityLabel, increaseButton);
+
+            {
+                decreaseButton.getStyleClass().addAll("secondary-button", "quantity-button");
+                increaseButton.getStyleClass().addAll("secondary-button", "quantity-button");
+                quantityLabel.getStyleClass().add("quantity-label");
+                controls.setAlignment(Pos.CENTER);
+                decreaseButton.setOnAction(event -> {
+                    if (getIndex() < 0 || getIndex() >= getTableView().getItems().size()) {
+                        return;
+                    }
+                    CartItemViewModel item = getTableView().getItems().get(getIndex());
+                    if (item.getQuantity() <= 1) {
+                        cartItems.remove(item);
+                    } else {
+                        item.decreaseQuantity();
+                    }
+                    cartTable.refresh();
+                    updateSummary();
+                });
+                increaseButton.setOnAction(event -> {
+                    if (getIndex() < 0 || getIndex() >= getTableView().getItems().size()) {
+                        return;
+                    }
+                    CartItemViewModel item = getTableView().getItems().get(getIndex());
+                    item.increaseQuantity();
+                    cartTable.refresh();
+                    updateSummary();
+                });
+            }
+
+            @Override
+            protected void updateItem(Integer quantity, boolean empty) {
+                super.updateItem(quantity, empty);
+                if (empty || quantity == null) {
+                    setGraphic(null);
+                    return;
+                }
+                quantityLabel.setText(Integer.toString(quantity));
+                setGraphic(controls);
             }
         });
     }
