@@ -355,10 +355,6 @@
     -fx-padding: 0 6;
 }
 
-.pos-fixed-table .text-list-column .table-cell {
-    -fx-alignment: CENTER_LEFT;
-}
-
 .pos-fixed-table .table-row-cell {
     -fx-cell-size: 38;
 }
