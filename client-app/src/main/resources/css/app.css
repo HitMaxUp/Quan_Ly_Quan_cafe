@@ -331,6 +331,16 @@
     -fx-opacity: 0;
 }
 
+.pos-menu-table .column-header,
+.pos-menu-table .table-cell {
+    -fx-alignment: CENTER;
+}
+
+.pos-menu-table .filler {
+    -fx-padding: 0;
+    -fx-background-insets: 0;
+}
+
 .pos-order-panel {
     -fx-min-width: 500;
     -fx-pref-width: 560;
