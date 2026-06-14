@@ -62,7 +62,10 @@ public class TableHandler {
         if (session == null) {
             return ResponseBuilder.failure(request.getRequestId(), ErrorCode.AUTH_SESSION_EXPIRED, "Phiên đăng nhập đã hết hạn.");
         }
-        if (!session.getPermissions().contains(Permission.TABLE_MANAGE.name())) {
+        Permission requiredPermission = request.getType() == CommandType.TABLE_LIST
+                ? Permission.TABLE_VIEW
+                : Permission.TABLE_MANAGE;
+        if (!session.getPermissions().contains(requiredPermission.name())) {
             return ResponseBuilder.failure(request.getRequestId(), ErrorCode.AUTH_PERMISSION_DENIED, "Bạn không có quyền quản lý bàn.");
         }
         return null;

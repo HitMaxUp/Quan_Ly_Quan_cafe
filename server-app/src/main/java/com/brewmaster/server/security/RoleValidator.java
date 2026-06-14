@@ -26,6 +26,7 @@ public class RoleValidator {
                     Permission.CSV_EXPORT
             ));
             case STAFF -> names(EnumSet.of(
+                    Permission.TABLE_VIEW,
                     Permission.ORDER_CREATE,
                     Permission.ORDER_UPDATE,
                     Permission.ORDER_CHECKOUT,
