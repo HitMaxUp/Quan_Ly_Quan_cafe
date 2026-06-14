@@ -258,8 +258,8 @@
     -fx-font-weight: 900;
     -fx-border-width: 0;
     -fx-border-color: transparent;
-    -fx-border-radius: 0;
-    -fx-background-radius: 0;
+    -fx-border-radius: 8;
+    -fx-background-radius: 8;
     -fx-background-insets: 0;
     -fx-border-insets: 0;
     -fx-focus-color: transparent;
@@ -275,8 +275,8 @@
     -fx-font-weight: 900;
     -fx-border-width: 0;
     -fx-border-color: transparent;
-    -fx-border-radius: 0;
-    -fx-background-radius: 0;
+    -fx-border-radius: 8;
+    -fx-background-radius: 8;
     -fx-background-insets: 0;
     -fx-border-insets: 0;
     -fx-focus-color: transparent;
@@ -288,8 +288,8 @@
     -fx-background-color: #7c4025;
     -fx-text-fill: #ffffff;
     -fx-font-weight: 900;
-    -fx-border-radius: 0;
-    -fx-background-radius: 0;
+    -fx-border-radius: 8;
+    -fx-background-radius: 8;
     -fx-background-insets: 0;
     -fx-border-insets: 0;
     -fx-border-width: 0;
