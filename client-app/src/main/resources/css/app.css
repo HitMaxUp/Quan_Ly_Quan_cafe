@@ -116,6 +116,23 @@
     -fx-max-height: 50;
     -fx-background-insets: 0;
     -fx-border-insets: 0;
+    -fx-background-radius: 8;
+    -fx-border-radius: 8;
+    -fx-focus-color: transparent;
+    -fx-faint-focus-color: transparent;
+    -fx-border-width: 0;
+    -fx-border-color: transparent;
+    -fx-effect: none;
+}
+
+.sidebar .button:hover,
+.sidebar .button:focused,
+.sidebar .button:pressed,
+.sidebar .button:armed {
+    -fx-background-insets: 0;
+    -fx-border-insets: 0;
+    -fx-background-radius: 8;
+    -fx-border-radius: 8;
     -fx-focus-color: transparent;
     -fx-faint-focus-color: transparent;
     -fx-border-width: 0;
