@@ -350,6 +350,9 @@
 .pos-fixed-table .column-header,
 .pos-fixed-table .table-cell {
     -fx-alignment: CENTER;
+    -fx-text-overrun: ELLIPSIS;
+    -fx-wrap-text: false;
+    -fx-padding: 0 6;
 }
 
 .pos-fixed-table .text-list-column .table-cell {
@@ -366,8 +369,8 @@
 }
 
 .pos-order-panel {
-    -fx-min-width: 500;
-    -fx-pref-width: 560;
+    -fx-min-width: 560;
+    -fx-pref-width: 600;
     -fx-padding: 22;
 }
 

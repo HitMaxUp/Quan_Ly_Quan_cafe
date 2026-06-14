@@ -78,11 +78,11 @@
                         </HBox>
                         <TableView fx:id="currentOrderTable" prefHeight="170.0" minHeight="130.0" styleClass="pos-table-large pos-fixed-table">
                             <columns>
-                                <TableColumn fx:id="currentOrderCodeColumn" text="Mã đơn" minWidth="82.0" prefWidth="88.0"/>
-                                <TableColumn fx:id="currentOrderItemsColumn" text="Món đã gọi" minWidth="230.0" prefWidth="260.0" styleClass="text-list-column"/>
-                                <TableColumn fx:id="currentOrderQuantityColumn" text="SL" minWidth="56.0" prefWidth="60.0"/>
-                                <TableColumn fx:id="currentOrderTotalColumn" text="Tổng tiền" minWidth="100.0" prefWidth="110.0"/>
-                                <TableColumn fx:id="currentOrderActionColumn" text="" minWidth="104.0" prefWidth="110.0"/>
+                                <TableColumn fx:id="currentOrderCodeColumn" text="Mã đơn" minWidth="72.0" prefWidth="78.0" maxWidth="86.0"/>
+                                <TableColumn fx:id="currentOrderItemsColumn" text="Món đã gọi" minWidth="210.0" prefWidth="280.0" styleClass="text-list-column"/>
+                                <TableColumn fx:id="currentOrderQuantityColumn" text="SL" minWidth="44.0" prefWidth="48.0" maxWidth="56.0"/>
+                                <TableColumn fx:id="currentOrderTotalColumn" text="Tổng tiền" minWidth="88.0" prefWidth="96.0" maxWidth="108.0"/>
+                                <TableColumn fx:id="currentOrderActionColumn" text="" minWidth="88.0" prefWidth="92.0" maxWidth="102.0"/>
                             </columns>
                         </TableView>
 

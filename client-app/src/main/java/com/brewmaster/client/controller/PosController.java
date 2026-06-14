@@ -176,6 +176,7 @@ public class PosController {
         UiFormatters.useMoneyFormat(currentOrderTotalColumn);
         configureCurrentOrderActionColumn();
         currentOrderTable.setColumnResizePolicy(TableView.CONSTRAINED_RESIZE_POLICY_FLEX_LAST_COLUMN);
+        bindPendingOrderColumnWidths();
         currentOrderTable.setPlaceholder(new Label("Chưa có đơn chờ món."));
         currentOrderTable.setItems(pendingOrders);
 
@@ -550,6 +551,10 @@ public class PosController {
         return order.getItems().stream()
                 .mapToInt(OrderItemResponse::getQuantity)
                 .sum();
+    }
+
+    private void bindPendingOrderColumnWidths() {
+        currentOrderItemsColumn.prefWidthProperty().bind(currentOrderTable.widthProperty().subtract(424));
     }
 
     private void configureMenuActionColumn() {
