@@ -28,6 +28,7 @@ import javafx.scene.Parent;
 import javafx.scene.control.Button;
 import javafx.scene.control.ComboBox;
 import javafx.scene.control.Label;
+import javafx.scene.control.TableCell;
 import javafx.scene.control.TableColumn;
 import javafx.scene.control.TableView;
 import javafx.scene.control.TextField;
@@ -70,6 +71,9 @@ public class PosController {
 
     @FXML
     private TableColumn<MenuItemResponse, BigDecimal> menuPriceColumn;
+
+    @FXML
+    private TableColumn<MenuItemResponse, Void> menuActionColumn;
 
     @FXML
     private Label currentOrderLabel;
@@ -123,9 +127,6 @@ public class PosController {
     private Button saveOrderButton;
 
     @FXML
-    private Button addItemButton;
-
-    @FXML
     private Button removeItemButton;
 
     @FXML
@@ -152,6 +153,7 @@ public class PosController {
         menuCategoryColumn.setCellValueFactory(new PropertyValueFactory<>("category"));
         menuPriceColumn.setCellValueFactory(new PropertyValueFactory<>("price"));
         UiFormatters.useMoneyFormat(menuPriceColumn);
+        configureMenuActionColumn();
         menuTable.setPlaceholder(new Label("Không có món phù hợp."));
         menuTable.setItems(menuItems);
 
@@ -183,13 +185,7 @@ public class PosController {
         loadPosData();
     }
 
-    @FXML
-    private void handleAddItem() {
-        MenuItemResponse selectedItem = menuTable.getSelectionModel().getSelectedItem();
-        if (selectedItem == null) {
-            showError("Vui lòng chọn món.");
-            return;
-        }
+    private void addMenuItemToCart(MenuItemResponse selectedItem) {
         cartItems.stream()
                 .filter(item -> item.getMenuItemId() == selectedItem.getId())
                 .findFirst()
@@ -458,7 +454,7 @@ public class PosController {
 
     private void setBusy(boolean busy) {
         saveOrderButton.setDisable(busy);
-        addItemButton.setDisable(busy);
+        menuTable.setDisable(busy);
         removeItemButton.setDisable(busy);
         paymentMethodComboBox.setDisable(busy);
         amountReceivedField.setDisable(busy || paymentMethodComboBox.getValue() == PaymentMethod.CARD);
@@ -511,6 +507,27 @@ public class PosController {
 
     private static boolean containsIgnoreCase(String value, String keyword) {
         return value != null && value.toLowerCase().contains(keyword);
+    }
+
+    private void configureMenuActionColumn() {
+        menuActionColumn.setCellFactory(column -> new TableCell<>() {
+            private final Button addButton = new Button("Thêm");
+
+            {
+                addButton.getStyleClass().addAll("primary-button", "table-action-button");
+                addButton.setMaxWidth(Double.MAX_VALUE);
+                addButton.setOnAction(event -> {
+                    MenuItemResponse item = getTableView().getItems().get(getIndex());
+                    addMenuItemToCart(item);
+                });
+            }
+
+            @Override
+            protected void updateItem(Void item, boolean empty) {
+                super.updateItem(item, empty);
+                setGraphic(empty ? null : addButton);
+            }
+        });
     }
 
     private static void startTask(Task<?> task) {

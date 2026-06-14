@@ -57,13 +57,13 @@
                         <TableView fx:id="menuTable" VBox.vgrow="ALWAYS" minHeight="320.0">
                             <columns>
                                 <TableColumn fx:id="menuCodeColumn" text="Mã" prefWidth="90.0"/>
-                                <TableColumn fx:id="menuNameColumn" text="Tên món" prefWidth="260.0"/>
-                                <TableColumn fx:id="menuCategoryColumn" text="Nhóm món" prefWidth="150.0"/>
-                                <TableColumn fx:id="menuPriceColumn" text="Giá" prefWidth="110.0"/>
-                            </columns>
-                        </TableView>
-                        <Button fx:id="addItemButton" text="Thêm món" onAction="#handleAddItem" styleClass="primary-button" minWidth="160.0"/>
-                    </VBox>
+	                                <TableColumn fx:id="menuNameColumn" text="Tên món" prefWidth="260.0"/>
+	                                <TableColumn fx:id="menuCategoryColumn" text="Nhóm món" prefWidth="150.0"/>
+	                                <TableColumn fx:id="menuPriceColumn" text="Giá" prefWidth="110.0"/>
+	                                <TableColumn fx:id="menuActionColumn" text="" prefWidth="90.0"/>
+	                            </columns>
+	                        </TableView>
+	                    </VBox>
 
                     <VBox spacing="12.0" HBox.hgrow="NEVER" styleClass="form-panel pos-order-panel">
                         <HBox alignment="CENTER_LEFT" spacing="10.0">
