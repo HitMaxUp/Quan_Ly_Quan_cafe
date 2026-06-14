@@ -1,0 +1,341 @@
+.root {
+    -fx-font-family: "System";
+    -fx-background-color: #f6f2ec;
+}
+
+.login-root {
+    -fx-background-color: #f6f2ec;
+}
+
+.login-brand-panel {
+    -fx-background-color: #2d2018;
+    -fx-pref-width: 340;
+}
+
+.brand-title {
+    -fx-text-fill: #f8efe3;
+    -fx-font-size: 38;
+    -fx-font-weight: 700;
+}
+
+.brand-subtitle {
+    -fx-text-fill: #d99b5f;
+    -fx-font-size: 20;
+    -fx-font-weight: 700;
+}
+
+.brand-note {
+    -fx-text-fill: #e6d5c3;
+    -fx-font-size: 15;
+    -fx-line-spacing: 4;
+}
+
+.login-content {
+    -fx-padding: 48;
+}
+
+.login-card {
+    -fx-background-color: #ffffff;
+    -fx-background-radius: 8;
+    -fx-border-color: #eadfd3;
+    -fx-border-radius: 8;
+    -fx-padding: 34;
+    -fx-effect: dropshadow(gaussian, rgba(45, 32, 24, 0.12), 18, 0, 0, 8);
+}
+
+.form-title {
+    -fx-text-fill: #2d2018;
+    -fx-font-size: 26;
+    -fx-font-weight: 700;
+}
+
+.form-subtitle,
+.field-label {
+    -fx-text-fill: #67594d;
+    -fx-font-size: 14;
+}
+
+.text-field,
+.password-field {
+    -fx-background-color: #fbf8f4;
+    -fx-background-radius: 6;
+    -fx-border-color: #ddcfc0;
+    -fx-border-radius: 6;
+    -fx-font-size: 15;
+    -fx-padding: 12;
+}
+
+.primary-button {
+    -fx-background-color: #8f4d2e;
+    -fx-background-radius: 6;
+    -fx-text-fill: #ffffff;
+    -fx-font-size: 15;
+    -fx-font-weight: 700;
+    -fx-padding: 13 18;
+}
+
+.primary-button:hover {
+    -fx-background-color: #7c4025;
+}
+
+.message-label {
+    -fx-font-size: 14;
+    -fx-min-height: 24;
+}
+
+.message-error {
+    -fx-text-fill: #b42318;
+}
+
+.message-success {
+    -fx-text-fill: #137333;
+}
+
+.app-root {
+    -fx-background-color: #f6f2ec;
+    -fx-padding: 18;
+}
+
+.sidebar {
+    -fx-background-color: #2d2018;
+    -fx-background-radius: 10;
+    -fx-min-width: 240;
+    -fx-pref-width: 240;
+    -fx-max-width: 240;
+}
+
+.sidebar .button {
+    -fx-max-width: Infinity;
+    -fx-min-height: 50;
+    -fx-background-insets: 0;
+    -fx-focus-color: transparent;
+    -fx-faint-focus-color: transparent;
+    -fx-border-width: 0;
+    -fx-border-color: transparent;
+}
+
+.sidebar-title {
+    -fx-text-fill: #f8efe3;
+    -fx-font-size: 28;
+    -fx-font-weight: 700;
+}
+
+.sidebar-subtitle,
+.sidebar-user {
+    -fx-text-fill: #e6d5c3;
+    -fx-font-size: 14;
+}
+
+.content-pane {
+    -fx-padding: 0;
+}
+
+.screen-scroll-pane {
+    -fx-background-color: #f6f2ec;
+    -fx-background: #f6f2ec;
+    -fx-padding: 24;
+    -fx-background-insets: 0;
+}
+
+.screen-content {
+    -fx-min-width: 980;
+}
+
+.wide-screen-content {
+    -fx-min-width: 1120;
+}
+
+.dashboard-content {
+    -fx-min-width: 1120;
+}
+
+.page-title {
+    -fx-text-fill: #2d2018;
+    -fx-font-size: 28;
+    -fx-font-weight: 700;
+}
+
+.section-title {
+    -fx-text-fill: #2d2018;
+    -fx-font-size: 17;
+    -fx-font-weight: 700;
+}
+
+.form-panel {
+    -fx-background-color: #ffffff;
+    -fx-background-radius: 8;
+    -fx-border-color: #eadfd3;
+    -fx-border-radius: 8;
+    -fx-padding: 18;
+}
+
+.table-view {
+    -fx-background-color: #ffffff;
+    -fx-border-color: #eadfd3;
+    -fx-border-radius: 8;
+    -fx-background-radius: 8;
+}
+
+.combo-box,
+.text-area {
+    -fx-background-color: #fbf8f4;
+    -fx-background-radius: 6;
+    -fx-border-color: #ddcfc0;
+    -fx-border-radius: 6;
+    -fx-font-size: 14;
+}
+
+.secondary-button {
+    -fx-background-color: #efe5da;
+    -fx-background-radius: 8;
+    -fx-text-fill: #2d2018;
+    -fx-font-size: 14;
+    -fx-font-weight: 700;
+    -fx-padding: 10 14;
+    -fx-background-insets: 0;
+    -fx-border-width: 0;
+    -fx-border-color: transparent;
+}
+
+.secondary-button:hover {
+    -fx-background-color: #e4d6c7;
+}
+
+.sidebar .secondary-button:focused {
+    -fx-background-color: #efe5da;
+    -fx-text-fill: #2d2018;
+    -fx-background-insets: 0;
+    -fx-background-radius: 8;
+    -fx-focus-color: transparent;
+    -fx-faint-focus-color: transparent;
+    -fx-border-width: 0;
+    -fx-border-color: transparent;
+}
+
+.sidebar .active-sidebar-button {
+    -fx-background-color: #6f371f;
+    -fx-text-fill: #ffffff;
+    -fx-font-weight: 900;
+    -fx-border-width: 0;
+    -fx-border-color: transparent;
+    -fx-border-radius: 0;
+    -fx-background-radius: 0;
+    -fx-background-insets: 0;
+    -fx-focus-color: transparent;
+    -fx-faint-focus-color: transparent;
+}
+
+.sidebar .active-sidebar-button:focused,
+.sidebar .active-sidebar-button:pressed,
+.sidebar .active-sidebar-button:armed {
+    -fx-background-color: #6f371f;
+    -fx-text-fill: #ffffff;
+    -fx-font-weight: 900;
+    -fx-border-width: 0;
+    -fx-border-color: transparent;
+    -fx-border-radius: 0;
+    -fx-background-radius: 0;
+    -fx-background-insets: 0;
+    -fx-focus-color: transparent;
+    -fx-faint-focus-color: transparent;
+}
+
+.sidebar .active-sidebar-button:hover {
+    -fx-background-color: #7c4025;
+    -fx-text-fill: #ffffff;
+    -fx-font-weight: 900;
+    -fx-border-radius: 0;
+    -fx-background-radius: 0;
+    -fx-background-insets: 0;
+}
+
+.pos-main-layout {
+    -fx-background-color: #f6f2ec;
+    -fx-padding: 24;
+    -fx-min-width: 0;
+}
+
+.pos-menu-pane {
+    -fx-min-width: 500;
+}
+
+.pos-order-panel {
+    -fx-min-width: 500;
+    -fx-pref-width: 560;
+    -fx-padding: 14;
+}
+
+.pos-table-large {
+    -fx-min-height: 130;
+}
+
+.pos-action-button {
+    -fx-min-width: 88;
+}
+
+.pos-cart-actions .button {
+    -fx-min-width: 118;
+}
+
+.danger-button {
+    -fx-background-color: #b42318;
+    -fx-background-radius: 6;
+    -fx-text-fill: #ffffff;
+    -fx-font-size: 14;
+    -fx-font-weight: 700;
+    -fx-padding: 10 14;
+}
+
+.summary-panel {
+    -fx-background-color: #fbf8f4;
+    -fx-background-radius: 8;
+    -fx-border-color: #eadfd3;
+    -fx-border-radius: 8;
+    -fx-padding: 10 14;
+}
+
+.chart-panel {
+    -fx-padding: 18 20 12 20;
+}
+
+.chart {
+    -fx-padding: 4 0 0 0;
+    -fx-background-color: transparent;
+}
+
+.chart-plot-background {
+    -fx-background-color: #fbf8f4;
+}
+
+.chart-vertical-grid-lines,
+.chart-horizontal-grid-lines {
+    -fx-stroke: #eadfd3;
+}
+
+.axis {
+    -fx-tick-label-fill: #67594d;
+    -fx-tick-label-font-size: 11;
+}
+
+.axis:bottom {
+    -fx-border-color: #d9cabc transparent transparent transparent;
+}
+
+.axis:left {
+    -fx-border-color: transparent #d9cabc transparent transparent;
+}
+
+.default-color0.chart-series-line {
+    -fx-stroke: #8f4d2e;
+    -fx-stroke-width: 3;
+}
+
+.default-color0.chart-line-symbol {
+    -fx-background-color: #8f4d2e, #ffffff;
+    -fx-background-radius: 6px;
+    -fx-padding: 5px;
+}
+
+.default-color0.chart-bar {
+    -fx-bar-fill: #8f4d2e;
+}

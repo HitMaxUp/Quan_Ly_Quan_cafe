@@ -1,0 +1,55 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.geometry.Insets?>
+<?import javafx.scene.control.Button?>
+<?import javafx.scene.control.Label?>
+<?import javafx.scene.control.PasswordField?>
+<?import javafx.scene.control.TextField?>
+<?import javafx.scene.layout.BorderPane?>
+<?import javafx.scene.layout.HBox?>
+<?import javafx.scene.layout.Region?>
+<?import javafx.scene.layout.VBox?>
+
+<BorderPane styleClass="login-root"
+            xmlns="http://javafx.com/javafx/21"
+            xmlns:fx="http://javafx.com/fxml/1"
+            fx:controller="com.brewmaster.client.controller.LoginController">
+    <left>
+        <VBox styleClass="login-brand-panel" spacing="18.0">
+            <padding>
+                <Insets top="52.0" right="42.0" bottom="52.0" left="42.0"/>
+            </padding>
+            <Label text="BrewMaster" styleClass="brand-title"/>
+            <Label text="Cafe POS" styleClass="brand-subtitle"/>
+            <Region VBox.vgrow="ALWAYS"/>
+            <Label text="Quy trình demo: chọn điểm giao, tạo đơn, thanh toán, cập nhật doanh thu và tồn kho."
+                   wrapText="true"
+                   styleClass="brand-note"/>
+        </VBox>
+    </left>
+    <center>
+        <HBox alignment="CENTER" styleClass="login-content">
+            <VBox maxWidth="420.0" spacing="16.0" styleClass="login-card">
+                <Label text="Đăng nhập hệ thống" styleClass="form-title"/>
+                <Label text="Nhân viên dùng tài khoản được cấp để vào POS." wrapText="true" styleClass="form-subtitle"/>
+
+                <VBox spacing="8.0">
+                    <Label text="Tên đăng nhập" styleClass="field-label"/>
+                    <TextField fx:id="usernameField" promptText="admin" onAction="#handleLogin"/>
+                </VBox>
+
+                <VBox spacing="8.0">
+                    <Label text="Mật khẩu" styleClass="field-label"/>
+                    <PasswordField fx:id="passwordField" promptText="Nhập mật khẩu" onAction="#handleLogin"/>
+                </VBox>
+
+                <Button fx:id="loginButton"
+                        text="Đăng nhập"
+                        maxWidth="Infinity"
+                        onAction="#handleLogin"
+                        styleClass="primary-button"/>
+                <Label fx:id="messageLabel" wrapText="true" styleClass="message-label"/>
+            </VBox>
+        </HBox>
+    </center>
+</BorderPane>

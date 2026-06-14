@@ -1,0 +1,118 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.geometry.Insets?>
+<?import javafx.scene.control.Button?>
+<?import javafx.scene.control.ComboBox?>
+<?import javafx.scene.control.Label?>
+<?import javafx.scene.control.ScrollPane?>
+<?import javafx.scene.control.TableColumn?>
+<?import javafx.scene.control.TableView?>
+<?import javafx.scene.control.TextField?>
+<?import javafx.scene.layout.BorderPane?>
+<?import javafx.scene.layout.GridPane?>
+<?import javafx.scene.layout.HBox?>
+<?import javafx.scene.layout.Region?>
+<?import javafx.scene.layout.VBox?>
+
+<BorderPane styleClass="app-root"
+            xmlns="http://javafx.com/javafx/21"
+            xmlns:fx="http://javafx.com/fxml/1"
+            fx:controller="com.brewmaster.client.controller.InventoryController">
+    <left>
+        <VBox spacing="12.0" styleClass="sidebar">
+            <padding>
+                <Insets top="28.0" right="20.0" bottom="28.0" left="20.0"/>
+            </padding>
+            <Label text="BrewMaster" styleClass="sidebar-title"/>
+            <Label text="Kho" styleClass="sidebar-subtitle"/>
+            <Button text="Tổng quan" onAction="#openDashboardScreen" styleClass="secondary-button"/>
+            <Button text="POS" onAction="#openPosScreen" styleClass="secondary-button"/>
+            <Button text="Doanh thu" onAction="#openPaymentScreen" styleClass="secondary-button"/>
+            <Button text="Thực đơn" onAction="#openMenuScreen" styleClass="secondary-button"/>
+            <Button text="Bàn" onAction="#openTableScreen" styleClass="secondary-button"/>
+            <Button text="Kho" onAction="#openInventoryScreen" styleClass="secondary-button active-sidebar-button"/>
+            <Button text="Nhân viên" onAction="#openEmployeeScreen" styleClass="secondary-button"/>
+            <Button text="CSV" onAction="#openCsvScreen" styleClass="secondary-button"/>
+            <Region VBox.vgrow="ALWAYS"/>
+            <Button text="Đăng xuất" onAction="#handleLogout" styleClass="danger-button"/>
+            <Label text="Tồn nguyên liệu và cảnh báo sắp hết" wrapText="true" styleClass="sidebar-user"/>
+        </VBox>
+    </left>
+    <center>
+        <ScrollPane fitToHeight="true" fitToWidth="true" hbarPolicy="AS_NEEDED" vbarPolicy="AS_NEEDED" styleClass="screen-scroll-pane">
+        <VBox spacing="16.0" styleClass="content-pane wide-screen-content">
+            <HBox alignment="CENTER_LEFT" spacing="12.0">
+                <Label text="Quản lý kho" styleClass="page-title"/>
+                <Region HBox.hgrow="ALWAYS"/>
+                <Button text="Làm mới" onAction="#handleRefresh" styleClass="secondary-button"/>
+            </HBox>
+
+            <HBox spacing="16.0" VBox.vgrow="ALWAYS">
+                <VBox spacing="10.0" HBox.hgrow="ALWAYS">
+                    <Label text="Nguyên liệu" styleClass="section-title"/>
+                    <TableView fx:id="ingredientTable" VBox.vgrow="ALWAYS">
+                        <columns>
+                            <TableColumn fx:id="codeColumn" text="Mã NL" prefWidth="90.0"/>
+                            <TableColumn fx:id="nameColumn" text="Nguyên liệu" prefWidth="180.0"/>
+                            <TableColumn fx:id="unitColumn" text="Đơn vị" prefWidth="80.0"/>
+                            <TableColumn fx:id="quantityColumn" text="Tồn kho" prefWidth="110.0"/>
+                            <TableColumn fx:id="thresholdColumn" text="Mức cảnh báo" prefWidth="120.0"/>
+                            <TableColumn fx:id="statusColumn" text="Trạng thái" prefWidth="100.0"/>
+                            <TableColumn fx:id="lowStockColumn" text="Sắp hết" prefWidth="80.0"/>
+                        </columns>
+                    </TableView>
+
+                    <Label text="Nhật ký kho" styleClass="section-title"/>
+                    <TableView fx:id="logTable" prefHeight="210.0">
+                        <columns>
+                            <TableColumn fx:id="logIngredientColumn" text="Nguyên liệu" prefWidth="150.0"/>
+                            <TableColumn fx:id="logTypeColumn" text="Loại" prefWidth="120.0"/>
+                            <TableColumn fx:id="logChangeColumn" text="Thay đổi" prefWidth="100.0"/>
+                            <TableColumn fx:id="logAfterColumn" text="Sau cập nhật" prefWidth="100.0"/>
+                            <TableColumn fx:id="logReasonColumn" text="Lý do" prefWidth="180.0"/>
+                            <TableColumn fx:id="logCreatedAtColumn" text="Thời gian tạo" prefWidth="170.0"/>
+                        </columns>
+                    </TableView>
+                </VBox>
+
+                <VBox spacing="12.0" prefWidth="390.0" styleClass="form-panel">
+                    <Label text="Chi tiết nguyên liệu" styleClass="section-title"/>
+                    <GridPane hgap="12.0" vgap="10.0">
+                        <Label text="Tên nguyên liệu" GridPane.columnIndex="0" GridPane.rowIndex="0" styleClass="field-label"/>
+                        <TextField fx:id="nameField" GridPane.columnIndex="1" GridPane.rowIndex="0"/>
+
+                        <Label text="Đơn vị" GridPane.columnIndex="0" GridPane.rowIndex="1" styleClass="field-label"/>
+                        <TextField fx:id="unitField" GridPane.columnIndex="1" GridPane.rowIndex="1"/>
+
+                        <Label text="Tồn hiện có" GridPane.columnIndex="0" GridPane.rowIndex="2" styleClass="field-label"/>
+                        <TextField fx:id="quantityField" GridPane.columnIndex="1" GridPane.rowIndex="2"/>
+
+                        <Label text="Ngưỡng cảnh báo" GridPane.columnIndex="0" GridPane.rowIndex="3" styleClass="field-label"/>
+                        <TextField fx:id="thresholdField" GridPane.columnIndex="1" GridPane.rowIndex="3"/>
+
+                        <Label text="Trạng thái" GridPane.columnIndex="0" GridPane.rowIndex="4" styleClass="field-label"/>
+                        <ComboBox fx:id="statusComboBox" maxWidth="Infinity" GridPane.columnIndex="1" GridPane.rowIndex="4"/>
+                    </GridPane>
+                    <HBox spacing="10.0">
+                        <Button fx:id="saveButton" text="Lưu" onAction="#handleSave" styleClass="primary-button"/>
+                        <Button fx:id="deleteButton" text="Xóa" onAction="#handleDelete" styleClass="danger-button"/>
+                        <Button text="Xóa form" onAction="#handleClear" styleClass="secondary-button"/>
+                    </HBox>
+
+                    <VBox spacing="10.0" styleClass="summary-panel">
+                        <Label text="Điều chỉnh tồn kho" styleClass="section-title"/>
+                        <TextField fx:id="adjustmentQuantityField" promptText="Số lượng"/>
+                        <TextField fx:id="reasonField" promptText="Lý do"/>
+                        <HBox spacing="10.0">
+                            <Button fx:id="stockInButton" text="Nhập kho" onAction="#handleStockIn" styleClass="primary-button"/>
+                            <Button fx:id="stockOutButton" text="Xuất kho" onAction="#handleStockOut" styleClass="danger-button"/>
+                        </HBox>
+                    </VBox>
+
+                    <Label fx:id="messageLabel" wrapText="true" styleClass="message-label"/>
+                </VBox>
+            </HBox>
+        </VBox>
+        </ScrollPane>
+    </center>
+</BorderPane>

@@ -1,0 +1,126 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.geometry.Insets?>
+<?import javafx.scene.control.Button?>
+<?import javafx.scene.control.ComboBox?>
+<?import javafx.scene.control.Label?>
+<?import javafx.scene.control.TableColumn?>
+<?import javafx.scene.control.TableView?>
+<?import javafx.scene.control.TextField?>
+<?import javafx.scene.layout.BorderPane?>
+<?import javafx.scene.layout.HBox?>
+<?import javafx.scene.layout.Region?>
+<?import javafx.scene.layout.VBox?>
+
+<BorderPane styleClass="app-root"
+            xmlns="http://javafx.com/javafx/21"
+            xmlns:fx="http://javafx.com/fxml/1"
+            fx:controller="com.brewmaster.client.controller.PosController">
+    <left>
+        <VBox spacing="12.0" styleClass="sidebar">
+            <padding>
+                <Insets top="28.0" right="20.0" bottom="28.0" left="20.0"/>
+            </padding>
+            <Label text="BrewMaster" styleClass="sidebar-title"/>
+            <Label text="POS bán hàng" styleClass="sidebar-subtitle"/>
+            <Button fx:id="dashboardNavButton" text="Tổng quan" onAction="#openDashboardScreen" styleClass="secondary-button"/>
+            <Button text="POS" onAction="#openPosScreen" styleClass="secondary-button active-sidebar-button"/>
+            <Button fx:id="paymentNavButton" text="Doanh thu" onAction="#openPaymentScreen" styleClass="secondary-button"/>
+            <Button fx:id="menuNavButton" text="Thực đơn" onAction="#openMenuScreen" styleClass="secondary-button"/>
+            <Button fx:id="tableNavButton" text="Bàn" onAction="#openTableScreen" styleClass="secondary-button"/>
+            <Button fx:id="inventoryNavButton" text="Kho" onAction="#openInventoryScreen" styleClass="secondary-button"/>
+            <Button fx:id="employeeNavButton" text="Nhân viên" onAction="#openEmployeeScreen" styleClass="secondary-button"/>
+            <Button fx:id="csvNavButton" text="CSV" onAction="#openCsvScreen" styleClass="secondary-button"/>
+            <Region VBox.vgrow="ALWAYS"/>
+            <Button text="Đăng xuất" onAction="#handleLogout" styleClass="danger-button"/>
+            <Label text="Tạo đơn tại quầy - thanh toán - lấy số nhận nước" wrapText="true" styleClass="sidebar-user"/>
+        </VBox>
+    </left>
+    <center>
+        <VBox spacing="12.0" styleClass="content-pane pos-main-layout">
+                <HBox alignment="CENTER_LEFT" spacing="12.0">
+                    <Label text="POS bán hàng" styleClass="page-title"/>
+                    <Region HBox.hgrow="ALWAYS"/>
+                    <Label text="Loại đơn" styleClass="field-label"/>
+                    <ComboBox fx:id="orderTypeComboBox" prefWidth="230.0"/>
+                    <Label text="Bàn" styleClass="field-label"/>
+                    <ComboBox fx:id="tableComboBox" prefWidth="330.0"/>
+                </HBox>
+
+                <HBox spacing="18.0" VBox.vgrow="ALWAYS">
+                    <VBox spacing="10.0" HBox.hgrow="ALWAYS" styleClass="pos-menu-pane">
+                        <HBox alignment="CENTER_LEFT" spacing="10.0">
+                            <Label text="Danh sách món" styleClass="section-title"/>
+                            <Region HBox.hgrow="ALWAYS"/>
+                            <TextField fx:id="menuSearchField" promptText="Tìm mã, món hoặc danh mục" onAction="#handleSearchMenu" HBox.hgrow="ALWAYS" minWidth="260.0"/>
+                            <Button text="Tìm" onAction="#handleSearchMenu" styleClass="secondary-button pos-action-button"/>
+                            <Button text="Xóa lọc" onAction="#handleClearMenuSearch" styleClass="secondary-button pos-action-button"/>
+                        </HBox>
+                        <TableView fx:id="menuTable" VBox.vgrow="ALWAYS" minHeight="320.0">
+                            <columns>
+                                <TableColumn fx:id="menuCodeColumn" text="Mã" prefWidth="90.0"/>
+                                <TableColumn fx:id="menuNameColumn" text="Tên món" prefWidth="260.0"/>
+                                <TableColumn fx:id="menuCategoryColumn" text="Nhóm món" prefWidth="150.0"/>
+                                <TableColumn fx:id="menuPriceColumn" text="Giá" prefWidth="110.0"/>
+                            </columns>
+                        </TableView>
+                        <Button fx:id="addItemButton" text="Thêm món" onAction="#handleAddItem" styleClass="primary-button" minWidth="160.0"/>
+                    </VBox>
+
+                    <VBox spacing="8.0" HBox.hgrow="NEVER" styleClass="form-panel pos-order-panel">
+                        <HBox alignment="CENTER_LEFT" spacing="8.0">
+                            <Label text="Số nhận nước / đơn hiện tại" styleClass="section-title"/>
+                            <Region HBox.hgrow="ALWAYS"/>
+                            <Label fx:id="currentOrderCreatedAtLabel" styleClass="field-label"/>
+                        </HBox>
+                        <HBox alignment="CENTER_LEFT" spacing="8.0">
+                            <Label fx:id="currentOrderLabel" text="Chưa có đơn mở" styleClass="field-label"/>
+                            <Region HBox.hgrow="ALWAYS"/>
+                            <Label fx:id="currentOrderTotalLabel" text="0 đ" styleClass="section-title"/>
+                        </HBox>
+                        <TableView fx:id="currentOrderTable" prefHeight="170.0" minHeight="130.0" styleClass="pos-table-large">
+                            <columns>
+                                <TableColumn fx:id="currentOrderNameColumn" text="Món đã gọi" prefWidth="250.0"/>
+                                <TableColumn fx:id="currentOrderQuantityColumn" text="SL" prefWidth="60.0"/>
+                                <TableColumn fx:id="currentOrderPriceColumn" text="Đơn giá" prefWidth="120.0"/>
+                                <TableColumn fx:id="currentOrderTotalColumn" text="Thành tiền" prefWidth="130.0"/>
+                            </columns>
+                        </TableView>
+
+                        <Label text="Món sắp thêm" styleClass="section-title"/>
+                        <TableView fx:id="cartTable" prefHeight="145.0" minHeight="120.0">
+                            <columns>
+                                <TableColumn fx:id="cartNameColumn" text="Món" prefWidth="250.0"/>
+                                <TableColumn fx:id="cartQuantityColumn" text="SL" prefWidth="60.0"/>
+                                <TableColumn fx:id="cartPriceColumn" text="Giá" prefWidth="120.0"/>
+                                <TableColumn fx:id="cartTotalColumn" text="Tổng" prefWidth="130.0"/>
+                            </columns>
+                        </TableView>
+                        <HBox spacing="10.0" styleClass="pos-cart-actions">
+                            <Button fx:id="removeItemButton" text="Xóa món" onAction="#handleRemoveItem" styleClass="danger-button"/>
+                            <Button text="Xóa giỏ" onAction="#handleClearCart" styleClass="secondary-button"/>
+                        </HBox>
+                        <VBox spacing="8.0" styleClass="summary-panel">
+                            <HBox>
+                                <Label text="Số món" styleClass="field-label"/>
+                                <Region HBox.hgrow="ALWAYS"/>
+                                <Label fx:id="itemCountLabel" text="0" styleClass="section-title"/>
+                            </HBox>
+                            <HBox>
+                                <Label text="Tổng tiền" styleClass="field-label"/>
+                                <Region HBox.hgrow="ALWAYS"/>
+                                <Label fx:id="orderTotalLabel" text="0.00" styleClass="page-title"/>
+                            </HBox>
+                        </VBox>
+                        <HBox alignment="CENTER_LEFT" spacing="10.0">
+                            <Label text="Thanh toán" styleClass="field-label"/>
+                            <ComboBox fx:id="paymentMethodComboBox" prefWidth="150.0"/>
+                            <TextField fx:id="amountReceivedField" promptText="Tiền khách đưa" HBox.hgrow="ALWAYS"/>
+                        </HBox>
+                        <Button fx:id="saveOrderButton" text="Xác nhận &amp; thanh toán" onAction="#handleSaveOrder" maxWidth="Infinity" styleClass="primary-button"/>
+                        <Label fx:id="messageLabel" wrapText="true" styleClass="message-label"/>
+                    </VBox>
+                </HBox>
+        </VBox>
+    </center>
+</BorderPane>

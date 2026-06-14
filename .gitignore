@@ -1,0 +1,15 @@
+.DS_Store
+.idea/
+.vscode/
+
+target/
+**/target/
+
+logs/*
+!logs/.gitkeep
+*.log
+
+.env
+!.env.example
+
+*.class

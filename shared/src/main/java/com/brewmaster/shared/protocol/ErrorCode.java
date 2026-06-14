@@ -1,0 +1,15 @@
+package com.brewmaster.shared.protocol;
+
+public enum ErrorCode {
+    OK,
+    VALIDATION_ERROR,
+    AUTH_INVALID_CREDENTIALS,
+    AUTH_ACCOUNT_LOCKED,
+    AUTH_SESSION_EXPIRED,
+    AUTH_PERMISSION_DENIED,
+    ORDER_TABLE_OCCUPIED,
+    ORDER_EMPTY,
+    INVENTORY_NOT_ENOUGH,
+    CSV_INVALID_FORMAT,
+    SERVER_ERROR
+}

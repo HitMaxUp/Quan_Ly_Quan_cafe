@@ -1,0 +1,92 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.geometry.Insets?>
+<?import javafx.scene.control.Button?>
+<?import javafx.scene.control.ComboBox?>
+<?import javafx.scene.control.Label?>
+<?import javafx.scene.control.ScrollPane?>
+<?import javafx.scene.control.TableColumn?>
+<?import javafx.scene.control.TableView?>
+<?import javafx.scene.control.TextArea?>
+<?import javafx.scene.control.TextField?>
+<?import javafx.scene.layout.BorderPane?>
+<?import javafx.scene.layout.GridPane?>
+<?import javafx.scene.layout.HBox?>
+<?import javafx.scene.layout.Region?>
+<?import javafx.scene.layout.VBox?>
+
+<BorderPane styleClass="app-root"
+            xmlns="http://javafx.com/javafx/21"
+            xmlns:fx="http://javafx.com/fxml/1"
+            fx:controller="com.brewmaster.client.controller.MenuController">
+    <left>
+        <VBox spacing="12.0" styleClass="sidebar">
+            <padding>
+                <Insets top="28.0" right="20.0" bottom="28.0" left="20.0"/>
+            </padding>
+            <Label text="BrewMaster" styleClass="sidebar-title"/>
+            <Label text="Quản lý thực đơn" styleClass="sidebar-subtitle"/>
+            <Button text="Tổng quan" onAction="#openDashboardScreen" styleClass="secondary-button"/>
+            <Button text="POS" onAction="#openPosScreen" styleClass="secondary-button"/>
+            <Button text="Doanh thu" onAction="#openPaymentScreen" styleClass="secondary-button"/>
+            <Button text="Thực đơn" onAction="#openMenuScreen" styleClass="secondary-button active-sidebar-button"/>
+            <Button text="Bàn" onAction="#openTableScreen" styleClass="secondary-button"/>
+            <Button text="Kho" onAction="#openInventoryScreen" styleClass="secondary-button"/>
+            <Button text="Nhân viên" onAction="#openEmployeeScreen" styleClass="secondary-button"/>
+            <Button text="CSV" onAction="#openCsvScreen" styleClass="secondary-button"/>
+            <Region VBox.vgrow="ALWAYS"/>
+            <Button text="Đăng xuất" onAction="#handleLogout" styleClass="danger-button"/>
+            <Label fx:id="userLabel" wrapText="true" styleClass="sidebar-user"/>
+        </VBox>
+    </left>
+    <center>
+        <ScrollPane fitToHeight="true" fitToWidth="true" hbarPolicy="AS_NEEDED" vbarPolicy="AS_NEEDED" styleClass="screen-scroll-pane">
+        <VBox spacing="18.0" styleClass="content-pane screen-content">
+            <HBox alignment="CENTER_LEFT" spacing="12.0">
+                <Label text="Danh sách món" styleClass="page-title"/>
+                <Region HBox.hgrow="ALWAYS"/>
+                <TextField fx:id="searchField" promptText="Tìm theo mã, tên hoặc danh mục" onAction="#handleSearch"/>
+                <Button text="Tìm" onAction="#handleSearch" styleClass="secondary-button"/>
+                <Button text="Làm mới" onAction="#handleRefresh" styleClass="secondary-button"/>
+            </HBox>
+
+            <TableView fx:id="menuTable" VBox.vgrow="ALWAYS">
+                <columns>
+                    <TableColumn fx:id="codeColumn" text="Mã món" prefWidth="100.0"/>
+                    <TableColumn fx:id="nameColumn" text="Tên món" prefWidth="220.0"/>
+                    <TableColumn fx:id="categoryColumn" text="Nhóm" prefWidth="150.0"/>
+                    <TableColumn fx:id="priceColumn" text="Giá bán" prefWidth="120.0"/>
+                    <TableColumn fx:id="statusColumn" text="Trạng thái" prefWidth="120.0"/>
+                </columns>
+            </TableView>
+
+            <VBox spacing="12.0" styleClass="form-panel">
+                <Label text="Chi tiết món" styleClass="section-title"/>
+                <GridPane hgap="12.0" vgap="10.0">
+                    <Label text="Mã món" GridPane.columnIndex="0" GridPane.rowIndex="0" styleClass="field-label"/>
+                    <TextField fx:id="codeField" promptText="CF01" GridPane.columnIndex="1" GridPane.rowIndex="0"/>
+                    <Label text="Tên món" GridPane.columnIndex="2" GridPane.rowIndex="0" styleClass="field-label"/>
+                    <TextField fx:id="nameField" GridPane.columnIndex="3" GridPane.rowIndex="0"/>
+
+                    <Label text="Nhóm món" GridPane.columnIndex="0" GridPane.rowIndex="1" styleClass="field-label"/>
+                    <TextField fx:id="categoryField" GridPane.columnIndex="1" GridPane.rowIndex="1"/>
+                    <Label text="Giá bán" GridPane.columnIndex="2" GridPane.rowIndex="1" styleClass="field-label"/>
+                    <TextField fx:id="priceField" GridPane.columnIndex="3" GridPane.rowIndex="1"/>
+
+                    <Label text="Trạng thái" GridPane.columnIndex="0" GridPane.rowIndex="2" styleClass="field-label"/>
+                    <ComboBox fx:id="statusComboBox" maxWidth="Infinity" GridPane.columnIndex="1" GridPane.rowIndex="2"/>
+
+                    <Label text="Mô tả" GridPane.columnIndex="0" GridPane.rowIndex="3" styleClass="field-label"/>
+                    <TextArea fx:id="descriptionField" prefRowCount="3" wrapText="true" GridPane.columnIndex="1" GridPane.rowIndex="3" GridPane.columnSpan="3"/>
+                </GridPane>
+                <HBox alignment="CENTER_LEFT" spacing="10.0">
+                    <Button fx:id="saveButton" text="Lưu" onAction="#handleSave" styleClass="primary-button"/>
+                    <Button fx:id="deleteButton" text="Xóa" onAction="#handleDelete" styleClass="danger-button"/>
+                    <Button text="Xóa form" onAction="#handleClear" styleClass="secondary-button"/>
+                    <Label fx:id="messageLabel" wrapText="true" styleClass="message-label"/>
+                </HBox>
+            </VBox>
+        </VBox>
+        </ScrollPane>
+    </center>
+</BorderPane>
