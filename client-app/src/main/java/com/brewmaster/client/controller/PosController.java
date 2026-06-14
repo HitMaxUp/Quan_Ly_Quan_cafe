@@ -5,14 +5,12 @@ import com.brewmaster.client.service.ClientSession;
 import com.brewmaster.client.service.MenuClientService;
 import com.brewmaster.client.service.OrderClientService;
 import com.brewmaster.client.service.PaymentClientService;
-import com.brewmaster.client.service.TableClientService;
 import com.brewmaster.client.util.LogoutSupport;
 import com.brewmaster.client.util.UiFormatters;
 import com.brewmaster.client.viewmodel.CartItemViewModel;
 import com.brewmaster.shared.dto.request.CreateOrderRequest;
 import com.brewmaster.shared.dto.request.OrderItemRequest;
 import com.brewmaster.shared.dto.request.PaymentRequest;
-import com.brewmaster.shared.dto.response.CafeTableResponse;
 import com.brewmaster.shared.dto.response.MenuItemResponse;
 import com.brewmaster.shared.dto.response.OrderItemResponse;
 import com.brewmaster.shared.dto.response.OrderResponse;
@@ -40,22 +38,14 @@ import java.math.BigDecimal;
 import java.util.List;
 
 public class PosController {
-    private final TableClientService tableClientService = new TableClientService();
     private final MenuClientService menuClientService = new MenuClientService();
     private final OrderClientService orderClientService = new OrderClientService();
     private final PaymentClientService paymentClientService = new PaymentClientService();
-    private final ObservableList<CafeTableResponse> cafeTables = FXCollections.observableArrayList();
     private final ObservableList<MenuItemResponse> allMenuItems = FXCollections.observableArrayList();
     private final ObservableList<MenuItemResponse> menuItems = FXCollections.observableArrayList();
     private final ObservableList<OrderItemResponse> currentOrderItems = FXCollections.observableArrayList();
     private final ObservableList<CartItemViewModel> cartItems = FXCollections.observableArrayList();
     private OrderResponse currentOrder;
-
-    @FXML
-    private ComboBox<OrderType> orderTypeComboBox;
-
-    @FXML
-    private ComboBox<CafeTableResponse> tableComboBox;
 
     @FXML
     private ComboBox<PaymentMethod> paymentMethodComboBox;
@@ -183,48 +173,12 @@ public class PosController {
         cartTable.setPlaceholder(new Label("Chưa có món sắp thêm."));
         cartTable.setItems(cartItems);
 
-        tableComboBox.setItems(cafeTables);
-        orderTypeComboBox.setItems(FXCollections.observableArrayList(OrderType.values()));
-        orderTypeComboBox.setValue(OrderType.TAKEAWAY);
-        orderTypeComboBox.setConverter(new javafx.util.StringConverter<>() {
-            @Override
-            public String toString(OrderType type) {
-                if (type == null) {
-                    return "";
-                }
-                return switch (type) {
-                    case TAKEAWAY -> "Mang đi";
-                    case DINE_IN_FREE_SEATING -> "Ngồi tự do";
-                    case TABLE_SERVICE -> "Phục vụ tại bàn";
-                };
-            }
-
-            @Override
-            public OrderType fromString(String value) {
-                return null;
-            }
-        });
-        tableComboBox.setConverter(new javafx.util.StringConverter<>() {
-            @Override
-            public String toString(CafeTableResponse table) {
-                return table == null ? "" : table.getTableCode() + " - " + table.getTableName() + " (" + table.getCapacity() + ")";
-            }
-
-            @Override
-            public CafeTableResponse fromString(String value) {
-                return null;
-            }
-        });
-
         paymentMethodComboBox.setItems(FXCollections.observableArrayList(PaymentMethod.values()));
         paymentMethodComboBox.setValue(PaymentMethod.CASH);
         paymentMethodComboBox.valueProperty().addListener((observable, oldValue, newValue) -> updatePaymentMethodState());
-        orderTypeComboBox.valueProperty().addListener((observable, oldValue, newValue) -> updateOrderTypeState());
-        tableComboBox.valueProperty().addListener((observable, oldValue, newValue) -> loadCurrentOrderForSelectedTable());
         menuSearchField.textProperty().addListener((observable, oldValue, newValue) -> applyMenuFilter());
         cartItems.addListener((javafx.collections.ListChangeListener<CartItemViewModel>) change -> updateSummary());
         updateCurrentOrderSummary(null);
-        updateOrderTypeState();
         updatePaymentMethodState();
         loadPosData();
     }
@@ -274,12 +228,6 @@ public class PosController {
 
     @FXML
     private void handleSaveOrder() {
-        OrderType orderType = orderTypeComboBox.getValue() == null ? OrderType.TAKEAWAY : orderTypeComboBox.getValue();
-        CafeTableResponse selectedTable = tableComboBox.getValue();
-        if (orderType == OrderType.TABLE_SERVICE && selectedTable == null) {
-            showError("Vui lòng chọn bàn cho đơn phục vụ tại bàn.");
-            return;
-        }
         if (cartItems.isEmpty()) {
             showError("Giỏ hàng đang trống.");
             return;
@@ -300,7 +248,7 @@ public class PosController {
         List<OrderItemRequest> items = cartItems.stream()
                 .map(item -> new OrderItemRequest(item.getMenuItemId(), item.getQuantity()))
                 .toList();
-        CreateOrderRequest request = new CreateOrderRequest(orderType, selectedTable == null ? null : selectedTable.getId(), items);
+        CreateOrderRequest request = new CreateOrderRequest(OrderType.TAKEAWAY, null, items);
 
         setBusy(true);
         Task<OrderResponse> task = new Task<>() {
@@ -413,16 +361,12 @@ public class PosController {
     }
 
     private void loadPosData() {
-        Long selectedTableId = tableComboBox.getValue() == null ? null : tableComboBox.getValue().getId();
         setBusy(true);
         Task<Void> task = new Task<>() {
-            private List<CafeTableResponse> loadedTables;
             private List<MenuItemResponse> loadedMenu;
 
             @Override
             protected Void call() throws AuthClientException {
-                loadedTables = tableClientService.listAll().stream()
-                        .toList();
                 loadedMenu = menuClientService.listAll().stream()
                         .filter(item -> item.getStatus() == MenuItemStatus.ACTIVE)
                         .toList();
@@ -431,21 +375,11 @@ public class PosController {
 
             @Override
             protected void succeeded() {
-                cafeTables.setAll(loadedTables);
                 allMenuItems.setAll(loadedMenu);
                 applyMenuFilter();
-
-                if (!cafeTables.isEmpty()) {
-                    CafeTableResponse tableToSelect = selectedTableId == null ? null : cafeTables.stream()
-                            .filter(table -> table.getId() == selectedTableId)
-                            .findFirst()
-                            .orElse(null);
-                    if (tableToSelect == null && orderTypeComboBox.getValue() == OrderType.TABLE_SERVICE) {
-                        tableToSelect = cafeTables.get(0);
-                    }
-                    tableComboBox.setValue(tableToSelect);
-                    loadCurrentOrderForSelectedTable();
-                }
+                currentOrder = null;
+                currentOrderItems.clear();
+                updateCurrentOrderSummary(null);
                 showSuccess("Đã tải dữ liệu POS.");
                 setBusy(false);
             }
@@ -454,36 +388,6 @@ public class PosController {
             showError(errorMessage(task.getException()));
             setBusy(false);
         });
-        startTask(task);
-    }
-
-    private void loadCurrentOrderForSelectedTable() {
-        if (orderTypeComboBox.getValue() != OrderType.TABLE_SERVICE) {
-            currentOrder = null;
-            currentOrderItems.clear();
-            updateCurrentOrderSummary(null);
-            return;
-        }
-        CafeTableResponse selectedTable = tableComboBox.getValue();
-        if (selectedTable == null) {
-            currentOrder = null;
-            currentOrderItems.clear();
-            updateCurrentOrderSummary(null);
-            return;
-        }
-
-        Task<OrderResponse> task = new Task<>() {
-            @Override
-            protected OrderResponse call() throws AuthClientException {
-                return orderClientService.findOpenByTable(selectedTable.getId());
-            }
-        };
-        task.setOnSucceeded(event -> {
-            currentOrder = task.getValue();
-            currentOrderItems.setAll(currentOrder == null ? List.of() : currentOrder.getItems());
-            updateCurrentOrderSummary(currentOrder);
-        });
-        task.setOnFailed(event -> showError(errorMessage(task.getException())));
         startTask(task);
     }
 
@@ -519,19 +423,6 @@ public class PosController {
         currentOrderLabel.setText(orderDisplayName(order));
         currentOrderCreatedAtLabel.setText(UiFormatters.dateTime(order.getCreatedAt()));
         currentOrderTotalLabel.setText(UiFormatters.money(order.getTotalAmount()));
-    }
-
-    private void updateOrderTypeState() {
-        boolean tableService = orderTypeComboBox.getValue() == OrderType.TABLE_SERVICE;
-        tableComboBox.setDisable(!tableService);
-        if (!tableService) {
-            tableComboBox.getSelectionModel().clearSelection();
-            currentOrder = null;
-            currentOrderItems.clear();
-            updateCurrentOrderSummary(null);
-        } else if (tableComboBox.getValue() == null && !cafeTables.isEmpty()) {
-            tableComboBox.setValue(cafeTables.get(0));
-        }
     }
 
     private void updatePaymentMethodState() {
@@ -571,8 +462,6 @@ public class PosController {
         removeItemButton.setDisable(busy);
         paymentMethodComboBox.setDisable(busy);
         amountReceivedField.setDisable(busy || paymentMethodComboBox.getValue() == PaymentMethod.CARD);
-        orderTypeComboBox.setDisable(busy);
-        tableComboBox.setDisable(busy || orderTypeComboBox.getValue() != OrderType.TABLE_SERVICE);
     }
 
     private void applyRoleNavigation() {

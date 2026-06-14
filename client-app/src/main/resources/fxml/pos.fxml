@@ -43,10 +43,6 @@
                 <HBox alignment="CENTER_LEFT" spacing="14.0">
                     <Label text="POS bán hàng" styleClass="page-title"/>
                     <Region HBox.hgrow="ALWAYS"/>
-                    <Label text="Loại đơn" styleClass="field-label"/>
-                    <ComboBox fx:id="orderTypeComboBox" prefWidth="230.0"/>
-                    <Label text="Bàn" styleClass="field-label"/>
-                    <ComboBox fx:id="tableComboBox" prefWidth="330.0"/>
                 </HBox>
 
                 <HBox spacing="22.0" VBox.vgrow="ALWAYS">
