@@ -87,12 +87,6 @@ public class PosController {
     private TableColumn<MenuItemResponse, Void> menuActionColumn;
 
     @FXML
-    private Label currentOrderLabel;
-
-    @FXML
-    private Label currentOrderCreatedAtLabel;
-
-    @FXML
     private TableView<OrderResponse> currentOrderTable;
 
     @FXML
@@ -109,9 +103,6 @@ public class PosController {
 
     @FXML
     private TableColumn<OrderResponse, Void> currentOrderActionColumn;
-
-    @FXML
-    private Label currentOrderTotalLabel;
 
     @FXML
     private TableView<CartItemViewModel> cartTable;
@@ -200,7 +191,6 @@ public class PosController {
         paymentMethodComboBox.valueProperty().addListener((observable, oldValue, newValue) -> updatePaymentMethodState());
         menuSearchField.textProperty().addListener((observable, oldValue, newValue) -> applyMenuFilter());
         cartItems.addListener((javafx.collections.ListChangeListener<CartItemViewModel>) change -> updateSummary());
-        updateCurrentOrderSummary(null);
         updatePaymentMethodState();
         loadPosData();
     }
@@ -241,7 +231,6 @@ public class PosController {
             pendingOrders.remove(order);
             if (currentOrder != null && currentOrder.getId() == order.getId()) {
                 currentOrder = null;
-                updateCurrentOrderSummary(null);
             }
             showSuccess("Đã hoàn thành " + orderDisplayName(order) + ".");
         }
@@ -337,7 +326,6 @@ public class PosController {
             currentOrder = order;
             pendingOrders.add(0, order);
             currentOrderTable.refresh();
-            updateCurrentOrderSummary(order);
             showSuccess("Đã thanh toán " + orderDisplayName(order) + " - Tổng: " + UiFormatters.money(order.getTotalAmount()));
             cartItems.clear();
             if (paymentMethodComboBox.getValue() == PaymentMethod.CASH) {
@@ -482,20 +470,6 @@ public class PosController {
                 .reduce(BigDecimal.ZERO, BigDecimal::add);
         itemCountLabel.setText(Integer.toString(itemCount));
         orderTotalLabel.setText(UiFormatters.money(total));
-    }
-
-    private void updateCurrentOrderSummary(OrderResponse order) {
-        if (order == null) {
-            currentOrderLabel.setText("Chưa có mã giao mở");
-            currentOrderCreatedAtLabel.setText("");
-            currentOrderTotalLabel.setText(UiFormatters.money(BigDecimal.ZERO));
-            currentOrderTable.refresh();
-            return;
-        }
-        currentOrderLabel.setText(orderDisplayName(order));
-        currentOrderCreatedAtLabel.setText(UiFormatters.dateTime(order.getCreatedAt()));
-        currentOrderTotalLabel.setText(UiFormatters.money(order.getTotalAmount()));
-        currentOrderTable.refresh();
     }
 
     private void updatePaymentMethodState() {
