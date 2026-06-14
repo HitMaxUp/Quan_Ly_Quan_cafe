@@ -83,7 +83,8 @@ JOIN ingredients i ON i.name = recipe.ingredient_name
 ON CONFLICT (menu_item_id, ingredient_id) DO NOTHING;
 
 -- Demo dataset for manual testing.
--- IDs 1001-1020 are reserved for predictable seeded test data.
+-- IDs 1001-1020 are reserved for predictable product/order/inventory test data.
+-- Login accounts are intentionally limited to admin, manager and staff.
 -- Old demo records 1021-1050 are removed to keep the MVP dataset compact.
 DELETE FROM audit_logs WHERE id BETWEEN 1021 AND 1050 OR entity_id BETWEEN 1021 AND 1050;
 DELETE FROM inventory_logs
@@ -107,52 +108,32 @@ DELETE FROM employees WHERE id BETWEEN 1021 AND 1050;
 DELETE FROM cafe_tables WHERE id BETWEEN 1021 AND 1050;
 DELETE FROM users WHERE id BETWEEN 1021 AND 1050;
 
-INSERT INTO users (id, username, password_hash, role, status)
-SELECT
-    1000 + n,
-    'demo_user_' || lpad(n::TEXT, 2, '0'),
-    '$2a$12$R.wnTysXljBpy.QcqSUBWu5GUT3KuLXnYDUmM8jABTfHr430ELoQ2',
-    CASE
-        WHEN n <= 3 THEN 'ADMIN'
-        WHEN n <= 15 THEN 'MANAGER'
-        ELSE 'STAFF'
-    END,
-    CASE WHEN n % 17 = 0 THEN 'INACTIVE' ELSE 'ACTIVE' END
-FROM generate_series(1, 20) AS n
-ON CONFLICT (id) DO UPDATE
-SET username = EXCLUDED.username,
-    password_hash = EXCLUDED.password_hash,
-    role = EXCLUDED.role,
-    status = EXCLUDED.status,
-    updated_at = CURRENT_TIMESTAMP;
+UPDATE orders
+SET user_id = (SELECT id FROM users WHERE username = 'staff')
+WHERE user_id IN (SELECT id FROM users WHERE username LIKE 'demo_user_%' OR username LIKE 'review_user_%');
 
-INSERT INTO employees (id, employee_code, user_id, full_name, phone_encrypted, email_encrypted)
-SELECT
-    1000 + n,
-    'EMP' || lpad((n + 1)::TEXT, 3, '0'),
-    1000 + n,
-    (ARRAY[
-        'Nguyễn Minh An', 'Trần Hoàng Bảo', 'Lê Gia Hân', 'Phạm Tuấn Kiệt', 'Võ Thảo Linh',
-        'Đặng Nhật Nam', 'Bùi Khánh Ngọc', 'Hoàng Anh Quân', 'Đỗ Mai Trang', 'Ngô Quốc Việt',
-        'Huỳnh Bảo Châu', 'Phan Minh Đức', 'Vũ Thanh Hà', 'Mai Đức Huy', 'Lý Ngọc Khánh',
-        'Tạ Phương Lan', 'Cao Hoài Nam', 'Dương Bảo Ngân', 'Trịnh Gia Phúc', 'Hồ Minh Tâm',
-        'Nguyễn Hải Yến', 'Trần Nhật Anh', 'Lê Bảo Anh', 'Phạm Minh Châu', 'Võ Gia Huy',
-        'Đặng Hoàng Long', 'Bùi Thảo My', 'Hoàng Minh Nhật', 'Đỗ Khánh Linh', 'Ngô Tuấn Anh',
-        'Huỳnh Gia Bảo', 'Phan Ngọc Diệp', 'Vũ Anh Duy', 'Mai Thu Hà', 'Lý Minh Khoa',
-        'Tạ Kim Ngân', 'Cao Đức Phát', 'Dương Mai Phương', 'Trịnh Quốc Thắng', 'Hồ Thanh Trúc',
-        'Nguyễn Bảo Vy', 'Trần Gia Khang', 'Lê Minh Khôi', 'Phạm Ngọc Mai', 'Võ Hải Nam',
-        'Đặng Phương Nhi', 'Bùi Đức Quang', 'Hoàng Thanh Tùng', 'Đỗ Gia Tuệ', 'Ngô Minh Vũ'
-    ])[n],
-    NULL,
-    NULL
-FROM generate_series(1, 20) AS n
-ON CONFLICT (id) DO UPDATE
-SET employee_code = EXCLUDED.employee_code,
-    user_id = EXCLUDED.user_id,
-    full_name = EXCLUDED.full_name,
-    phone_encrypted = EXCLUDED.phone_encrypted,
-    email_encrypted = EXCLUDED.email_encrypted,
-    updated_at = CURRENT_TIMESTAMP;
+UPDATE orders
+SET cashier_id = (SELECT id FROM users WHERE username = 'staff')
+WHERE cashier_id IN (SELECT id FROM users WHERE username LIKE 'demo_user_%' OR username LIKE 'review_user_%');
+
+UPDATE payments
+SET user_id = (SELECT id FROM users WHERE username = 'staff')
+WHERE user_id IN (SELECT id FROM users WHERE username LIKE 'demo_user_%' OR username LIKE 'review_user_%');
+
+UPDATE inventory_logs
+SET user_id = (SELECT id FROM users WHERE username = 'manager')
+WHERE user_id IN (SELECT id FROM users WHERE username LIKE 'demo_user_%' OR username LIKE 'review_user_%');
+
+UPDATE audit_logs
+SET user_id = (SELECT id FROM users WHERE username = 'admin')
+WHERE user_id IN (SELECT id FROM users WHERE username LIKE 'demo_user_%' OR username LIKE 'review_user_%');
+
+DELETE FROM employees
+WHERE user_id IN (SELECT id FROM users WHERE username LIKE 'demo_user_%' OR username LIKE 'review_user_%');
+
+DELETE FROM users
+WHERE username LIKE 'demo_user_%'
+   OR username LIKE 'review_user_%';
 
 INSERT INTO cafe_tables (id, table_code, table_name, capacity, status)
 SELECT
@@ -300,8 +281,8 @@ SELECT
     END,
     CASE WHEN n % 5 = 0 THEN NULL ELSE 'D' || lpad(n::TEXT, 3, '0') END,
     CASE WHEN n % 5 = 0 THEN 1000 + n ELSE NULL END,
-    1000 + (((n - 1) % 20) + 1),
-    1000 + (((n - 1) % 20) + 1),
+    (SELECT id FROM users WHERE username = 'staff'),
+    (SELECT id FROM users WHERE username = 'staff'),
     CASE WHEN n <= 16 THEN 'PAID' ELSE 'OPEN' END,
     CASE WHEN n <= 16 THEN 'PAID' ELSE 'UNPAID' END,
     ((n % 4) + 1) * (ARRAY[
@@ -389,7 +370,7 @@ INSERT INTO payments (id, order_id, user_id, payment_method, status, amount, cha
 SELECT
     1000 + n,
     1000 + n,
-    1000 + (((n - 1) % 20) + 1),
+    (SELECT id FROM users WHERE username = 'staff'),
     CASE WHEN n % 2 = 0 THEN 'CARD' ELSE 'CASH' END,
     'PAID',
     ((n % 4) + 1) * (ARRAY[
@@ -422,7 +403,7 @@ INSERT INTO inventory_logs (id, ingredient_id, user_id, order_id, movement_type,
 SELECT
     1000 + n,
     1000 + n,
-    1000 + (((n - 1) % 20) + 1),
+    (SELECT id FROM users WHERE username = 'manager'),
     1000 + n,
     CASE WHEN n % 4 = 0 THEN 'STOCK_IN' ELSE 'SALE_DEDUCTION' END,
     CASE WHEN n % 4 = 0 THEN 100 ELSE -(5 + (n % 10)) END,
@@ -443,7 +424,7 @@ SET ingredient_id = EXCLUDED.ingredient_id,
 INSERT INTO audit_logs (id, user_id, action, entity_type, entity_id, result, details, created_at)
 SELECT
     1000 + n,
-    1000 + (((n - 1) % 20) + 1),
+    (SELECT id FROM users WHERE username = 'admin'),
     CASE
         WHEN n % 5 = 0 THEN 'LOGIN'
         WHEN n % 5 = 1 THEN 'CREATE_ORDER'
