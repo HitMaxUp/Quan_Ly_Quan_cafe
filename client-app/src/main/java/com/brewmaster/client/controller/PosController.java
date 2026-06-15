@@ -577,36 +577,40 @@ public class PosController {
     }
 
     private void addCashThousands(int thousands) {
-        long currentValue = parseThousandsInput();
-        amountReceivedField.setText(Long.toString(currentValue + thousands));
+        BigDecimal currentAmount = parseReceivedInputAmount();
+        BigDecimal addedAmount = BigDecimal.valueOf(thousands).multiply(BigDecimal.valueOf(1000));
+        amountReceivedField.setText(currentAmount.add(addedAmount).toBigInteger().toString());
     }
 
     private BigDecimal parseReceivedAmount() {
-        long thousands = parseThousandsInput();
-        if (thousands <= 0) {
+        BigDecimal amountReceived = parseReceivedInputAmount();
+        if (amountReceived.compareTo(BigDecimal.ZERO) <= 0) {
             throw new IllegalArgumentException("Vui lòng nhập tiền khách đưa.");
         }
-        BigDecimal amountReceived = BigDecimal.valueOf(thousands).multiply(BigDecimal.valueOf(1000));
         if (amountReceived.compareTo(cartTotal()) < 0) {
             throw new IllegalArgumentException("Tiền khách đưa phải lớn hơn hoặc bằng tổng tiền.");
         }
         return amountReceived;
     }
 
-    private long parseThousandsInput() {
+    private BigDecimal parseReceivedInputAmount() {
         String rawValue = amountReceivedField.getText();
         if (rawValue == null || rawValue.isBlank()) {
-            return 0;
+            return BigDecimal.ZERO;
         }
         try {
-            return Long.parseLong(rawValue);
+            BigDecimal numericValue = new BigDecimal(rawValue);
+            if (numericValue.compareTo(BigDecimal.valueOf(1000)) < 0) {
+                return numericValue.multiply(BigDecimal.valueOf(1000));
+            }
+            return numericValue;
         } catch (NumberFormatException exception) {
-            return 0;
+            return BigDecimal.ZERO;
         }
     }
 
     private void updateChangeAmount() {
-        BigDecimal amountReceived = BigDecimal.valueOf(parseThousandsInput()).multiply(BigDecimal.valueOf(1000));
+        BigDecimal amountReceived = parseReceivedInputAmount();
         BigDecimal changeAmount = amountReceived.subtract(cartTotal());
         if (changeAmount.compareTo(BigDecimal.ZERO) < 0) {
             changeAmount = BigDecimal.ZERO;
