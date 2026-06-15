@@ -113,6 +113,7 @@ public class PaymentController {
         UiFormatters.useMoneyFormat(changeColumn);
         UiFormatters.useDateTimeFormat(paidAtColumn);
         UiFormatters.usePaymentMethodFormat(methodColumn);
+        historyTable.setColumnResizePolicy(TableView.CONSTRAINED_RESIZE_POLICY_FLEX_LAST_COLUMN);
         historyTable.setItems(paymentHistory);
 
         loadHistory();
