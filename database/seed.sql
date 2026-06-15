@@ -11,12 +11,19 @@ SET password_hash = EXCLUDED.password_hash,
     status = EXCLUDED.status;
 
 INSERT INTO employees (employee_code, user_id, full_name, phone_encrypted, email_encrypted)
-SELECT 'EMP001', id, 'Quản trị hệ thống', NULL, NULL
+SELECT
+    'EMP001',
+    id,
+    'Quản trị hệ thống',
+    'wYCoB71bWfe6y/U7WG4iurdL+IueY3E98Ckg6Vcfkv/5Ys1nOa0=',
+    '1hNSyXHUsqSI6foDoHNIuG/WccObsjvMLBXgCH3AjOPmFfEy26HMelr/dTjQIc0='
 FROM users
 WHERE username = 'admin'
 ON CONFLICT (user_id) DO UPDATE
 SET employee_code = EXCLUDED.employee_code,
     full_name = EXCLUDED.full_name,
+    phone_encrypted = EXCLUDED.phone_encrypted,
+    email_encrypted = EXCLUDED.email_encrypted,
     updated_at = CURRENT_TIMESTAMP;
 
 INSERT INTO users (username, password_hash, role, status)
@@ -34,15 +41,23 @@ SET password_hash = EXCLUDED.password_hash,
     updated_at = CURRENT_TIMESTAMP;
 
 INSERT INTO employees (employee_code, user_id, full_name, phone_encrypted, email_encrypted)
-SELECT employee_code, id, full_name, NULL, NULL
+SELECT employee_code, id, full_name, phone_encrypted, email_encrypted
 FROM (
     VALUES
-        ('staff', 'STF001', 'Nhân viên bán hàng')
-) AS seeded_employees(username, employee_code, full_name)
+        (
+            'staff',
+            'STF001',
+            'Nhân viên bán hàng',
+            'EsBxJhFywSgcTWemTBWrem+MbXiPozPHzXNfUjMgZYJiT0TMzes=',
+            'G8ua4vNg4eg1frvK11Q8vBbIirhG7ih8/O7oYJ8HxP5MAx5bID4e4ESsFxyf6gF1pew='
+        )
+) AS seeded_employees(username, employee_code, full_name, phone_encrypted, email_encrypted)
 JOIN users ON users.username = seeded_employees.username
 ON CONFLICT (user_id) DO UPDATE
 SET employee_code = EXCLUDED.employee_code,
     full_name = EXCLUDED.full_name,
+    phone_encrypted = EXCLUDED.phone_encrypted,
+    email_encrypted = EXCLUDED.email_encrypted,
     updated_at = CURRENT_TIMESTAMP;
 
 INSERT INTO ingredients (ingredient_code, name, unit, quantity_on_hand, low_stock_threshold, status)
