@@ -1,5 +1,6 @@
 package com.brewmaster.client.util;
 
+import com.brewmaster.shared.enums.PaymentMethod;
 import javafx.scene.control.TableCell;
 import javafx.scene.control.TableColumn;
 
@@ -40,6 +41,17 @@ public final class UiFormatters {
         return "BM-" + orderId;
     }
 
+    public static String paymentMethod(PaymentMethod value) {
+        if (value == null) {
+            return "";
+        }
+        return switch (value) {
+            case CASH -> "Tiền mặt";
+            case BANK_TRANSFER -> "Chuyển khoản";
+            case CARD -> "Thẻ ngân hàng";
+        };
+    }
+
     public static <S> void useMoneyFormat(TableColumn<S, BigDecimal> column) {
         column.setCellFactory(ignored -> new TableCell<>() {
             @Override
@@ -66,6 +78,16 @@ public final class UiFormatters {
             protected void updateItem(LocalDateTime item, boolean empty) {
                 super.updateItem(item, empty);
                 setText(empty ? null : dateTime(item));
+            }
+        });
+    }
+
+    public static <S> void usePaymentMethodFormat(TableColumn<S, PaymentMethod> column) {
+        column.setCellFactory(ignored -> new TableCell<>() {
+            @Override
+            protected void updateItem(PaymentMethod item, boolean empty) {
+                super.updateItem(item, empty);
+                setText(empty ? null : paymentMethod(item));
             }
         });
     }

@@ -424,6 +424,86 @@
     -fx-padding: 14 16;
 }
 
+.payment-review-panel {
+    -fx-background-color: #fffaf4;
+    -fx-background-radius: 8;
+    -fx-border-color: #ddcfc0;
+    -fx-border-radius: 8;
+    -fx-padding: 16;
+}
+
+.payment-review-scroll {
+    -fx-background-color: transparent;
+    -fx-background: transparent;
+    -fx-padding: 0;
+    -fx-border-color: transparent;
+}
+
+.payment-review-scroll > .viewport {
+    -fx-background-color: transparent;
+}
+
+.payment-review-item-row {
+    -fx-min-height: 30;
+    -fx-padding: 4 0;
+}
+
+.payment-review-item-name {
+    -fx-text-fill: #2d2018;
+    -fx-font-size: 14;
+    -fx-font-weight: 700;
+}
+
+.payment-review-quantity {
+    -fx-min-width: 42;
+    -fx-alignment: CENTER;
+    -fx-text-fill: #67594d;
+    -fx-font-size: 14;
+    -fx-font-weight: 700;
+}
+
+.payment-review-price {
+    -fx-min-width: 110;
+    -fx-alignment: CENTER_RIGHT;
+    -fx-text-fill: #2d2018;
+    -fx-font-size: 14;
+    -fx-font-weight: 700;
+}
+
+.payment-total-label {
+    -fx-text-fill: #2d2018;
+    -fx-font-size: 24;
+    -fx-font-weight: 900;
+}
+
+.payment-method-row .button,
+.payment-method-card {
+    -fx-min-height: 78;
+    -fx-pref-height: 78;
+    -fx-background-color: #efe5da;
+    -fx-background-radius: 8;
+    -fx-border-color: #ddcfc0;
+    -fx-border-radius: 8;
+    -fx-text-fill: #2d2018;
+    -fx-font-size: 14;
+    -fx-font-weight: 800;
+    -fx-wrap-text: true;
+    -fx-text-alignment: CENTER;
+    -fx-background-insets: 0;
+}
+
+.payment-method-card:hover {
+    -fx-background-color: #e4d6c7;
+}
+
+.payment-method-card-selected,
+.payment-method-card-selected:hover {
+    -fx-background-color: #6f371f;
+    -fx-border-color: #6f371f;
+    -fx-text-fill: #ffffff;
+    -fx-font-weight: 900;
+}
+
 .chart-panel {
     -fx-padding: 22;
 }

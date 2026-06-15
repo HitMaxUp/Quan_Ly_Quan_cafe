@@ -31,7 +31,6 @@ import javafx.scene.Parent;
 import javafx.scene.control.Alert;
 import javafx.scene.control.Button;
 import javafx.scene.control.ButtonType;
-import javafx.scene.control.ComboBox;
 import javafx.scene.control.DialogPane;
 import javafx.scene.control.Label;
 import javafx.scene.control.TableCell;
@@ -41,6 +40,7 @@ import javafx.scene.control.TextField;
 import javafx.scene.control.cell.PropertyValueFactory;
 import javafx.scene.input.MouseButton;
 import javafx.scene.layout.HBox;
+import javafx.scene.layout.Region;
 import javafx.scene.layout.VBox;
 
 import java.io.IOException;
@@ -58,12 +58,7 @@ public class PosController {
     private final ObservableList<OrderResponse> pendingOrders = FXCollections.observableArrayList();
     private final ObservableList<CartItemViewModel> cartItems = FXCollections.observableArrayList();
     private OrderResponse currentOrder;
-
-    @FXML
-    private ComboBox<PaymentMethod> paymentMethodComboBox;
-
-    @FXML
-    private TextField amountReceivedField;
+    private PaymentMethod selectedPaymentMethod = PaymentMethod.CASH;
 
     @FXML
     private TextField menuSearchField;
@@ -129,7 +124,28 @@ public class PosController {
     private Label messageLabel;
 
     @FXML
-    private Button saveOrderButton;
+    private Button confirmOrderButton;
+
+    @FXML
+    private VBox paymentReviewPanel;
+
+    @FXML
+    private VBox paymentReviewItemsBox;
+
+    @FXML
+    private Label paymentReviewTotalLabel;
+
+    @FXML
+    private Button cashPaymentButton;
+
+    @FXML
+    private Button bankTransferPaymentButton;
+
+    @FXML
+    private Button cardPaymentButton;
+
+    @FXML
+    private Button payButton;
 
     @FXML
     private Button removeItemButton;
@@ -186,12 +202,14 @@ public class PosController {
         cartTable.setPlaceholder(new Label("Chưa có món sắp thêm."));
         cartTable.setItems(cartItems);
 
-        paymentMethodComboBox.setItems(FXCollections.observableArrayList(PaymentMethod.values()));
-        paymentMethodComboBox.setValue(PaymentMethod.CASH);
-        paymentMethodComboBox.valueProperty().addListener((observable, oldValue, newValue) -> updatePaymentMethodState());
         menuSearchField.textProperty().addListener((observable, oldValue, newValue) -> applyMenuFilter());
-        cartItems.addListener((javafx.collections.ListChangeListener<CartItemViewModel>) change -> updateSummary());
-        updatePaymentMethodState();
+        cartItems.addListener((javafx.collections.ListChangeListener<CartItemViewModel>) change -> {
+            updateSummary();
+            if (paymentReviewPanel.isVisible()) {
+                renderPaymentReview();
+            }
+        });
+        updateSelectedPaymentMethodStyles();
         loadPosData();
     }
 
@@ -218,6 +236,7 @@ public class PosController {
     @FXML
     private void handleClearCart() {
         cartItems.clear();
+        hidePaymentReview();
         updateSummary();
     }
 
@@ -289,23 +308,48 @@ public class PosController {
     }
 
     @FXML
-    private void handleSaveOrder() {
+    private void handleConfirmOrder() {
         if (cartItems.isEmpty()) {
             showError("Giỏ hàng đang trống.");
             return;
         }
-        PaymentMethod paymentMethod = paymentMethodComboBox.getValue();
-        if (paymentMethod == null) {
-            showError("Vui lòng chọn phương thức thanh toán.");
+        selectedPaymentMethod = PaymentMethod.CASH;
+        updateSelectedPaymentMethodStyles();
+        renderPaymentReview();
+        confirmOrderButton.setVisible(false);
+        confirmOrderButton.setManaged(false);
+        paymentReviewPanel.setVisible(true);
+        paymentReviewPanel.setManaged(true);
+        showSuccess("Vui lòng kiểm tra đơn và chọn phương thức thanh toán.");
+    }
+
+    @FXML
+    private void handleSelectCashPayment() {
+        selectedPaymentMethod = PaymentMethod.CASH;
+        updateSelectedPaymentMethodStyles();
+    }
+
+    @FXML
+    private void handleSelectBankTransferPayment() {
+        selectedPaymentMethod = PaymentMethod.BANK_TRANSFER;
+        updateSelectedPaymentMethodStyles();
+    }
+
+    @FXML
+    private void handleSelectCardPayment() {
+        selectedPaymentMethod = PaymentMethod.CARD;
+        updateSelectedPaymentMethodStyles();
+    }
+
+    @FXML
+    private void handlePayConfirmed() {
+        if (cartItems.isEmpty()) {
+            showError("Giỏ hàng đang trống.");
+            hidePaymentReview();
             return;
         }
-        BigDecimal amountReceived;
-        try {
-            amountReceived = paymentMethod == PaymentMethod.CARD ? BigDecimal.ZERO : parseCashAmount();
-        } catch (IllegalArgumentException exception) {
-            showError(exception.getMessage());
-            return;
-        }
+        PaymentMethod paymentMethod = selectedPaymentMethod;
+        BigDecimal amountReceived = paymentMethod == PaymentMethod.CASH ? cartTotal() : BigDecimal.ZERO;
 
         List<OrderItemRequest> items = cartItems.stream()
                 .map(item -> new OrderItemRequest(item.getMenuItemId(), item.getQuantity()))
@@ -326,11 +370,9 @@ public class PosController {
             currentOrder = order;
             pendingOrders.add(0, order);
             currentOrderTable.refresh();
-            showSuccess("Đã thanh toán " + orderDisplayName(order) + " - Tổng: " + UiFormatters.money(order.getTotalAmount()));
+            showSuccess("Thanh toán thành công " + orderDisplayName(order) + " - Tổng: " + UiFormatters.money(order.getTotalAmount()));
             cartItems.clear();
-            if (paymentMethodComboBox.getValue() == PaymentMethod.CASH) {
-                amountReceivedField.clear();
-            }
+            hidePaymentReview();
             setBusy(false);
             loadPosData();
         });
@@ -465,32 +507,58 @@ public class PosController {
 
     private void updateSummary() {
         int itemCount = cartItems.stream().mapToInt(CartItemViewModel::getQuantity).sum();
-        BigDecimal total = cartItems.stream()
-                .map(CartItemViewModel::getLineTotal)
-                .reduce(BigDecimal.ZERO, BigDecimal::add);
+        BigDecimal total = cartTotal();
         itemCountLabel.setText(Integer.toString(itemCount));
         orderTotalLabel.setText(UiFormatters.money(total));
     }
 
-    private void updatePaymentMethodState() {
-        boolean cardPayment = paymentMethodComboBox.getValue() == PaymentMethod.CARD;
-        amountReceivedField.setDisable(cardPayment);
-        amountReceivedField.setPromptText(cardPayment ? "Mô phỏng thẻ" : "Tiền khách đưa");
-        if (cardPayment) {
-            amountReceivedField.clear();
+    private void renderPaymentReview() {
+        paymentReviewItemsBox.getChildren().clear();
+        for (CartItemViewModel item : cartItems) {
+            Label nameLabel = new Label(item.getName());
+            nameLabel.setMaxWidth(Double.MAX_VALUE);
+            nameLabel.getStyleClass().add("payment-review-item-name");
+
+            Label quantityLabel = new Label("x" + item.getQuantity());
+            quantityLabel.getStyleClass().add("payment-review-quantity");
+
+            Label priceLabel = new Label(UiFormatters.money(item.getLineTotal()));
+            priceLabel.getStyleClass().add("payment-review-price");
+
+            Region spacer = new Region();
+            HBox.setHgrow(spacer, javafx.scene.layout.Priority.ALWAYS);
+            HBox row = new HBox(10, nameLabel, spacer, quantityLabel, priceLabel);
+            row.setAlignment(Pos.CENTER_LEFT);
+            row.getStyleClass().add("payment-review-item-row");
+            paymentReviewItemsBox.getChildren().add(row);
+        }
+        paymentReviewTotalLabel.setText(UiFormatters.money(cartTotal()));
+    }
+
+    private void hidePaymentReview() {
+        paymentReviewPanel.setVisible(false);
+        paymentReviewPanel.setManaged(false);
+        confirmOrderButton.setVisible(true);
+        confirmOrderButton.setManaged(true);
+    }
+
+    private void updateSelectedPaymentMethodStyles() {
+        setPaymentButtonSelected(cashPaymentButton, selectedPaymentMethod == PaymentMethod.CASH);
+        setPaymentButtonSelected(bankTransferPaymentButton, selectedPaymentMethod == PaymentMethod.BANK_TRANSFER);
+        setPaymentButtonSelected(cardPaymentButton, selectedPaymentMethod == PaymentMethod.CARD);
+    }
+
+    private static void setPaymentButtonSelected(Button button, boolean selected) {
+        button.getStyleClass().remove("payment-method-card-selected");
+        if (selected) {
+            button.getStyleClass().add("payment-method-card-selected");
         }
     }
 
-    private BigDecimal parseCashAmount() {
-        String rawValue = amountReceivedField.getText();
-        if (rawValue == null || rawValue.isBlank()) {
-            throw new IllegalArgumentException("Vui lòng nhập tiền khách đưa.");
-        }
-        try {
-            return new BigDecimal(rawValue.trim().replace(",", ""));
-        } catch (NumberFormatException exception) {
-            throw new IllegalArgumentException("Tiền khách đưa không hợp lệ.");
-        }
+    private BigDecimal cartTotal() {
+        return cartItems.stream()
+                .map(CartItemViewModel::getLineTotal)
+                .reduce(BigDecimal.ZERO, BigDecimal::add);
     }
 
     private static String orderDisplayName(OrderResponse order) {
@@ -504,11 +572,13 @@ public class PosController {
     }
 
     private void setBusy(boolean busy) {
-        saveOrderButton.setDisable(busy);
+        confirmOrderButton.setDisable(busy);
+        payButton.setDisable(busy);
         menuTable.setDisable(busy);
         removeItemButton.setDisable(busy);
-        paymentMethodComboBox.setDisable(busy);
-        amountReceivedField.setDisable(busy || paymentMethodComboBox.getValue() == PaymentMethod.CARD);
+        cashPaymentButton.setDisable(busy);
+        bankTransferPaymentButton.setDisable(busy);
+        cardPaymentButton.setDisable(busy);
     }
 
     private void applyRoleNavigation() {

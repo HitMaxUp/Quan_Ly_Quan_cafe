@@ -25,6 +25,7 @@ public class PaymentService {
     public PaymentResponse process(PaymentRequest request, long userId) {
         validatePaymentRequest(request);
         BigDecimal amountReceived = request.getPaymentMethod() == PaymentMethod.CARD
+                || request.getPaymentMethod() == PaymentMethod.BANK_TRANSFER
                 ? BigDecimal.ZERO
                 : request.getAmountReceived();
         PaymentResponse response = toResponse(paymentDAO.process(new NewPayment(

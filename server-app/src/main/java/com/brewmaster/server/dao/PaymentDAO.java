@@ -164,7 +164,8 @@ public class PaymentDAO {
     }
 
     private BigDecimal calculateChange(NewPayment payment, BigDecimal totalAmount) {
-        if (payment.getPaymentMethod() == PaymentMethod.CARD) {
+        if (payment.getPaymentMethod() == PaymentMethod.CARD
+                || payment.getPaymentMethod() == PaymentMethod.BANK_TRANSFER) {
             return BigDecimal.ZERO;
         }
         if (payment.getAmountReceived().compareTo(totalAmount) < 0) {
@@ -181,7 +182,7 @@ public class PaymentDAO {
             statement.setString(4, PaymentStatus.PAID.name());
             statement.setBigDecimal(5, totalAmount);
             statement.setBigDecimal(6, changeAmount);
-            statement.setString(7, payment.getPaymentMethod() == PaymentMethod.CARD ? "CARD-SIM-" + UUID.randomUUID() : null);
+            statement.setString(7, externalReference(payment.getPaymentMethod()));
             statement.executeUpdate();
             try (ResultSet generatedKeys = statement.getGeneratedKeys()) {
                 if (!generatedKeys.next()) {
@@ -190,6 +191,16 @@ public class PaymentDAO {
                 return generatedKeys.getLong(1);
             }
         }
+    }
+
+    private String externalReference(PaymentMethod paymentMethod) {
+        if (paymentMethod == PaymentMethod.CARD) {
+            return "CARD-SIM-" + UUID.randomUUID();
+        }
+        if (paymentMethod == PaymentMethod.BANK_TRANSFER) {
+            return "QR-SIM-" + UUID.randomUUID();
+        }
+        return null;
     }
 
     private void deductInventoryIfConfigured(Connection connection, NewPayment payment, long orderId) throws SQLException {

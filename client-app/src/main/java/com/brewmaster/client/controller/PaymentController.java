@@ -112,6 +112,7 @@ public class PaymentController {
         UiFormatters.useMoneyFormat(amountColumn);
         UiFormatters.useMoneyFormat(changeColumn);
         UiFormatters.useDateTimeFormat(paidAtColumn);
+        UiFormatters.usePaymentMethodFormat(methodColumn);
         historyTable.setItems(paymentHistory);
 
         loadHistory();
