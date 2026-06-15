@@ -37,12 +37,14 @@ public class MenuDAO {
     private static final String LIST_SQL = """
             SELECT id, code, name, category, price, description, status
             FROM menu_items
+            WHERE status = 'ACTIVE'
             ORDER BY category, code, name
             """;
     private static final String SEARCH_SQL = """
             SELECT id, code, name, category, price, description, status
             FROM menu_items
-            WHERE LOWER(code) LIKE LOWER(?) OR LOWER(name) LIKE LOWER(?) OR LOWER(category) LIKE LOWER(?)
+            WHERE status = 'ACTIVE'
+              AND (LOWER(code) LIKE LOWER(?) OR LOWER(name) LIKE LOWER(?) OR LOWER(category) LIKE LOWER(?))
             ORDER BY category, code, name
             """;
 

@@ -175,6 +175,7 @@ public class MenuController {
         };
         task.setOnSucceeded(event -> {
             showSuccess("Đã ngừng bán món.");
+            menuItems.remove(selectedItem);
             clearForm();
             setBusy(false);
             runListTask(() -> menuClientService.listAll(), "Đã tải lại danh sách menu.");

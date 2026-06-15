@@ -40,7 +40,7 @@ public class MenuHandler {
             }
             if (command == CommandType.MENU_DELETE) {
                 menuService.delete((MenuItemDeleteRequest) request.getPayload());
-                return ResponseBuilder.success(request.getRequestId(), "Đã xóa món.", null);
+                return ResponseBuilder.success(request.getRequestId(), "Đã ngừng bán món.", null);
             }
             if (command == CommandType.MENU_SEARCH) {
                 return ResponseBuilder.success(request.getRequestId(), "Đã tìm món.", menuService.search((MenuItemSearchRequest) request.getPayload()));
