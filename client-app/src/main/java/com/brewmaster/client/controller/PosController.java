@@ -184,6 +184,7 @@ public class PosController {
         currentOrderTotalColumn.setCellValueFactory(new PropertyValueFactory<>("totalAmount"));
         UiFormatters.useMoneyFormat(currentOrderTotalColumn);
         configureCurrentOrderActionColumn();
+        alignCurrentOrderColumns();
         currentOrderTable.setColumnResizePolicy(TableView.CONSTRAINED_RESIZE_POLICY_FLEX_LAST_COLUMN);
         bindPendingOrderColumnWidths();
         currentOrderTable.setPlaceholder(new Label("Chưa có đơn chờ món."));
@@ -707,6 +708,14 @@ public class PosController {
 
     private void bindPendingOrderColumnWidths() {
         currentOrderItemsColumn.prefWidthProperty().bind(currentOrderTable.widthProperty().subtract(424));
+    }
+
+    private void alignCurrentOrderColumns() {
+        currentOrderCodeColumn.setStyle("-fx-alignment: CENTER;");
+        currentOrderItemsColumn.setStyle("-fx-alignment: CENTER;");
+        currentOrderQuantityColumn.setStyle("-fx-alignment: CENTER;");
+        currentOrderTotalColumn.setStyle("-fx-alignment: CENTER;");
+        currentOrderActionColumn.setStyle("-fx-alignment: CENTER;");
     }
 
     private void configurePendingOrderDetailsDialog() {

@@ -374,6 +374,12 @@
     -fx-min-height: 130;
 }
 
+.pos-table-large .column-header .label,
+.pos-table-large .table-cell {
+    -fx-alignment: CENTER;
+    -fx-text-alignment: CENTER;
+}
+
 .pos-action-button {
     -fx-min-width: 88;
 }
