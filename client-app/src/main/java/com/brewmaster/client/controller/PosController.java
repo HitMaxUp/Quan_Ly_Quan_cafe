@@ -360,6 +360,14 @@ public class PosController {
     }
 
     @FXML
+    private void handleNormalizeCashInput() {
+        BigDecimal amountReceived = parseReceivedInputAmount();
+        amountReceivedField.setText(amountReceived.toBigInteger().toString());
+        amountReceivedField.positionCaret(amountReceivedField.getText().length());
+        updateChangeAmount();
+    }
+
+    @FXML
     private void handlePayConfirmed() {
         if (cartItems.isEmpty()) {
             showError("Giỏ hàng đang trống.");

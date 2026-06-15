@@ -128,7 +128,7 @@
                             <HBox spacing="10.0" styleClass="payment-cash-row">
                                 <VBox spacing="6.0" HBox.hgrow="ALWAYS">
                                     <Label text="Tiền khách đưa" styleClass="field-label"/>
-                                    <TextField fx:id="amountReceivedField" promptText="Nhập 1 = 1.000 đ"/>
+                                    <TextField fx:id="amountReceivedField" promptText="Nhập 1 rồi Enter = 1.000 đ" onAction="#handleNormalizeCashInput"/>
                                 </VBox>
                                 <VBox spacing="6.0" HBox.hgrow="ALWAYS">
                                     <Label text="Tiền thối lại" styleClass="field-label"/>
