@@ -14,7 +14,9 @@ import javafx.concurrent.Task;
 import javafx.fxml.FXML;
 import javafx.fxml.FXMLLoader;
 import javafx.scene.Parent;
+import javafx.scene.control.Alert;
 import javafx.scene.control.Button;
+import javafx.scene.control.ButtonType;
 import javafx.scene.control.ComboBox;
 import javafx.scene.control.Label;
 import javafx.scene.control.TableColumn;
@@ -26,6 +28,7 @@ import javafx.scene.control.cell.PropertyValueFactory;
 import java.io.IOException;
 import java.math.BigDecimal;
 import java.util.List;
+import java.util.Optional;
 import java.util.concurrent.Callable;
 
 public class MenuController {
@@ -153,6 +156,14 @@ public class MenuController {
             showError("Vui lòng chọn món cần xóa.");
             return;
         }
+        Alert alert = new Alert(Alert.AlertType.CONFIRMATION);
+        alert.setTitle("Xác nhận ngừng bán");
+        alert.setHeaderText("Ngừng bán món " + selectedItem.getName() + "?");
+        alert.setContentText("Món sẽ được chuyển sang trạng thái INACTIVE và không xuất hiện ở màn POS.");
+        Optional<ButtonType> result = alert.showAndWait();
+        if (result.isEmpty() || result.get() != ButtonType.OK) {
+            return;
+        }
 
         setBusy(true);
         Task<Void> task = new Task<>() {
@@ -163,7 +174,7 @@ public class MenuController {
             }
         };
         task.setOnSucceeded(event -> {
-            showSuccess("Đã xóa món.");
+            showSuccess("Đã ngừng bán món.");
             clearForm();
             setBusy(false);
             runListTask(() -> menuClientService.listAll(), "Đã tải lại danh sách menu.");

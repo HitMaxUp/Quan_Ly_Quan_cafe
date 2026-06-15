@@ -24,7 +24,11 @@ public class MenuDAO {
             SET code = ?, name = ?, category = ?, price = ?, description = ?, status = ?, updated_at = CURRENT_TIMESTAMP
             WHERE id = ?
             """;
-    private static final String DELETE_SQL = "DELETE FROM menu_items WHERE id = ?";
+    private static final String DEACTIVATE_SQL = """
+            UPDATE menu_items
+            SET status = ?, updated_at = CURRENT_TIMESTAMP
+            WHERE id = ?
+            """;
     private static final String FIND_BY_ID_SQL = """
             SELECT id, code, name, category, price, description, status
             FROM menu_items
@@ -80,13 +84,14 @@ public class MenuDAO {
         }
     }
 
-    public boolean delete(long id) {
+    public boolean deactivate(long id) {
         try (Connection connection = openConnection();
-             PreparedStatement statement = connection.prepareStatement(DELETE_SQL)) {
-            statement.setLong(1, id);
+             PreparedStatement statement = connection.prepareStatement(DEACTIVATE_SQL)) {
+            statement.setString(1, MenuItemStatus.INACTIVE.name());
+            statement.setLong(2, id);
             return statement.executeUpdate() > 0;
         } catch (SQLException exception) {
-            throw new DataAccessException("Unable to delete menu item", exception);
+            throw new DataAccessException("Unable to deactivate menu item", exception);
         }
     }
 
