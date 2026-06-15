@@ -80,32 +80,34 @@
                             </columns>
                         </TableView>
 
-                        <Label text="Món sắp thêm" styleClass="section-title"/>
-                        <TableView fx:id="cartTable" prefHeight="165.0" minHeight="165.0" maxHeight="165.0" styleClass="pos-fixed-table">
-                            <columns>
-                                <TableColumn fx:id="cartNameColumn" text="Món" minWidth="190.0" prefWidth="210.0"/>
-                                <TableColumn fx:id="cartQuantityColumn" text="SL" minWidth="112.0" prefWidth="116.0"/>
-                                <TableColumn fx:id="cartPriceColumn" text="Giá" minWidth="100.0" prefWidth="108.0"/>
-                                <TableColumn fx:id="cartTotalColumn" text="Tổng" minWidth="108.0" prefWidth="118.0"/>
-                            </columns>
-                        </TableView>
-                        <HBox spacing="10.0" styleClass="pos-cart-actions">
-                            <Button fx:id="removeItemButton" text="Xóa món" onAction="#handleRemoveItem" styleClass="danger-button"/>
-                            <Button text="Xóa giỏ" onAction="#handleClearCart" styleClass="secondary-button"/>
-                        </HBox>
-                        <VBox spacing="8.0" styleClass="summary-panel">
-                            <HBox>
-                                <Label text="Số món" styleClass="field-label"/>
-                                <Region HBox.hgrow="ALWAYS"/>
-                                <Label fx:id="itemCountLabel" text="0" styleClass="section-title"/>
+                        <VBox fx:id="cartEditorPanel" spacing="12.0">
+                            <Label text="Món sắp thêm" styleClass="section-title"/>
+                            <TableView fx:id="cartTable" prefHeight="165.0" minHeight="165.0" maxHeight="165.0" styleClass="pos-fixed-table">
+                                <columns>
+                                    <TableColumn fx:id="cartNameColumn" text="Món" minWidth="190.0" prefWidth="210.0"/>
+                                    <TableColumn fx:id="cartQuantityColumn" text="SL" minWidth="112.0" prefWidth="116.0"/>
+                                    <TableColumn fx:id="cartPriceColumn" text="Giá" minWidth="100.0" prefWidth="108.0"/>
+                                    <TableColumn fx:id="cartTotalColumn" text="Tổng" minWidth="108.0" prefWidth="118.0"/>
+                                </columns>
+                            </TableView>
+                            <HBox spacing="10.0" styleClass="pos-cart-actions">
+                                <Button fx:id="removeItemButton" text="Xóa món" onAction="#handleRemoveItem" styleClass="danger-button"/>
+                                <Button text="Xóa giỏ" onAction="#handleClearCart" styleClass="secondary-button"/>
                             </HBox>
-                            <HBox>
-                                <Label text="Tổng tiền" styleClass="field-label"/>
-                                <Region HBox.hgrow="ALWAYS"/>
-                                <Label fx:id="orderTotalLabel" text="0.00" styleClass="page-title"/>
-                            </HBox>
+                            <VBox spacing="8.0" styleClass="summary-panel">
+                                <HBox>
+                                    <Label text="Số món" styleClass="field-label"/>
+                                    <Region HBox.hgrow="ALWAYS"/>
+                                    <Label fx:id="itemCountLabel" text="0" styleClass="section-title"/>
+                                </HBox>
+                                <HBox>
+                                    <Label text="Tổng tiền" styleClass="field-label"/>
+                                    <Region HBox.hgrow="ALWAYS"/>
+                                    <Label fx:id="orderTotalLabel" text="0.00" styleClass="page-title"/>
+                                </HBox>
+                            </VBox>
+                            <Button fx:id="confirmOrderButton" text="Xác nhận" onAction="#handleConfirmOrder" maxWidth="Infinity" styleClass="primary-button"/>
                         </VBox>
-                        <Button fx:id="confirmOrderButton" text="Xác nhận" onAction="#handleConfirmOrder" maxWidth="Infinity" styleClass="primary-button"/>
                         <VBox fx:id="paymentReviewPanel" spacing="14.0" visible="false" managed="false" styleClass="payment-review-panel">
                             <Label text="Xác nhận thanh toán" styleClass="section-title"/>
                             <ScrollPane fitToWidth="true" hbarPolicy="NEVER" prefHeight="150.0" maxHeight="190.0" styleClass="payment-review-scroll">

@@ -103,6 +103,9 @@ public class PosController {
     private TableView<CartItemViewModel> cartTable;
 
     @FXML
+    private VBox cartEditorPanel;
+
+    @FXML
     private TableColumn<CartItemViewModel, String> cartNameColumn;
 
     @FXML
@@ -318,6 +321,8 @@ public class PosController {
         renderPaymentReview();
         confirmOrderButton.setVisible(false);
         confirmOrderButton.setManaged(false);
+        cartEditorPanel.setVisible(false);
+        cartEditorPanel.setManaged(false);
         paymentReviewPanel.setVisible(true);
         paymentReviewPanel.setManaged(true);
         showSuccess("Vui lòng kiểm tra đơn và chọn phương thức thanh toán.");
@@ -538,6 +543,8 @@ public class PosController {
     private void hidePaymentReview() {
         paymentReviewPanel.setVisible(false);
         paymentReviewPanel.setManaged(false);
+        cartEditorPanel.setVisible(true);
+        cartEditorPanel.setManaged(true);
         confirmOrderButton.setVisible(true);
         confirmOrderButton.setManaged(true);
     }
