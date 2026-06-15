@@ -58,6 +58,8 @@
                     <TableColumn fx:id="categoryColumn" text="Nhóm" prefWidth="150.0"/>
                     <TableColumn fx:id="priceColumn" text="Giá bán" prefWidth="120.0"/>
                     <TableColumn fx:id="statusColumn" text="Trạng thái" prefWidth="120.0"/>
+                    <TableColumn fx:id="editActionColumn" text="Chỉnh sửa" prefWidth="110.0"/>
+                    <TableColumn fx:id="deleteActionColumn" text="Xóa" prefWidth="90.0"/>
                 </columns>
             </TableView>
 

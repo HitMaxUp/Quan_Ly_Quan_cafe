@@ -19,6 +19,7 @@ import javafx.scene.control.Button;
 import javafx.scene.control.ButtonType;
 import javafx.scene.control.ComboBox;
 import javafx.scene.control.Label;
+import javafx.scene.control.TableCell;
 import javafx.scene.control.TableColumn;
 import javafx.scene.control.TableView;
 import javafx.scene.control.TextArea;
@@ -60,6 +61,12 @@ public class MenuController {
     private TableColumn<MenuItemResponse, MenuItemStatus> statusColumn;
 
     @FXML
+    private TableColumn<MenuItemResponse, Void> editActionColumn;
+
+    @FXML
+    private TableColumn<MenuItemResponse, Void> deleteActionColumn;
+
+    @FXML
     private TextField codeField;
 
     @FXML
@@ -94,6 +101,8 @@ public class MenuController {
         priceColumn.setCellValueFactory(new PropertyValueFactory<>("price"));
         UiFormatters.useMoneyFormat(priceColumn);
         statusColumn.setCellValueFactory(new PropertyValueFactory<>("status"));
+        configureEditActionColumn();
+        configureDeleteActionColumn();
         menuTable.setItems(menuItems);
 
         statusComboBox.getItems().setAll(MenuItemStatus.values());
@@ -156,6 +165,10 @@ public class MenuController {
             showError("Vui lòng chọn món cần xóa.");
             return;
         }
+        deleteMenuItem(selectedItem);
+    }
+
+    private void deleteMenuItem(MenuItemResponse selectedItem) {
         Alert alert = new Alert(Alert.AlertType.CONFIRMATION);
         alert.setTitle("Xác nhận ngừng bán");
         alert.setHeaderText("Ngừng bán món " + selectedItem.getName() + "?");
@@ -185,6 +198,57 @@ public class MenuController {
             setBusy(false);
         });
         startTask(task);
+    }
+
+    private void configureEditActionColumn() {
+        editActionColumn.setCellFactory(column -> new TableCell<>() {
+            private final Button editButton = new Button("Sửa");
+
+            {
+                editButton.getStyleClass().addAll("secondary-button", "table-action-button");
+                editButton.setMaxWidth(Double.MAX_VALUE);
+                editButton.setOnAction(event -> {
+                    if (getIndex() < 0 || getIndex() >= getTableView().getItems().size()) {
+                        return;
+                    }
+                    MenuItemResponse item = getTableView().getItems().get(getIndex());
+                    menuTable.getSelectionModel().select(item);
+                    populateForm(item);
+                    showSuccess("Đang chỉnh sửa món " + item.getName() + ".");
+                });
+            }
+
+            @Override
+            protected void updateItem(Void item, boolean empty) {
+                super.updateItem(item, empty);
+                setGraphic(empty ? null : editButton);
+            }
+        });
+    }
+
+    private void configureDeleteActionColumn() {
+        deleteActionColumn.setCellFactory(column -> new TableCell<>() {
+            private final Button deleteRowButton = new Button("Xóa");
+
+            {
+                deleteRowButton.getStyleClass().addAll("danger-button", "table-action-button");
+                deleteRowButton.setMaxWidth(Double.MAX_VALUE);
+                deleteRowButton.setOnAction(event -> {
+                    if (getIndex() < 0 || getIndex() >= getTableView().getItems().size()) {
+                        return;
+                    }
+                    MenuItemResponse item = getTableView().getItems().get(getIndex());
+                    menuTable.getSelectionModel().select(item);
+                    deleteMenuItem(item);
+                });
+            }
+
+            @Override
+            protected void updateItem(Void item, boolean empty) {
+                super.updateItem(item, empty);
+                setGraphic(empty ? null : deleteRowButton);
+            }
+        });
     }
 
     @FXML
