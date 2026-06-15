@@ -109,7 +109,11 @@
                             <Button fx:id="confirmOrderButton" text="Xác nhận" onAction="#handleConfirmOrder" maxWidth="Infinity" styleClass="primary-button"/>
                         </VBox>
                         <VBox fx:id="paymentReviewPanel" spacing="14.0" visible="false" managed="false" styleClass="payment-review-panel">
-                            <Label text="Xác nhận thanh toán" styleClass="section-title"/>
+                            <HBox alignment="CENTER_LEFT" spacing="10.0">
+                                <Label text="Xác nhận thanh toán" styleClass="section-title"/>
+                                <Region HBox.hgrow="ALWAYS"/>
+                                <Button text="Quay lại" onAction="#handleBackToCart" styleClass="secondary-button pos-action-button"/>
+                            </HBox>
                             <ScrollPane fitToWidth="true" hbarPolicy="NEVER" prefHeight="150.0" maxHeight="190.0" styleClass="payment-review-scroll">
                                 <content>
                                     <VBox fx:id="paymentReviewItemsBox" spacing="8.0"/>
@@ -121,10 +125,21 @@
                                 <Region HBox.hgrow="ALWAYS"/>
                                 <Label fx:id="paymentReviewTotalLabel" text="0 đ" styleClass="payment-total-label"/>
                             </HBox>
-                            <HBox spacing="10.0" styleClass="payment-method-row">
-                                <Button fx:id="cashPaymentButton" text="Tiền mặt" onAction="#handleSelectCashPayment" maxWidth="Infinity" HBox.hgrow="ALWAYS" styleClass="payment-method-card"/>
-                                <Button fx:id="bankTransferPaymentButton" text="Chuyển khoản" onAction="#handleSelectBankTransferPayment" maxWidth="Infinity" HBox.hgrow="ALWAYS" styleClass="payment-method-card"/>
-                                <Button fx:id="cardPaymentButton" text="Thẻ ngân hàng" onAction="#handleSelectCardPayment" maxWidth="Infinity" HBox.hgrow="ALWAYS" styleClass="payment-method-card"/>
+                            <HBox spacing="10.0" styleClass="payment-cash-row">
+                                <VBox spacing="6.0" HBox.hgrow="ALWAYS">
+                                    <Label text="Tiền khách đưa (nghìn)" styleClass="field-label"/>
+                                    <TextField fx:id="amountReceivedField" promptText="VD: 50 = 50.000 đ"/>
+                                </VBox>
+                                <VBox spacing="6.0" HBox.hgrow="ALWAYS">
+                                    <Label text="Tiền thối lại" styleClass="field-label"/>
+                                    <TextField fx:id="changeAmountField" text="0 đ" editable="false" focusTraversable="false"/>
+                                </VBox>
+                            </HBox>
+                            <HBox spacing="10.0" styleClass="quick-cash-row">
+                                <Button text="+50k" onAction="#handleAdd50k" maxWidth="Infinity" HBox.hgrow="ALWAYS" styleClass="secondary-button"/>
+                                <Button text="+100k" onAction="#handleAdd100k" maxWidth="Infinity" HBox.hgrow="ALWAYS" styleClass="secondary-button"/>
+                                <Button text="+200k" onAction="#handleAdd200k" maxWidth="Infinity" HBox.hgrow="ALWAYS" styleClass="secondary-button"/>
+                                <Button text="+500k" onAction="#handleAdd500k" maxWidth="Infinity" HBox.hgrow="ALWAYS" styleClass="secondary-button"/>
                             </HBox>
                             <Button fx:id="payButton" text="Thanh toán" onAction="#handlePayConfirmed" maxWidth="Infinity" styleClass="primary-button"/>
                         </VBox>

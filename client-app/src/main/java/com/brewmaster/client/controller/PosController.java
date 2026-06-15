@@ -58,7 +58,6 @@ public class PosController {
     private final ObservableList<OrderResponse> pendingOrders = FXCollections.observableArrayList();
     private final ObservableList<CartItemViewModel> cartItems = FXCollections.observableArrayList();
     private OrderResponse currentOrder;
-    private PaymentMethod selectedPaymentMethod = PaymentMethod.CASH;
 
     @FXML
     private TextField menuSearchField;
@@ -139,13 +138,10 @@ public class PosController {
     private Label paymentReviewTotalLabel;
 
     @FXML
-    private Button cashPaymentButton;
+    private TextField amountReceivedField;
 
     @FXML
-    private Button bankTransferPaymentButton;
-
-    @FXML
-    private Button cardPaymentButton;
+    private TextField changeAmountField;
 
     @FXML
     private Button payButton;
@@ -210,9 +206,18 @@ public class PosController {
             updateSummary();
             if (paymentReviewPanel.isVisible()) {
                 renderPaymentReview();
+                updateChangeAmount();
             }
         });
-        updateSelectedPaymentMethodStyles();
+        amountReceivedField.textProperty().addListener((observable, oldValue, newValue) -> {
+            String digitsOnly = newValue == null ? "" : newValue.replaceAll("[^0-9]", "");
+            if (!digitsOnly.equals(newValue)) {
+                amountReceivedField.setText(digitsOnly);
+                return;
+            }
+            updateChangeAmount();
+        });
+        updateChangeAmount();
         loadPosData(true);
     }
 
@@ -316,8 +321,8 @@ public class PosController {
             showError("Giỏ hàng đang trống.");
             return;
         }
-        selectedPaymentMethod = PaymentMethod.CASH;
-        updateSelectedPaymentMethodStyles();
+        amountReceivedField.clear();
+        updateChangeAmount();
         renderPaymentReview();
         confirmOrderButton.setVisible(false);
         confirmOrderButton.setManaged(false);
@@ -325,25 +330,33 @@ public class PosController {
         cartEditorPanel.setManaged(false);
         paymentReviewPanel.setVisible(true);
         paymentReviewPanel.setManaged(true);
-        showSuccess("Vui lòng kiểm tra đơn và chọn phương thức thanh toán.");
+        showSuccess("Vui lòng kiểm tra đơn và nhập tiền khách đưa.");
     }
 
     @FXML
-    private void handleSelectCashPayment() {
-        selectedPaymentMethod = PaymentMethod.CASH;
-        updateSelectedPaymentMethodStyles();
+    private void handleBackToCart() {
+        hidePaymentReview();
+        showSuccess("Đã quay lại giỏ hàng.");
     }
 
     @FXML
-    private void handleSelectBankTransferPayment() {
-        selectedPaymentMethod = PaymentMethod.BANK_TRANSFER;
-        updateSelectedPaymentMethodStyles();
+    private void handleAdd50k() {
+        addCashThousands(50);
     }
 
     @FXML
-    private void handleSelectCardPayment() {
-        selectedPaymentMethod = PaymentMethod.CARD;
-        updateSelectedPaymentMethodStyles();
+    private void handleAdd100k() {
+        addCashThousands(100);
+    }
+
+    @FXML
+    private void handleAdd200k() {
+        addCashThousands(200);
+    }
+
+    @FXML
+    private void handleAdd500k() {
+        addCashThousands(500);
     }
 
     @FXML
@@ -353,8 +366,13 @@ public class PosController {
             hidePaymentReview();
             return;
         }
-        PaymentMethod paymentMethod = selectedPaymentMethod;
-        BigDecimal amountReceived = paymentMethod == PaymentMethod.CASH ? cartTotal() : BigDecimal.ZERO;
+        BigDecimal amountReceived;
+        try {
+            amountReceived = parseReceivedAmount();
+        } catch (IllegalArgumentException exception) {
+            showError(exception.getMessage());
+            return;
+        }
 
         List<OrderItemRequest> items = cartItems.stream()
                 .map(item -> new OrderItemRequest(item.getMenuItemId(), item.getQuantity()))
@@ -366,7 +384,7 @@ public class PosController {
             @Override
             protected OrderResponse call() throws AuthClientException {
                 OrderResponse order = orderClientService.createOrder(request);
-                paymentClientService.process(new PaymentRequest(order.getId(), paymentMethod, amountReceived));
+                paymentClientService.process(new PaymentRequest(order.getId(), PaymentMethod.CASH, amountReceived));
                 return order;
             }
         };
@@ -540,6 +558,7 @@ public class PosController {
             paymentReviewItemsBox.getChildren().add(row);
         }
         paymentReviewTotalLabel.setText(UiFormatters.money(cartTotal()));
+        updateChangeAmount();
     }
 
     private void hidePaymentReview() {
@@ -551,23 +570,48 @@ public class PosController {
         confirmOrderButton.setManaged(true);
     }
 
-    private void updateSelectedPaymentMethodStyles() {
-        setPaymentButtonSelected(cashPaymentButton, selectedPaymentMethod == PaymentMethod.CASH);
-        setPaymentButtonSelected(bankTransferPaymentButton, selectedPaymentMethod == PaymentMethod.BANK_TRANSFER);
-        setPaymentButtonSelected(cardPaymentButton, selectedPaymentMethod == PaymentMethod.CARD);
-    }
-
-    private static void setPaymentButtonSelected(Button button, boolean selected) {
-        button.getStyleClass().remove("payment-method-card-selected");
-        if (selected) {
-            button.getStyleClass().add("payment-method-card-selected");
-        }
-    }
-
     private BigDecimal cartTotal() {
         return cartItems.stream()
                 .map(CartItemViewModel::getLineTotal)
                 .reduce(BigDecimal.ZERO, BigDecimal::add);
+    }
+
+    private void addCashThousands(int thousands) {
+        long currentValue = parseThousandsInput();
+        amountReceivedField.setText(Long.toString(currentValue + thousands));
+    }
+
+    private BigDecimal parseReceivedAmount() {
+        long thousands = parseThousandsInput();
+        if (thousands <= 0) {
+            throw new IllegalArgumentException("Vui lòng nhập tiền khách đưa.");
+        }
+        BigDecimal amountReceived = BigDecimal.valueOf(thousands).multiply(BigDecimal.valueOf(1000));
+        if (amountReceived.compareTo(cartTotal()) < 0) {
+            throw new IllegalArgumentException("Tiền khách đưa phải lớn hơn hoặc bằng tổng tiền.");
+        }
+        return amountReceived;
+    }
+
+    private long parseThousandsInput() {
+        String rawValue = amountReceivedField.getText();
+        if (rawValue == null || rawValue.isBlank()) {
+            return 0;
+        }
+        try {
+            return Long.parseLong(rawValue);
+        } catch (NumberFormatException exception) {
+            return 0;
+        }
+    }
+
+    private void updateChangeAmount() {
+        BigDecimal amountReceived = BigDecimal.valueOf(parseThousandsInput()).multiply(BigDecimal.valueOf(1000));
+        BigDecimal changeAmount = amountReceived.subtract(cartTotal());
+        if (changeAmount.compareTo(BigDecimal.ZERO) < 0) {
+            changeAmount = BigDecimal.ZERO;
+        }
+        changeAmountField.setText(UiFormatters.money(changeAmount));
     }
 
     private static String orderDisplayName(OrderResponse order) {
@@ -585,9 +629,7 @@ public class PosController {
         payButton.setDisable(busy);
         menuTable.setDisable(busy);
         removeItemButton.setDisable(busy);
-        cashPaymentButton.setDisable(busy);
-        bankTransferPaymentButton.setDisable(busy);
-        cardPaymentButton.setDisable(busy);
+        amountReceivedField.setDisable(busy);
     }
 
     private void applyRoleNavigation() {

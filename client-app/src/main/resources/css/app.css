@@ -476,31 +476,18 @@
     -fx-font-weight: 900;
 }
 
-.payment-method-row .button,
-.payment-method-card {
-    -fx-min-height: 78;
-    -fx-pref-height: 78;
+.payment-cash-row .text-field {
+    -fx-font-size: 16;
+    -fx-font-weight: 700;
+}
+
+.payment-cash-row .text-field:readonly {
     -fx-background-color: #efe5da;
-    -fx-background-radius: 8;
-    -fx-border-color: #ddcfc0;
-    -fx-border-radius: 8;
-    -fx-text-fill: #2d2018;
+}
+
+.quick-cash-row .button {
+    -fx-min-height: 42;
     -fx-font-size: 14;
-    -fx-font-weight: 800;
-    -fx-wrap-text: true;
-    -fx-text-alignment: CENTER;
-    -fx-background-insets: 0;
-}
-
-.payment-method-card:hover {
-    -fx-background-color: #e4d6c7;
-}
-
-.payment-method-card-selected,
-.payment-method-card-selected:hover {
-    -fx-background-color: #6f371f;
-    -fx-border-color: #6f371f;
-    -fx-text-fill: #ffffff;
     -fx-font-weight: 900;
 }
 
