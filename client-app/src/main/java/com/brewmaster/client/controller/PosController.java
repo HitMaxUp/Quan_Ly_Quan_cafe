@@ -213,7 +213,7 @@ public class PosController {
             }
         });
         updateSelectedPaymentMethodStyles();
-        loadPosData();
+        loadPosData(true);
     }
 
     private void addMenuItemToCart(MenuItemResponse selectedItem) {
@@ -379,7 +379,7 @@ public class PosController {
             cartItems.clear();
             hidePaymentReview();
             setBusy(false);
-            loadPosData();
+            loadPosData(false);
         });
         task.setOnFailed(event -> {
             showError(errorMessage(task.getException()));
@@ -469,7 +469,7 @@ public class PosController {
         }
     }
 
-    private void loadPosData() {
+    private void loadPosData(boolean showLoadedMessage) {
         setBusy(true);
         Task<Void> task = new Task<>() {
             private List<MenuItemResponse> loadedMenu;
@@ -486,7 +486,9 @@ public class PosController {
             protected void succeeded() {
                 allMenuItems.setAll(loadedMenu);
                 applyMenuFilter();
-                showSuccess("Đã tải dữ liệu POS.");
+                if (showLoadedMessage) {
+                    showSuccess("Đã tải dữ liệu POS.");
+                }
                 setBusy(false);
             }
         };
