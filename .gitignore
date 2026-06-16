@@ -8,6 +8,7 @@ target/
 logs/*
 !logs/.gitkeep
 *.log
+release/
 
 .env
 !.env.example
