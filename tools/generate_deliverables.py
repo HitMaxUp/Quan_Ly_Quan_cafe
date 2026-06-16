@@ -8,7 +8,6 @@ from pathlib import Path
 ROOT = Path(__file__).resolve().parents[1]
 REPORTS = ROOT / "reports"
 DOCX_OUT = REPORTS / "BrewMaster_Report.docx"
-PPTX_OUT = REPORTS / "BrewMaster_Presentation.pptx"
 
 
 def esc(text: object) -> str:
@@ -17,77 +16,78 @@ def esc(text: object) -> str:
 
 REPORT_SECTIONS = [
     (
-        "Introduction",
+        "1. Giới thiệu đề tài",
         [
-            "BrewMaster Cafe Management System is a Java 21 desktop application designed as a POS-centered coffee shop management system.",
-            "The current product direction follows a simplified Highlands Coffee-style counter workflow: cashier selects menu items, confirms the order, receives payment, gives the customer an order code, and the pending order is completed when drinks are prepared.",
-            "The project is scoped for a university final project but is intentionally shaped like a real cafe POS product rather than a generic CRUD application.",
+            "BrewMaster Cafe Management System là hệ thống POS quản lý quán cà phê dạng desktop, được xây dựng bằng Java 21.",
+            "Sản phẩm tập trung vào nghiệp vụ bán hàng tại quầy: nhân viên tìm món, thêm vào giỏ, xác nhận đơn, nhận tiền, tạo mã đơn và hoàn thành đơn chờ món.",
+            "Mục tiêu của đồ án là tạo một ứng dụng Java Desktop có cảm giác như sản phẩm POS thực tế, không chỉ là một ứng dụng CRUD đơn giản.",
         ],
     ),
     (
-        "Requirement Analysis",
+        "2. Phân tích yêu cầu",
         [
-            "Core users are administrators and staff. Staff focus on fast selling, payment, pending orders, and personal account actions. Administrators manage dashboard, menu, inventory, employees, CSV, and operational records.",
-            "Functional requirements include authentication, role-based permissions, menu management, POS order creation, cash payment, pending order completion, inventory management, employee management, dashboard statistics, CSV import/export, logging, and audit history.",
-            "Non-functional requirements include clear desktop workflows, server-side business logic, transaction safety, maintainable DAO/service layers, encrypted sensitive data, Dockerized backend infrastructure, and UI layouts suitable for repeated cafe operations.",
+            "Hệ thống có hai nhóm người dùng chính: Admin và Staff. Staff tập trung vào bán hàng POS, thanh toán, đơn chờ món và thông tin cá nhân. Admin quản lý dashboard, thực đơn, kho, nhân viên, hóa đơn và CSV.",
+            "Yêu cầu chức năng gồm đăng nhập, phân quyền, quản lý thực đơn, POS bán hàng, thanh toán tiền mặt, đơn chờ món, quản lý kho, quản lý nhân viên, dashboard, CSV import/export, logging và audit.",
+            "Yêu cầu phi chức năng gồm giao diện desktop rõ ràng, business logic xử lý ở server, giao dịch an toàn, phân lớp DAO/Service dễ bảo trì, mã hóa dữ liệu nhạy cảm và backend chạy ổn định bằng Docker.",
         ],
     ),
     (
-        "Architecture",
+        "3. Kiến trúc hệ thống",
         [
-            "The system uses a Maven multi-module structure: shared, server-app, and client-app.",
-            "The JavaFX client runs natively on the host machine and communicates only through TCP sockets. It never connects directly to PostgreSQL.",
-            "The server owns all business logic, request dispatching, service orchestration, JDBC DAO access, transaction management, session management, audit logging, and response construction.",
-            "The server socket uses an ExecutorService thread pool, allowing multiple clients to connect concurrently.",
+            "Project sử dụng Maven Multi Module gồm shared, server-app và client-app.",
+            "JavaFX client chạy native trên máy người dùng và chỉ giao tiếp với server qua TCP Socket. Client không kết nối trực tiếp PostgreSQL.",
+            "Server chịu trách nhiệm authentication, phân quyền, xử lý nghiệp vụ, transaction, logging, audit và truy cập database qua JDBC DAO.",
+            "TCP server dùng ExecutorService ThreadPool để hỗ trợ nhiều client kết nối đồng thời.",
         ],
     ),
     (
-        "Database Design",
+        "4. Thiết kế cơ sở dữ liệu",
         [
-            "The implemented schema includes users, employees, menu_items, cafe_tables, orders, order_items, payments, ingredients, menu_item_ingredients, inventory_logs, and audit_logs.",
-            "Orders and order_items preserve sales snapshots for item name, unit price, quantity, and line total. Payments record method, status, amount, change amount, card simulation reference, and payment time.",
-            "The menu uses clear business codes such as CF, TEA, and MT prefixes. Cafe table identifiers use readable codes such as TB001 for management clarity.",
-            "Inventory is modeled through ingredients and inventory_logs, with optional menu-to-ingredient recipe mapping for deduction after paid orders.",
-            "Foreign keys and check constraints protect account status, roles, table states, payment methods, non-negative prices, positive quantities, and valid inventory movements.",
+            "Schema chính gồm users, employees, menu_items, cafe_tables, orders, order_items, payments, ingredients, menu_item_ingredients, inventory_logs và audit_logs.",
+            "Orders và order_items lưu snapshot bán hàng gồm tên món, đơn giá, số lượng và thành tiền để giữ đúng lịch sử giao dịch.",
+            "Thực đơn dùng mã dễ đọc như CF, TEA, MT; bàn dùng mã như TB001 để dữ liệu rõ ràng hơn khi demo và quản lý.",
+            "Kho được mô hình hóa bằng ingredients và inventory_logs, hỗ trợ cảnh báo tồn thấp và lịch sử nhập/xuất kho.",
+            "Database sử dụng foreign key và check constraint để kiểm soát role, trạng thái, giá tiền, số lượng, thanh toán và inventory movement.",
         ],
     ),
     (
-        "Security",
+        "5. Bảo mật",
         [
-            "Passwords are stored using BCrypt hashes. Authentication is handled on the server and returns a session token to the JavaFX client.",
-            "Role permissions are resolved server-side. Handlers validate session tokens and permissions before executing protected operations.",
-            "Sensitive employee phone and email fields are encrypted using AES before storage and decrypted only when preparing authorized responses.",
-            "Temporary login lock is applied after repeated failed login attempts. The lock window is short for demo usability, and locked or inactive accounts cannot log in.",
-            "The server prevents administrators from locking, deactivating, or demoting their own account in a way that would remove access to the system.",
-            "Audit logging records important actions such as login, logout, order creation, payment, and inventory updates.",
+            "Mật khẩu được hash bằng BCrypt trước khi lưu database.",
+            "Sau khi đăng nhập thành công, server trả session token cho JavaFX client. Các request sau đó phải gửi token để kiểm tra phiên.",
+            "Quyền được kiểm tra ở server theo role. Staff không được truy cập các chức năng quản trị như nhân viên hoặc cấu hình dữ liệu nhạy cảm.",
+            "Số điện thoại và email nhân viên được mã hóa AES trước khi lưu.",
+            "Tài khoản LOCKED hoặc INACTIVE không đăng nhập được. Server cũng chặn Admin tự khóa, tự vô hiệu hóa hoặc tự hạ quyền chính mình.",
+            "Audit log ghi lại các thao tác quan trọng như login, logout, tạo đơn, thanh toán và cập nhật kho.",
         ],
     ),
     (
-        "Implementation",
+        "6. Triển khai chức năng",
         [
-            "Implemented modules include project skeleton, shared DTO contracts, TCP socket foundation, authentication, menu management, table management, POS order creation, payment, inventory, employee management, dashboard, CSV import/export, logging, and audit support.",
-            "The POS module implements the main demo flow: search active menu items, add them to the cart, adjust quantity, confirm the payment view, calculate change, create a paid order, and push it into the pending order list.",
-            "Pending orders show order code, combined item summary, quantity, total, and a completion action. Double-clicking an order displays its item detail and price information.",
-            "Order creation and checkout/payment use JDBC transaction management with commit and rollback boundaries to keep order, payment, revenue, inventory, and audit data consistent.",
-            "The JavaFX client provides the application shell, login screen, dashboard, POS screen, payment history, profile screen, and management screens for menu, table, inventory, employee, and CSV workflows.",
+            "Các module đã triển khai gồm socket foundation, authentication, role check, dashboard, POS, payment, menu, inventory, employee, CSV import/export, logging và audit.",
+            "Màn hình POS là flow demo chính: tìm món, thêm món vào giỏ, tăng/giảm số lượng, xác nhận đơn, nhập tiền khách đưa, tính tiền thối và thanh toán.",
+            "Sau thanh toán, đơn được đưa vào bảng đơn chờ món với mã đơn, danh sách món gộp, số lượng, tổng tiền và nút hoàn thành.",
+            "Order/payment sử dụng transaction để đảm bảo dữ liệu đơn, thanh toán, doanh thu, kho và audit đồng bộ.",
+            "Giao diện JavaFX có sidebar, trạng thái nút đang chọn, padding đồng nhất, bảng căn cột và hỗ trợ layout phù hợp cho màn hình nhỏ.",
         ],
     ),
     (
-        "Testing",
+        "7. Kiểm thử và đóng gói",
         [
-            "Maven test execution passes for the multi-module project.",
-            "A socket concurrency test verifies that multiple clients can connect and receive PING responses simultaneously.",
-            "Docker verification confirms that PostgreSQL is healthy, the server container starts, and the TCP server listens on port 9000.",
-            "A smoke test validates PING, LOGIN with the seeded admin account, and LOGOUT through the real socket path.",
-            "Windows test packaging is prepared through batch scripts for starting Docker backend, building the JavaFX client, running the client, resetting database data, and stopping backend services.",
+            "Maven build chạy thành công cho project multi-module.",
+            "Socket test kiểm tra nhiều client có thể kết nối và nhận PING response đồng thời.",
+            "Docker Compose chạy PostgreSQL và backend server, TCP server lắng nghe tại localhost:9000.",
+            "Dữ liệu seed có tài khoản admin/staff, thực đơn tiếng Việt, kho, đơn hàng và dữ liệu dashboard để demo.",
+            "Đã chuẩn bị batch scripts cho Windows: start backend, build client, run client, reset database và stop backend.",
         ],
     ),
     (
-        "Conclusion",
+        "8. Kết luận",
         [
-            "BrewMaster demonstrates a realistic Java desktop POS architecture using JavaFX, TCP sockets, server-side services, JDBC DAOs, PostgreSQL, Docker, BCrypt, AES, CSV, and Logback.",
-            "The project keeps a clear separation between UI, network contracts, business logic, security, and persistence.",
-            "The strongest demo flow is the POS-centered path from login to item search, cart creation, payment confirmation, order code generation, pending order completion, dashboard update, and inventory visibility.",
+            "BrewMaster chứng minh được mô hình Java Desktop Client/Server với JavaFX, TCP Socket, JDBC DAO, PostgreSQL Docker, BCrypt, AES, CSV và Logback.",
+            "Project tách rõ UI, network contract, business logic, security và persistence.",
+            "Điểm mạnh nhất của demo là flow POS: đăng nhập, tìm món, tạo giỏ, xác nhận thanh toán, sinh mã đơn, hoàn thành đơn chờ món và cập nhật dashboard/kho.",
+            "Hướng phát triển tiếp theo gồm in hóa đơn, khuyến mãi/discount, báo cáo nâng cao, quản lý nhà cung cấp và UI test tự động.",
         ],
     ),
 ]
@@ -144,17 +144,17 @@ def w_table(rows: list[list[str]]) -> str:
 def generate_docx() -> None:
     body = [
         w_p("BrewMaster Cafe Management System", "Title"),
-        w_p("Professional University Project Report", "Subtitle"),
-        w_p("Prepared deliverable for the Java Desktop POS-centered cafe management system."),
-        w_p("Executive Summary", "Heading1"),
-        w_p("BrewMaster is designed as a commercial-style cafe POS product implemented with Java 21, JavaFX, TCP sockets, JDBC DAO, service layers, BCrypt, AES, CSV, Logback, and PostgreSQL in Docker."),
+        w_p("Báo cáo đồ án Java Desktop POS", "Subtitle"),
+        w_p("Hệ thống quản lý quán cà phê theo hướng POS bán hàng tại quầy."),
+        w_p("Tóm tắt", "Heading1"),
+        w_p("BrewMaster là hệ thống POS desktop thương mại hóa ở mức MVP, sử dụng Java 21, JavaFX, TCP Socket, JDBC DAO, Service Layer, BCrypt, AES, CSV, Logback và PostgreSQL trong Docker."),
         w_table([
-            ["Area", "Current Status", "Notes"],
-            ["Architecture", "Implemented", "Maven multi-module, JavaFX client, TCP server, shared DTOs"],
-            ["Authentication", "Implemented", "BCrypt verification, session token, role permissions"],
-            ["POS Core", "Implemented", "Menu search, cart, payment confirmation, pending orders"],
-            ["Management", "Implemented", "Menu, table, inventory, employee, dashboard, CSV, audit logging"],
-            ["Packaging", "Implemented", "Windows batch scripts, setup guide, CSV templates"],
+            ["Hạng mục", "Trạng thái", "Ghi chú"],
+            ["Kiến trúc", "Hoàn thành", "Maven multi-module, JavaFX client, TCP server, shared DTOs"],
+            ["Đăng nhập", "Hoàn thành", "BCrypt, session token, phân quyền theo role"],
+            ["POS", "Hoàn thành", "Tìm món, giỏ hàng, thanh toán, đơn chờ món"],
+            ["Quản lý", "Hoàn thành", "Thực đơn, kho, nhân viên, dashboard, CSV, audit"],
+            ["Đóng gói", "Hoàn thành", "Windows scripts, README setup, CSV templates"],
         ]),
     ]
     for title, paragraphs in REPORT_SECTIONS:
@@ -316,9 +316,7 @@ def generate_pptx() -> None:
 def main() -> None:
     REPORTS.mkdir(exist_ok=True)
     generate_docx()
-    generate_pptx()
     print(DOCX_OUT)
-    print(PPTX_OUT)
 
 
 if __name__ == "__main__":

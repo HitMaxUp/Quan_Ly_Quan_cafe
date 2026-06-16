@@ -3,24 +3,24 @@ const pptxgen = require("pptxgenjs");
 const OUT = "reports/BrewMaster_Presentation.pptx";
 
 const slides = [
-  ["Problem", "Small cafes need fast order entry and reliable operational data.", ["Manual selling slows service", "Generic CRUD apps do not feel like POS", "Revenue and stock need immediate updates"]],
-  ["Solution", "BrewMaster provides a desktop POS-centered cafe system.", ["JavaFX client for cashier workflows", "TCP socket server for business logic", "PostgreSQL backend in Docker"]],
-  ["Product Overview", "The product is built around the cafe counter workflow.", ["Login by role", "Search menu items", "Build cart", "Confirm cash payment", "Track pending drinks"]],
-  ["Architecture", "Client and database are separated by a socket server.", ["JavaFX native client", "Shared DTO contracts", "ExecutorService TCP server", "Service layer + JDBC DAO", "Dockerized PostgreSQL"]],
-  ["Database", "Relational schema supports POS, management, and audit data.", ["users and encrypted employees", "coded menu_items and cafe_tables", "orders, order_items, payments", "ingredients and inventory_logs", "audit_logs"]],
-  ["Security", "Server-side security protects every business operation.", ["BCrypt password verification", "Session token validation", "Role-based permission checks", "AES for employee phone/email", "Self-lock prevention"]],
-  ["Demo Flow", "A staff member can complete the main cafe order cycle.", ["Login as staff", "Search and add drinks", "Confirm order summary", "Enter customer cash", "Complete pending order"]],
-  ["Dashboard", "Dashboard turns POS actions into operational visibility.", ["Revenue today", "Orders today", "Active tables", "Low stock alerts", "Best-selling item list"]],
-  ["Packaging", "The project is prepared for Windows testing.", ["Docker backend scripts", "JavaFX build/run batch files", "Database reset script", "CSV sample templates", "README setup checklist"]],
-  ["Future Improvements", "Next iterations can strengthen reporting and operations.", ["Receipt printing", "Discounts and promotions", "Supplier purchase orders", "Advanced report filters", "Automated UI tests"]],
+  ["Giới thiệu đề tài", "BrewMaster Cafe Management System - hệ thống POS quản lý quán cà phê bằng Java Desktop.", ["Ứng dụng JavaFX chạy native", "Backend xử lý nghiệp vụ qua TCP Socket", "PostgreSQL và server chạy bằng Docker"]],
+  ["Vấn đề thực tế", "Quán cà phê cần thao tác bán hàng nhanh, chính xác và dễ theo dõi.", ["Ghi order thủ công dễ sai", "CRUD thông thường không giống POS thật", "Doanh thu và tồn kho cần cập nhật ngay"]],
+  ["Mục tiêu hệ thống", "Xây dựng một sản phẩm POS vừa đủ cho đồ án nhưng có tính thương mại.", ["Nhân viên bán hàng qua màn hình POS", "Admin quản lý thực đơn, kho, nhân viên", "Có bảo mật, logging, CSV và báo cáo"]],
+  ["Công nghệ sử dụng", "Tech stack cố định theo yêu cầu Java Desktop Client/Server.", ["Java 21, Maven Multi Module, JavaFX", "TCP Socket, ExecutorService ThreadPool", "JDBC DAO, Service Layer, PostgreSQL Docker", "BCrypt, AES, CSV, Logback"]],
+  ["Kiến trúc hệ thống", "Client và database được tách biệt qua server socket.", ["JavaFX Client không kết nối trực tiếp DB", "Request đi qua TCP Socket", "Handler -> Service -> DAO -> PostgreSQL", "Backend chạy trong Docker"]],
+  ["Database Design", "Schema quan hệ phục vụ POS, quản lý và audit.", ["users, employees, menu_items", "orders, order_items, payments", "ingredients, inventory_logs, audit_logs", "Mã rõ ràng: CF01, TEA01, MT01, TB001"]],
+  ["Chức năng chính", "Hệ thống chia rõ chức năng theo vai trò Admin và Staff.", ["Staff: POS, thanh toán, đơn chờ món, cá nhân", "Admin: dashboard, thực đơn, kho, nhân viên", "CSV import/export và lịch sử hóa đơn"]],
+  ["Demo Flow", "Luồng demo chính bám sát nghiệp vụ bán hàng tại quầy.", ["Đăng nhập staff", "Tìm món và thêm vào giỏ", "Xác nhận đơn và nhập tiền khách đưa", "Thanh toán, sinh mã đơn, hoàn thành đơn"]],
+  ["Bảo mật & kiểm soát", "Các thao tác quan trọng được kiểm tra ở server.", ["BCrypt cho mật khẩu", "AES cho phone/email nhân viên", "Session token và role permission", "Chặn Admin tự khóa hoặc hạ quyền chính mình"]],
+  ["Kết luận", "BrewMaster hoàn thành mô hình Java Desktop POS theo kiến trúc Client/Server.", ["Đủ luồng POS, dashboard, kho, nhân viên, CSV", "Backend Docker dễ setup/test trên Windows", "Hướng phát triển: in hóa đơn, discount, report nâng cao"]],
 ];
 
 const pptx = new pptxgen();
 pptx.layout = "LAYOUT_WIDE";
 pptx.author = "BrewMaster Team";
 pptx.company = "BrewMaster Cafe Management System";
-pptx.subject = "University Java Desktop POS Project";
-pptx.title = "BrewMaster Cafe POS Presentation";
+pptx.subject = "Báo cáo đồ án Java Desktop POS";
+pptx.title = "BrewMaster Cafe POS - Báo cáo đồ án";
 pptx.lang = "vi-VN";
 pptx.theme = {
   headFontFace: "Arial",
@@ -118,7 +118,7 @@ function addVisualPanel(slide, dark, index) {
     fill: { color: C.brown2 },
     line: { color: C.brown2 },
   });
-  slide.addText(index === 9 ? "Windows Ready" : "TCP + JavaFX", {
+  slide.addText(index === 10 ? "Đồ án POS" : "TCP + JavaFX", {
     x: 8.52, y: 3.73, w: 2.5, h: 0.28,
     margin: 0, fontFace: "Arial", fontSize: 10.5,
     bold: true, color: dark ? "F8EFE3" : C.text,
