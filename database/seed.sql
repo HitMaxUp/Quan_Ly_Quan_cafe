@@ -219,6 +219,7 @@ SET name = EXCLUDED.name,
     price = EXCLUDED.price,
     description = EXCLUDED.description,
     status = EXCLUDED.status,
+    deleted_at = NULL,
     updated_at = CURRENT_TIMESTAMP;
 
 INSERT INTO ingredients (id, ingredient_code, name, unit, quantity_on_hand, low_stock_threshold, status)

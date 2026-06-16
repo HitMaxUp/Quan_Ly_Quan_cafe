@@ -50,11 +50,13 @@ CREATE TABLE IF NOT EXISTS menu_items (
     price NUMERIC(12, 2) NOT NULL CHECK (price >= 0),
     description TEXT,
     status VARCHAR(20) NOT NULL DEFAULT 'ACTIVE' CHECK (status IN ('ACTIVE', 'INACTIVE')),
+    deleted_at TIMESTAMP,
     created_at TIMESTAMP NOT NULL DEFAULT CURRENT_TIMESTAMP,
     updated_at TIMESTAMP NOT NULL DEFAULT CURRENT_TIMESTAMP
 );
 
 ALTER TABLE menu_items ADD COLUMN IF NOT EXISTS code VARCHAR(20);
+ALTER TABLE menu_items ADD COLUMN IF NOT EXISTS deleted_at TIMESTAMP;
 UPDATE menu_items
 SET code = 'MI' || lpad(id::TEXT, 4, '0')
 WHERE code IS NULL OR TRIM(code) = '';
@@ -62,6 +64,7 @@ ALTER TABLE menu_items ALTER COLUMN code SET NOT NULL;
 CREATE UNIQUE INDEX IF NOT EXISTS idx_menu_items_code_unique ON menu_items(code);
 CREATE INDEX IF NOT EXISTS idx_menu_items_category ON menu_items(category);
 CREATE INDEX IF NOT EXISTS idx_menu_items_status ON menu_items(status);
+CREATE INDEX IF NOT EXISTS idx_menu_items_deleted_at ON menu_items(deleted_at);
 CREATE INDEX IF NOT EXISTS idx_menu_items_name ON menu_items(name);
 CREATE INDEX IF NOT EXISTS idx_menu_items_code ON menu_items(code);
 

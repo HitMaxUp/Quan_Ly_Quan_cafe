@@ -39,7 +39,7 @@ public class MenuService {
         if (request == null || request.getId() <= 0) {
             throw new ValidationException("Mã nội bộ của món là bắt buộc.");
         }
-        if (!menuDAO.deactivate(request.getId())) {
+        if (!menuDAO.softDelete(request.getId())) {
             throw new ValidationException("Không tìm thấy món.");
         }
     }

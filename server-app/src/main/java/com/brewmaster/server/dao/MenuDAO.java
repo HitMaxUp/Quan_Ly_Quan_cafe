@@ -24,9 +24,9 @@ public class MenuDAO {
             SET code = ?, name = ?, category = ?, price = ?, description = ?, status = ?, updated_at = CURRENT_TIMESTAMP
             WHERE id = ?
             """;
-    private static final String DEACTIVATE_SQL = """
+    private static final String SOFT_DELETE_SQL = """
             UPDATE menu_items
-            SET status = ?, updated_at = CURRENT_TIMESTAMP
+            SET deleted_at = CURRENT_TIMESTAMP, updated_at = CURRENT_TIMESTAMP
             WHERE id = ?
             """;
     private static final String FIND_BY_ID_SQL = """
@@ -37,13 +37,13 @@ public class MenuDAO {
     private static final String LIST_SQL = """
             SELECT id, code, name, category, price, description, status
             FROM menu_items
-            WHERE status = 'ACTIVE'
+            WHERE deleted_at IS NULL
             ORDER BY category, code, name
             """;
     private static final String SEARCH_SQL = """
             SELECT id, code, name, category, price, description, status
             FROM menu_items
-            WHERE status = 'ACTIVE'
+            WHERE deleted_at IS NULL
               AND (LOWER(code) LIKE LOWER(?) OR LOWER(name) LIKE LOWER(?) OR LOWER(category) LIKE LOWER(?))
             ORDER BY category, code, name
             """;
@@ -86,14 +86,13 @@ public class MenuDAO {
         }
     }
 
-    public boolean deactivate(long id) {
+    public boolean softDelete(long id) {
         try (Connection connection = openConnection();
-             PreparedStatement statement = connection.prepareStatement(DEACTIVATE_SQL)) {
-            statement.setString(1, MenuItemStatus.INACTIVE.name());
-            statement.setLong(2, id);
+             PreparedStatement statement = connection.prepareStatement(SOFT_DELETE_SQL)) {
+            statement.setLong(1, id);
             return statement.executeUpdate() > 0;
         } catch (SQLException exception) {
-            throw new DataAccessException("Unable to deactivate menu item", exception);
+            throw new DataAccessException("Unable to delete menu item from list", exception);
         }
     }
 

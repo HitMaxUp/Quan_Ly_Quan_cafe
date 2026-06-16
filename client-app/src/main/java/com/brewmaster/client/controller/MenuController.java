@@ -166,9 +166,9 @@ public class MenuController {
 
     private void deleteMenuItem(MenuItemResponse selectedItem) {
         Alert alert = new Alert(Alert.AlertType.CONFIRMATION);
-        alert.setTitle("Xác nhận ngừng bán");
-        alert.setHeaderText("Ngừng bán món " + selectedItem.getName() + "?");
-        alert.setContentText("Món sẽ được chuyển sang trạng thái INACTIVE và không xuất hiện ở màn POS.");
+        alert.setTitle("Xác nhận xóa món");
+        alert.setHeaderText("Xóa món " + selectedItem.getName() + " khỏi danh sách?");
+        alert.setContentText("Món sẽ không còn xuất hiện trong danh sách quản lý. ACTIVE/INACTIVE chỉ dùng để bật hoặc ẩn món ở POS nhân viên.");
         Optional<ButtonType> result = alert.showAndWait();
         if (result.isEmpty() || result.get() != ButtonType.OK) {
             return;
@@ -183,7 +183,7 @@ public class MenuController {
             }
         };
         task.setOnSucceeded(event -> {
-            showSuccess("Đã ngừng bán món.");
+            showSuccess("Đã xóa món khỏi danh sách.");
             menuItems.remove(selectedItem);
             clearForm();
             setBusy(false);
