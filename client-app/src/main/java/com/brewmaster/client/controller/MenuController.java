@@ -61,9 +61,6 @@ public class MenuController {
     private TableColumn<MenuItemResponse, MenuItemStatus> statusColumn;
 
     @FXML
-    private TableColumn<MenuItemResponse, Void> editActionColumn;
-
-    @FXML
     private TableColumn<MenuItemResponse, Void> deleteActionColumn;
 
     @FXML
@@ -101,7 +98,6 @@ public class MenuController {
         priceColumn.setCellValueFactory(new PropertyValueFactory<>("price"));
         UiFormatters.useMoneyFormat(priceColumn);
         statusColumn.setCellValueFactory(new PropertyValueFactory<>("status"));
-        configureEditActionColumn();
         configureDeleteActionColumn();
         menuTable.setItems(menuItems);
 
@@ -198,32 +194,6 @@ public class MenuController {
             setBusy(false);
         });
         startTask(task);
-    }
-
-    private void configureEditActionColumn() {
-        editActionColumn.setCellFactory(column -> new TableCell<>() {
-            private final Button editButton = new Button("Sửa");
-
-            {
-                editButton.getStyleClass().addAll("secondary-button", "table-action-button");
-                editButton.setMaxWidth(Double.MAX_VALUE);
-                editButton.setOnAction(event -> {
-                    if (getIndex() < 0 || getIndex() >= getTableView().getItems().size()) {
-                        return;
-                    }
-                    MenuItemResponse item = getTableView().getItems().get(getIndex());
-                    menuTable.getSelectionModel().select(item);
-                    populateForm(item);
-                    showSuccess("Đang chỉnh sửa món " + item.getName() + ".");
-                });
-            }
-
-            @Override
-            protected void updateItem(Void item, boolean empty) {
-                super.updateItem(item, empty);
-                setGraphic(empty ? null : editButton);
-            }
-        });
     }
 
     private void configureDeleteActionColumn() {
