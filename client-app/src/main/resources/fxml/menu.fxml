@@ -71,7 +71,7 @@
                     <TextField fx:id="nameField" GridPane.columnIndex="3" GridPane.rowIndex="0"/>
 
                     <Label text="Nhóm món" GridPane.columnIndex="0" GridPane.rowIndex="1" styleClass="field-label"/>
-                    <TextField fx:id="categoryField" GridPane.columnIndex="1" GridPane.rowIndex="1"/>
+                    <ComboBox fx:id="categoryComboBox" maxWidth="Infinity" GridPane.columnIndex="1" GridPane.rowIndex="1"/>
                     <Label text="Giá bán" GridPane.columnIndex="2" GridPane.rowIndex="1" styleClass="field-label"/>
                     <TextField fx:id="priceField" GridPane.columnIndex="3" GridPane.rowIndex="1"/>
 

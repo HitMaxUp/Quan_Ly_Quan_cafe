@@ -33,6 +33,9 @@ import java.util.Optional;
 import java.util.concurrent.Callable;
 
 public class MenuController {
+    private static final String DEFAULT_CATEGORY = "Cà phê";
+    private static final List<String> MENU_CATEGORIES = List.of(DEFAULT_CATEGORY, "Trà", "Trà sữa");
+
     private final MenuClientService menuClientService = new MenuClientService();
     private final ObservableList<MenuItemResponse> menuItems = FXCollections.observableArrayList();
 
@@ -70,7 +73,7 @@ public class MenuController {
     private TextField nameField;
 
     @FXML
-    private TextField categoryField;
+    private ComboBox<String> categoryComboBox;
 
     @FXML
     private TextField priceField;
@@ -101,6 +104,8 @@ public class MenuController {
         configureDeleteActionColumn();
         menuTable.setItems(menuItems);
 
+        categoryComboBox.getItems().setAll(MENU_CATEGORIES);
+        categoryComboBox.setValue(DEFAULT_CATEGORY);
         statusComboBox.getItems().setAll(MenuItemStatus.values());
         statusComboBox.setValue(MenuItemStatus.ACTIVE);
 
@@ -302,7 +307,7 @@ public class MenuController {
     private MenuItemRequest buildRequest(Long id) {
         String code = requiredText(codeField, "Mã món là bắt buộc. Ví dụ: CF01.");
         String name = requiredText(nameField, "Tên món là bắt buộc.");
-        String category = requiredText(categoryField, "Danh mục là bắt buộc.");
+        String category = requiredComboValue(categoryComboBox, "Nhóm món là bắt buộc.");
         BigDecimal price;
         try {
             price = new BigDecimal(requiredText(priceField, "Giá là bắt buộc."));
@@ -325,7 +330,7 @@ public class MenuController {
         }
         codeField.setText(item.getCode());
         nameField.setText(item.getName());
-        categoryField.setText(item.getCategory());
+        categoryComboBox.setValue(item.getCategory());
         priceField.setText(item.getPrice().toPlainString());
         descriptionField.setText(item.getDescription() == null ? "" : item.getDescription());
         statusComboBox.setValue(item.getStatus());
@@ -335,7 +340,7 @@ public class MenuController {
         menuTable.getSelectionModel().clearSelection();
         codeField.clear();
         nameField.clear();
-        categoryField.clear();
+        categoryComboBox.setValue(DEFAULT_CATEGORY);
         priceField.clear();
         descriptionField.clear();
         statusComboBox.setValue(MenuItemStatus.ACTIVE);
@@ -370,6 +375,14 @@ public class MenuController {
 
     private static String requiredText(TextField field, String errorMessage) {
         String value = field.getText();
+        if (value == null || value.trim().isEmpty()) {
+            throw new IllegalArgumentException(errorMessage);
+        }
+        return value.trim();
+    }
+
+    private static String requiredComboValue(ComboBox<String> comboBox, String errorMessage) {
+        String value = comboBox.getValue();
         if (value == null || value.trim().isEmpty()) {
             throw new IllegalArgumentException(errorMessage);
         }
