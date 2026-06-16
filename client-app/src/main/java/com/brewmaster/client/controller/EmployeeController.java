@@ -3,6 +3,7 @@ package com.brewmaster.client.controller;
 import com.brewmaster.client.service.AuthClientException;
 import com.brewmaster.client.service.EmployeeClientService;
 import com.brewmaster.client.util.LogoutSupport;
+import com.brewmaster.client.util.UiTableSupport;
 import com.brewmaster.shared.dto.request.EmployeeRequest;
 import com.brewmaster.shared.dto.response.EmployeeResponse;
 import com.brewmaster.shared.enums.Role;
@@ -92,6 +93,7 @@ public class EmployeeController {
         emailColumn.setCellValueFactory(new PropertyValueFactory<>("email"));
         roleColumn.setCellValueFactory(new PropertyValueFactory<>("role"));
         statusColumn.setCellValueFactory(new PropertyValueFactory<>("status"));
+        UiTableSupport.fitColumns(employeeTable);
         employeeTable.setItems(employees);
 
         roleComboBox.setItems(FXCollections.observableArrayList(Role.ADMIN, Role.STAFF));

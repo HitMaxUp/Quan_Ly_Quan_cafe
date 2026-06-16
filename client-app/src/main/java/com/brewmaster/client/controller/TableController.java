@@ -4,6 +4,7 @@ import com.brewmaster.client.service.AuthClientException;
 import com.brewmaster.client.service.ClientSession;
 import com.brewmaster.client.service.TableClientService;
 import com.brewmaster.client.util.LogoutSupport;
+import com.brewmaster.client.util.UiTableSupport;
 import com.brewmaster.shared.dto.request.CafeTableRequest;
 import com.brewmaster.shared.dto.response.CafeTableResponse;
 import com.brewmaster.shared.enums.TableStatus;
@@ -71,6 +72,7 @@ public class TableController {
         tableNameColumn.setCellValueFactory(new PropertyValueFactory<>("tableName"));
         capacityColumn.setCellValueFactory(new PropertyValueFactory<>("capacity"));
         statusColumn.setCellValueFactory(new PropertyValueFactory<>("status"));
+        UiTableSupport.fitColumns(tableView);
         tableView.setItems(tables);
 
         statusComboBox.getItems().setAll(TableStatus.values());

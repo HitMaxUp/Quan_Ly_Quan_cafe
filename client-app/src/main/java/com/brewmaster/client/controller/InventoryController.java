@@ -4,6 +4,7 @@ import com.brewmaster.client.service.AuthClientException;
 import com.brewmaster.client.service.InventoryClientService;
 import com.brewmaster.client.util.LogoutSupport;
 import com.brewmaster.client.util.UiFormatters;
+import com.brewmaster.client.util.UiTableSupport;
 import com.brewmaster.shared.dto.request.IngredientRequest;
 import com.brewmaster.shared.dto.request.StockAdjustmentRequest;
 import com.brewmaster.shared.dto.response.IngredientResponse;
@@ -126,6 +127,7 @@ public class InventoryController {
         UiFormatters.useNumberFormat(thresholdColumn);
         statusColumn.setCellValueFactory(new PropertyValueFactory<>("status"));
         lowStockColumn.setCellValueFactory(new PropertyValueFactory<>("lowStock"));
+        UiTableSupport.fitColumns(ingredientTable);
         ingredientTable.setItems(ingredients);
 
         logIngredientColumn.setCellValueFactory(new PropertyValueFactory<>("ingredientName"));
@@ -137,6 +139,7 @@ public class InventoryController {
         UiFormatters.useNumberFormat(logChangeColumn);
         UiFormatters.useNumberFormat(logAfterColumn);
         UiFormatters.useDateTimeFormat(logCreatedAtColumn);
+        UiTableSupport.fitColumns(logTable);
         logTable.setItems(inventoryLogs);
 
         statusComboBox.getItems().setAll(IngredientStatus.values());

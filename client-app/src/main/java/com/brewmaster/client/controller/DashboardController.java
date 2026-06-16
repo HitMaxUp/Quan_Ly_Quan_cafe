@@ -4,6 +4,7 @@ import com.brewmaster.client.service.AuthClientException;
 import com.brewmaster.client.service.DashboardClientService;
 import com.brewmaster.client.util.LogoutSupport;
 import com.brewmaster.client.util.UiFormatters;
+import com.brewmaster.client.util.UiTableSupport;
 import com.brewmaster.shared.dto.response.BestSellingItemResponse;
 import com.brewmaster.shared.dto.response.DashboardSummaryResponse;
 import com.brewmaster.shared.dto.response.RevenueTrendPointResponse;
@@ -83,6 +84,7 @@ public class DashboardController {
         bestSellingQuantityColumn.setCellValueFactory(new PropertyValueFactory<>("quantitySold"));
         bestSellingRevenueColumn.setCellValueFactory(new PropertyValueFactory<>("revenue"));
         UiFormatters.useMoneyFormat(bestSellingRevenueColumn);
+        UiTableSupport.fitColumns(bestSellingTable);
         bestSellingTable.setItems(bestSellingItems);
         bestSellingTable.setPlaceholder(new Label("Chưa có dữ liệu bán chạy."));
         configureCharts();

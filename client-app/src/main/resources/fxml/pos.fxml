@@ -61,7 +61,7 @@
                                 <TableColumn fx:id="menuNameColumn" text="Tên món" minWidth="210.0" prefWidth="260.0"/>
                                 <TableColumn fx:id="menuCategoryColumn" text="Nhóm món" minWidth="120.0" prefWidth="140.0"/>
                                 <TableColumn fx:id="menuPriceColumn" text="Giá" minWidth="96.0" prefWidth="112.0"/>
-                                <TableColumn fx:id="menuActionColumn" text="" minWidth="82.0" prefWidth="86.0"/>
+                                <TableColumn fx:id="menuActionColumn" text="Thêm" minWidth="82.0" prefWidth="86.0"/>
                             </columns>
                         </TableView>
                     </VBox>
@@ -76,7 +76,7 @@
                                 <TableColumn fx:id="currentOrderItemsColumn" text="Món đã gọi" minWidth="210.0" prefWidth="280.0"/>
                                 <TableColumn fx:id="currentOrderQuantityColumn" text="SL" minWidth="44.0" prefWidth="48.0" maxWidth="56.0"/>
                                 <TableColumn fx:id="currentOrderTotalColumn" text="Tổng tiền" minWidth="88.0" prefWidth="96.0" maxWidth="108.0"/>
-                                <TableColumn fx:id="currentOrderActionColumn" text="" minWidth="88.0" prefWidth="92.0" maxWidth="102.0"/>
+                                <TableColumn fx:id="currentOrderActionColumn" text="Hoàn thành" minWidth="88.0" prefWidth="100.0" maxWidth="118.0"/>
                             </columns>
                         </TableView>
 

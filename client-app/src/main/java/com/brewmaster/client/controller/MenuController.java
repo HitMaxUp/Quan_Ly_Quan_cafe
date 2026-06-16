@@ -5,6 +5,7 @@ import com.brewmaster.client.service.ClientSession;
 import com.brewmaster.client.service.MenuClientService;
 import com.brewmaster.client.util.LogoutSupport;
 import com.brewmaster.client.util.UiFormatters;
+import com.brewmaster.client.util.UiTableSupport;
 import com.brewmaster.shared.dto.request.MenuItemRequest;
 import com.brewmaster.shared.dto.response.MenuItemResponse;
 import com.brewmaster.shared.enums.MenuItemStatus;
@@ -103,6 +104,7 @@ public class MenuController {
         UiFormatters.useMoneyFormat(priceColumn);
         statusColumn.setCellValueFactory(new PropertyValueFactory<>("status"));
         configureDeleteActionColumn();
+        UiTableSupport.fitColumns(menuTable);
         menuTable.setItems(menuItems);
 
         categoryComboBox.getItems().setAll(MENU_CATEGORIES);

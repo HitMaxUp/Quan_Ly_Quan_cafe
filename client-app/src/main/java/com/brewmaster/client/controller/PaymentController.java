@@ -5,6 +5,7 @@ import com.brewmaster.client.service.ClientSession;
 import com.brewmaster.client.service.PaymentClientService;
 import com.brewmaster.client.util.LogoutSupport;
 import com.brewmaster.client.util.UiFormatters;
+import com.brewmaster.client.util.UiTableSupport;
 import com.brewmaster.shared.dto.response.PaymentResponse;
 import com.brewmaster.shared.enums.PaymentMethod;
 import com.brewmaster.shared.enums.PaymentStatus;
@@ -113,7 +114,7 @@ public class PaymentController {
         UiFormatters.useMoneyFormat(changeColumn);
         UiFormatters.useDateTimeFormat(paidAtColumn);
         UiFormatters.usePaymentMethodFormat(methodColumn);
-        historyTable.setColumnResizePolicy(TableView.CONSTRAINED_RESIZE_POLICY_FLEX_LAST_COLUMN);
+        UiTableSupport.fitColumns(historyTable);
         historyTable.setItems(paymentHistory);
 
         loadHistory();

@@ -217,6 +217,18 @@
     -fx-size: 38;
 }
 
+.table-view .column-header .label,
+.table-view .table-cell {
+    -fx-alignment: CENTER;
+    -fx-text-alignment: CENTER;
+    -fx-text-overrun: ELLIPSIS;
+}
+
+.table-view .filler {
+    -fx-padding: 0;
+    -fx-background-insets: 0;
+}
+
 .table-row-cell {
     -fx-cell-size: 34;
 }

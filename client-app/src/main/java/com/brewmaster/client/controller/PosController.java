@@ -7,6 +7,7 @@ import com.brewmaster.client.service.OrderClientService;
 import com.brewmaster.client.service.PaymentClientService;
 import com.brewmaster.client.util.LogoutSupport;
 import com.brewmaster.client.util.UiFormatters;
+import com.brewmaster.client.util.UiTableSupport;
 import com.brewmaster.client.viewmodel.CartItemViewModel;
 import com.brewmaster.shared.dto.request.CreateOrderRequest;
 import com.brewmaster.shared.dto.request.OrderItemRequest;
@@ -174,7 +175,7 @@ public class PosController {
         menuPriceColumn.setCellValueFactory(new PropertyValueFactory<>("price"));
         UiFormatters.useMoneyFormat(menuPriceColumn);
         configureMenuActionColumn();
-        menuTable.setColumnResizePolicy(TableView.CONSTRAINED_RESIZE_POLICY_FLEX_LAST_COLUMN);
+        UiTableSupport.fitColumns(menuTable);
         menuTable.setPlaceholder(new Label("Không có món phù hợp."));
         menuTable.setItems(menuItems);
 
@@ -185,7 +186,7 @@ public class PosController {
         UiFormatters.useMoneyFormat(currentOrderTotalColumn);
         configureCurrentOrderActionColumn();
         alignCurrentOrderColumns();
-        currentOrderTable.setColumnResizePolicy(TableView.CONSTRAINED_RESIZE_POLICY_FLEX_LAST_COLUMN);
+        UiTableSupport.fitColumns(currentOrderTable);
         bindPendingOrderColumnWidths();
         currentOrderTable.setPlaceholder(new Label("Chưa có đơn chờ món."));
         currentOrderTable.setItems(pendingOrders);
@@ -198,7 +199,7 @@ public class PosController {
         UiFormatters.useMoneyFormat(cartPriceColumn);
         UiFormatters.useMoneyFormat(cartTotalColumn);
         configureCartQuantityColumn();
-        cartTable.setColumnResizePolicy(TableView.CONSTRAINED_RESIZE_POLICY_FLEX_LAST_COLUMN);
+        UiTableSupport.fitColumns(cartTable);
         cartTable.setPlaceholder(new Label("Chưa có món sắp thêm."));
         cartTable.setItems(cartItems);
 
@@ -266,7 +267,7 @@ public class PosController {
 
     private void showPendingOrderDetails(OrderResponse order) {
         TableView<OrderItemResponse> detailTable = new TableView<>();
-        detailTable.setColumnResizePolicy(TableView.CONSTRAINED_RESIZE_POLICY_FLEX_LAST_COLUMN);
+        UiTableSupport.fitColumns(detailTable);
         detailTable.setPrefHeight(260);
 
         TableColumn<OrderItemResponse, String> itemColumn = new TableColumn<>("Món");
