@@ -1,0 +1,11 @@
+code,name,category,price,description,status
+CF21,Cà phê sữa hạt,Cà phê,42000,Cà phê sữa pha cùng sữa hạt nhẹ vị,ACTIVE
+CF22,Cold Brew Đào Cam Sả,Cà phê,59000,Cold brew ủ lạnh kết hợp đào cam sả,ACTIVE
+CF23,Latte Muối Biển,Cà phê,52000,Latte nóng với lớp kem muối nhẹ,ACTIVE
+TEA11,Trà Oolong Sen Vàng,Trà,49000,Trà oolong thơm hương sen và kem sữa,ACTIVE
+TEA12,Trà Vải Lài,Trà,45000,Trà lài thanh nhẹ cùng vải ngọt,ACTIVE
+TEA13,Trà Đào Cam Quế,Trà,48000,Trà đào cam thơm quế dùng nóng hoặc đá,ACTIVE
+MT11,Trà Sữa Oolong Nướng,Trà Sữa,52000,Trà sữa oolong rang đậm vị,ACTIVE
+MT12,Trà Sữa Matcha Đậu Đỏ,Trà Sữa,55000,Matcha sữa kèm đậu đỏ mềm,ACTIVE
+MT13,Trà Sữa Khoai Môn,Trà Sữa,50000,Trà sữa khoai môn béo nhẹ,ACTIVE
+BK11,Bánh Mì Que Chà Bông,Bánh ngọt,29000,Bánh mì que giòn kèm chà bông cay nhẹ,ACTIVE

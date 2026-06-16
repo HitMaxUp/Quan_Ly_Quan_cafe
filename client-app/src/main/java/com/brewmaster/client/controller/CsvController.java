@@ -41,7 +41,7 @@ public class CsvController {
 
     @FXML
     private void initialize() {
-        entityTypeComboBox.setItems(FXCollections.observableArrayList(CsvEntityType.MENU_ITEMS));
+        entityTypeComboBox.setItems(FXCollections.observableArrayList(CsvEntityType.values()));
         entityTypeComboBox.setValue(CsvEntityType.MENU_ITEMS);
     }
 

@@ -1,0 +1,6 @@
+username,password,fullName,phone,email,role,status
+cashier01,Staff@123,Nguyễn Minh Anh,0901234561,minhanh@brewmaster.vn,STAFF,ACTIVE
+cashier02,Staff@123,Trần Hoàng Nam,0901234562,hoangnam@brewmaster.vn,STAFF,ACTIVE
+barista01,Staff@123,Lê Thu Hà,0901234563,thuha@brewmaster.vn,STAFF,ACTIVE
+barista02,Staff@123,Phạm Quốc Bảo,0901234564,quocbao@brewmaster.vn,STAFF,ACTIVE
+shiftlead01,Staff@123,Võ Gia Hân,0901234565,giahan@brewmaster.vn,STAFF,ACTIVE

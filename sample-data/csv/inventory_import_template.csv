@@ -1,0 +1,11 @@
+name,unit,quantityOnHand,lowStockThreshold,status
+Hạt Arabica Cầu Đất,g,5000,1000,ACTIVE
+Hạt Robusta Buôn Ma Thuột,g,7000,1500,ACTIVE
+Sữa đặc,ml,8000,2000,ACTIVE
+Sữa tươi Đà Lạt,ml,12000,2500,ACTIVE
+Đường mía,g,5000,1000,ACTIVE
+Trà Oolong,g,3500,800,ACTIVE
+Trà lài,g,3000,700,ACTIVE
+Bột matcha,g,1800,500,ACTIVE
+Trân châu đen,g,4500,1000,ACTIVE
+Siro đào,ml,2500,600,ACTIVE
