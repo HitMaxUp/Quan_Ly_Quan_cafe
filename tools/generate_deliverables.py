@@ -19,17 +19,17 @@ REPORT_SECTIONS = [
     (
         "Introduction",
         [
-            "BrewMaster Cafe Management System is a Java 21 desktop application designed as a POS-centered management system for a commercial coffee shop.",
-            "The product focuses on the real cafe workflow: a customer enters the cafe, staff selects a table, creates an order, adds drinks or food, processes payment, and the dashboard, revenue, table, inventory, and audit data are updated.",
-            "The project is scoped for a university final project but is intentionally shaped like a real POS product rather than a generic CRUD application.",
+            "BrewMaster Cafe Management System is a Java 21 desktop application designed as a POS-centered coffee shop management system.",
+            "The current product direction follows a simplified Highlands Coffee-style counter workflow: cashier selects menu items, confirms the order, receives payment, gives the customer an order code, and the pending order is completed when drinks are prepared.",
+            "The project is scoped for a university final project but is intentionally shaped like a real cafe POS product rather than a generic CRUD application.",
         ],
     ),
     (
         "Requirement Analysis",
         [
-            "Core users are administrators, managers, and staff. Staff operate the POS order and payment flow; managers maintain menu, table, inventory, and reports; administrators control employees, roles, and sensitive operations.",
-            "Functional requirements include authentication, role-based permission checks, menu CRUD, table CRUD, POS order creation, payment processing, inventory updates, employee management, dashboard statistics, CSV import/export, logging, and audit history.",
-            "Non-functional requirements include clear desktop workflows, server-side business logic, transaction safety, maintainable DAO/service layers, encrypted sensitive data, Dockerized backend infrastructure, and a UI that supports repeated cafe operations.",
+            "Core users are administrators and staff. Staff focus on fast selling, payment, pending orders, and personal account actions. Administrators manage dashboard, menu, inventory, employees, CSV, and operational records.",
+            "Functional requirements include authentication, role-based permissions, menu management, POS order creation, cash payment, pending order completion, inventory management, employee management, dashboard statistics, CSV import/export, logging, and audit history.",
+            "Non-functional requirements include clear desktop workflows, server-side business logic, transaction safety, maintainable DAO/service layers, encrypted sensitive data, Dockerized backend infrastructure, and UI layouts suitable for repeated cafe operations.",
         ],
     ),
     (
@@ -46,6 +46,7 @@ REPORT_SECTIONS = [
         [
             "The implemented schema includes users, employees, menu_items, cafe_tables, orders, order_items, payments, ingredients, menu_item_ingredients, inventory_logs, and audit_logs.",
             "Orders and order_items preserve sales snapshots for item name, unit price, quantity, and line total. Payments record method, status, amount, change amount, card simulation reference, and payment time.",
+            "The menu uses clear business codes such as CF, TEA, and MT prefixes. Cafe table identifiers use readable codes such as TB001 for management clarity.",
             "Inventory is modeled through ingredients and inventory_logs, with optional menu-to-ingredient recipe mapping for deduction after paid orders.",
             "Foreign keys and check constraints protect account status, roles, table states, payment methods, non-negative prices, positive quantities, and valid inventory movements.",
         ],
@@ -56,6 +57,8 @@ REPORT_SECTIONS = [
             "Passwords are stored using BCrypt hashes. Authentication is handled on the server and returns a session token to the JavaFX client.",
             "Role permissions are resolved server-side. Handlers validate session tokens and permissions before executing protected operations.",
             "Sensitive employee phone and email fields are encrypted using AES before storage and decrypted only when preparing authorized responses.",
+            "Temporary login lock is applied after repeated failed login attempts. The lock window is short for demo usability, and locked or inactive accounts cannot log in.",
+            "The server prevents administrators from locking, deactivating, or demoting their own account in a way that would remove access to the system.",
             "Audit logging records important actions such as login, logout, order creation, payment, and inventory updates.",
         ],
     ),
@@ -63,9 +66,10 @@ REPORT_SECTIONS = [
         "Implementation",
         [
             "Implemented modules include project skeleton, shared DTO contracts, TCP socket foundation, authentication, menu management, table management, POS order creation, payment, inventory, employee management, dashboard, CSV import/export, logging, and audit support.",
-            "The POS module implements the main demo flow: select an available table, add active menu items to a cart, calculate totals, save the order, process payment, and release/update operational state.",
-            "Order creation and checkout/payment use JDBC transaction management with commit and rollback boundaries to keep order, payment, table, revenue, and inventory data consistent.",
-            "The JavaFX client provides the application shell, login screen, dashboard, POS order screen, and management screens for menu, table, inventory, employee, CSV, and payment workflows.",
+            "The POS module implements the main demo flow: search active menu items, add them to the cart, adjust quantity, confirm the payment view, calculate change, create a paid order, and push it into the pending order list.",
+            "Pending orders show order code, combined item summary, quantity, total, and a completion action. Double-clicking an order displays its item detail and price information.",
+            "Order creation and checkout/payment use JDBC transaction management with commit and rollback boundaries to keep order, payment, revenue, inventory, and audit data consistent.",
+            "The JavaFX client provides the application shell, login screen, dashboard, POS screen, payment history, profile screen, and management screens for menu, table, inventory, employee, and CSV workflows.",
         ],
     ),
     (
@@ -75,6 +79,7 @@ REPORT_SECTIONS = [
             "A socket concurrency test verifies that multiple clients can connect and receive PING responses simultaneously.",
             "Docker verification confirms that PostgreSQL is healthy, the server container starts, and the TCP server listens on port 9000.",
             "A smoke test validates PING, LOGIN with the seeded admin account, and LOGOUT through the real socket path.",
+            "Windows test packaging is prepared through batch scripts for starting Docker backend, building the JavaFX client, running the client, resetting database data, and stopping backend services.",
         ],
     ),
     (
@@ -82,23 +87,23 @@ REPORT_SECTIONS = [
         [
             "BrewMaster demonstrates a realistic Java desktop POS architecture using JavaFX, TCP sockets, server-side services, JDBC DAOs, PostgreSQL, Docker, BCrypt, AES, CSV, and Logback.",
             "The project keeps a clear separation between UI, network contracts, business logic, security, and persistence.",
-            "The strongest demo flow is the POS-centered path from login to dashboard, table selection, cart creation, payment, inventory update, and dashboard refresh.",
+            "The strongest demo flow is the POS-centered path from login to item search, cart creation, payment confirmation, order code generation, pending order completion, dashboard update, and inventory visibility.",
         ],
     ),
 ]
 
 
 SLIDES = [
-    ("Problem", "Small cafes need fast order entry and reliable operational data.", ["Manual tracking slows service", "Generic CRUD apps do not feel like POS", "Inventory and revenue need immediate updates"]),
-    ("Solution", "BrewMaster provides a desktop POS-centered cafe system.", ["JavaFX client for staff workflows", "TCP socket server for business logic", "PostgreSQL backend in Docker"]),
-    ("Product Overview", "The product is built around the cafe counter workflow.", ["Login and dashboard", "Select table", "Add drinks and food", "Checkout payment", "Update revenue and inventory"]),
-    ("Architecture", "Client and database are separated by a socket server.", ["JavaFX native client", "Shared DTO request/response contracts", "ExecutorService socket server", "Service layer + JDBC DAO", "Dockerized PostgreSQL"]),
-    ("Database", "Relational schema supports POS, management, and audit data.", ["users, employees, menu_items", "cafe_tables, orders, order_items", "payments and revenue history", "ingredients and inventory_logs", "audit_logs"]),
-    ("Security", "Server-side security protects every business operation.", ["BCrypt password verification", "Session token validation", "Role-based permission checks", "AES for employee phone/email", "Audit trail for critical actions"]),
-    ("Demo Flow", "A staff member can complete the main cafe order cycle.", ["Authenticate", "Open dashboard", "Choose available table", "Build cart", "Process cash/card payment"]),
-    ("Dashboard", "Dashboard turns POS actions into operational visibility.", ["Revenue today", "Orders today", "Active tables", "Low stock alerts", "Revenue trend and best sellers"]),
-    ("Lessons Learned", "Clear module boundaries make the system easier to prove.", ["DTO contracts reduce coupling", "Transactions protect POS data", "Docker improves repeatability", "UI should optimize repeated staff actions"]),
-    ("Future Improvements", "Next iterations can strengthen reporting and operations.", ["Receipt printing", "Advanced discounts and promotions", "Supplier purchase orders", "More chart filters", "Automated UI tests"]),
+    ("Problem", "Small cafes need fast order entry and reliable operational data.", ["Manual selling slows service", "Generic CRUD apps do not feel like POS", "Revenue and stock need immediate updates"]),
+    ("Solution", "BrewMaster provides a desktop POS-centered cafe system.", ["JavaFX client for cashier workflows", "TCP socket server for business logic", "PostgreSQL backend in Docker"]),
+    ("Product Overview", "The product is built around the cafe counter workflow.", ["Login by role", "Search menu items", "Build cart", "Confirm cash payment", "Track pending drinks"]),
+    ("Architecture", "Client and database are separated by a socket server.", ["JavaFX native client", "Shared DTO contracts", "ExecutorService TCP server", "Service layer + JDBC DAO", "Dockerized PostgreSQL"]),
+    ("Database", "Relational schema supports POS, management, and audit data.", ["users and encrypted employees", "coded menu_items and cafe_tables", "orders, order_items, payments", "ingredients and inventory_logs", "audit_logs"]),
+    ("Security", "Server-side security protects every business operation.", ["BCrypt password verification", "Session token validation", "Role-based permission checks", "AES for employee phone/email", "Self-lock prevention"]),
+    ("Demo Flow", "A staff member can complete the main cafe order cycle.", ["Login as staff", "Search and add drinks", "Confirm order summary", "Enter customer cash", "Complete pending order"]),
+    ("Dashboard", "Dashboard turns POS actions into operational visibility.", ["Revenue today", "Orders today", "Active tables", "Low stock alerts", "Best-selling item list"]),
+    ("Packaging", "The project is prepared for Windows testing.", ["Docker backend scripts", "JavaFX build/run batch files", "Database reset script", "CSV sample templates", "README setup checklist"]),
+    ("Future Improvements", "Next iterations can strengthen reporting and operations.", ["Receipt printing", "Discounts and promotions", "Supplier purchase orders", "Advanced report filters", "Automated UI tests"]),
 ]
 
 
@@ -142,13 +147,14 @@ def generate_docx() -> None:
         w_p("Professional University Project Report", "Subtitle"),
         w_p("Prepared deliverable for the Java Desktop POS-centered cafe management system."),
         w_p("Executive Summary", "Heading1"),
-        w_p("BrewMaster is designed as a commercial-style cafe POS product implemented with Java 21, JavaFX, TCP sockets, JDBC DAO, service layers, BCrypt, and PostgreSQL in Docker."),
+        w_p("BrewMaster is designed as a commercial-style cafe POS product implemented with Java 21, JavaFX, TCP sockets, JDBC DAO, service layers, BCrypt, AES, CSV, Logback, and PostgreSQL in Docker."),
         w_table([
             ["Area", "Current Status", "Notes"],
             ["Architecture", "Implemented", "Maven multi-module, JavaFX client, TCP server, shared DTOs"],
             ["Authentication", "Implemented", "BCrypt verification, session token, role permissions"],
-            ["POS Core", "Implemented", "Table selection, cart, order transaction, payment, inventory update"],
+            ["POS Core", "Implemented", "Menu search, cart, payment confirmation, pending orders"],
             ["Management", "Implemented", "Menu, table, inventory, employee, dashboard, CSV, audit logging"],
+            ["Packaging", "Implemented", "Windows batch scripts, setup guide, CSV templates"],
         ]),
     ]
     for title, paragraphs in REPORT_SECTIONS:
@@ -160,8 +166,9 @@ def generate_docx() -> None:
         "Java 21, Maven multi-module, JavaFX Client",
         "TCP Socket Client/Server with ExecutorService ThreadPool",
         "PostgreSQL in Docker, JDBC DAO Pattern, Service Layer",
-        "BCrypt for passwords, AES design for sensitive employee data",
-        "Logback, CSV import/export design, Docker backend deployment",
+        "BCrypt for passwords, AES for sensitive employee phone/email",
+        "Logback, audit logs, CSV import/export, Docker backend deployment",
+        "Windows setup scripts under packaging/windows and CSV templates under sample-data/csv",
     ]:
         body.append(w_bullet(item))
 
