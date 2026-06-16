@@ -5,63 +5,63 @@ const OUT = "reports/BrewMaster_Presentation.pptx";
 
 const slides = [
   {
-    title: "Giới thiệu đề tài",
-    subtitle: "BrewMaster Cafe Management System - hệ thống POS quản lý quán cà phê bằng Java Desktop.",
-    bullets: ["Ứng dụng JavaFX chạy native", "Backend xử lý nghiệp vụ qua TCP Socket", "PostgreSQL và server chạy bằng Docker"],
+    title: "Project Introduction",
+    subtitle: "BrewMaster Cafe Management System is a Java Desktop POS product for coffee shop operations.",
+    bullets: ["Native JavaFX desktop client", "Backend business logic over TCP Socket", "PostgreSQL and server deployed with Docker"],
     visual: "pos",
   },
   {
-    title: "Vấn đề thực tế",
-    subtitle: "Quán cà phê cần thao tác bán hàng nhanh, chính xác và dễ theo dõi.",
-    bullets: ["Ghi order thủ công dễ sai", "CRUD thông thường không giống POS thật", "Doanh thu và tồn kho cần cập nhật ngay"],
+    title: "Real Business Problem",
+    subtitle: "Coffee shops need fast order entry, accurate payment, and operational visibility.",
+    bullets: ["Manual order taking causes mistakes", "Generic CRUD screens do not feel like a POS", "Revenue and inventory should update immediately"],
     visual: "problem",
   },
   {
-    title: "Mục tiêu hệ thống",
-    subtitle: "Xây dựng một sản phẩm POS vừa đủ cho đồ án nhưng có tính thương mại.",
-    bullets: ["Nhân viên bán hàng qua màn hình POS", "Admin quản lý thực đơn, kho, nhân viên", "Có bảo mật, logging, CSV và báo cáo"],
+    title: "System Goals",
+    subtitle: "Deliver a realistic university-level POS MVP with commercial product behavior.",
+    bullets: ["Staff can sell through a focused POS screen", "Admin can manage menu, inventory, and employees", "Security, logging, CSV, and reporting are included"],
     visual: "goals",
   },
   {
-    title: "Công nghệ sử dụng",
-    subtitle: "Tech stack cố định theo yêu cầu Java Desktop Client/Server.",
+    title: "Technology Stack",
+    subtitle: "The stack follows the required Java Desktop Client/Server architecture.",
     bullets: ["Java 21, Maven Multi Module, JavaFX", "TCP Socket, ExecutorService ThreadPool", "JDBC DAO, Service Layer, PostgreSQL Docker", "BCrypt, AES, CSV, Logback"],
     visual: "stack",
   },
   {
-    title: "Kiến trúc hệ thống",
-    subtitle: "Client và database được tách biệt qua server socket.",
-    bullets: ["JavaFX Client không kết nối trực tiếp DB", "Request đi qua TCP Socket", "Handler -> Service -> DAO -> PostgreSQL", "Backend chạy trong Docker"],
+    title: "System Architecture",
+    subtitle: "The client and database are separated by a dedicated TCP socket server.",
+    bullets: ["JavaFX Client never connects directly to DB", "Requests are sent through TCP Socket", "Handler -> Service -> DAO -> PostgreSQL", "Backend runs inside Docker"],
     visual: "architecture",
   },
   {
     title: "Database Design",
-    subtitle: "Schema quan hệ phục vụ POS, quản lý và audit.",
-    bullets: ["users, employees, menu_items", "orders, order_items, payments", "ingredients, inventory_logs, audit_logs", "Mã rõ ràng: CF01, TEA01, MT01, TB001"],
+    subtitle: "The relational schema supports POS sales, management, inventory, and audit history.",
+    bullets: ["users, employees, menu_items", "orders, order_items, payments", "ingredients, inventory_logs, audit_logs", "Readable codes: CF01, TEA01, MT01, TB001"],
     visual: "database",
   },
   {
-    title: "Chức năng chính",
-    subtitle: "Hệ thống chia rõ chức năng theo vai trò Admin và Staff.",
-    bullets: ["Staff: POS, thanh toán, đơn chờ món, cá nhân", "Admin: dashboard, thực đơn, kho, nhân viên", "CSV import/export và lịch sử hóa đơn"],
+    title: "Core Features",
+    subtitle: "Features are separated clearly between Admin and Staff roles.",
+    bullets: ["Staff: POS, checkout, pending orders, profile", "Admin: dashboard, menu, inventory, employees", "CSV import/export and invoice history"],
     visual: "roles",
   },
   {
     title: "Demo Flow",
-    subtitle: "Luồng demo chính bám sát nghiệp vụ bán hàng tại quầy.",
-    bullets: ["Đăng nhập staff", "Tìm món và thêm vào giỏ", "Xác nhận đơn và nhập tiền khách đưa", "Thanh toán, sinh mã đơn, hoàn thành đơn"],
+    subtitle: "The main demo follows a cashier counter sales workflow.",
+    bullets: ["Log in as staff", "Search menu items and add them to cart", "Confirm the order and enter received cash", "Checkout, generate order code, complete the order"],
     visual: "demo",
   },
   {
-    title: "Bảo mật & kiểm soát",
-    subtitle: "Các thao tác quan trọng được kiểm tra ở server.",
-    bullets: ["BCrypt cho mật khẩu", "AES cho phone/email nhân viên", "Session token và role permission", "Chặn Admin tự khóa hoặc hạ quyền chính mình"],
+    title: "Security & Control",
+    subtitle: "Critical operations are validated on the server side.",
+    bullets: ["BCrypt password hashing", "AES for employee phone/email", "Session token and role permissions", "Prevent Admin self-lock and self-demotion"],
     visual: "security",
   },
   {
-    title: "Kết luận",
-    subtitle: "BrewMaster hoàn thành mô hình Java Desktop POS theo kiến trúc Client/Server.",
-    bullets: ["Đủ luồng POS, dashboard, kho, nhân viên, CSV", "Backend Docker dễ setup/test trên Windows", "Hướng phát triển: in hóa đơn, discount, report nâng cao"],
+    title: "Conclusion",
+    subtitle: "BrewMaster completes a Java Desktop POS model with Client/Server architecture.",
+    bullets: ["Covers POS, dashboard, inventory, employees, CSV", "Docker backend is easy to set up and test on Windows", "Future work: receipt printing, discounts, advanced reports"],
     visual: "roadmap",
   },
 ];
@@ -70,10 +70,10 @@ const pptx = new pptxgen();
 pptx.layout = "LAYOUT_WIDE";
 pptx.author = "BrewMaster Team";
 pptx.company = "BrewMaster Cafe Management System";
-pptx.subject = "Báo cáo đồ án Java Desktop POS";
-pptx.title = "BrewMaster Cafe POS - Báo cáo đồ án";
-pptx.lang = "vi-VN";
-pptx.theme = { headFontFace: "Arial", bodyFontFace: "Arial", lang: "vi-VN" };
+pptx.subject = "Java Desktop POS Project Report";
+pptx.title = "BrewMaster Cafe POS - Project Report";
+pptx.lang = "en-US";
+pptx.theme = { headFontFace: "Arial", bodyFontFace: "Arial", lang: "en-US" };
 
 const C = {
   dark: "2D2018",
@@ -142,51 +142,51 @@ function visualSvg(type) {
       <rect x="55" y="50" width="790" height="440" rx="24" fill="#F6F2EC" stroke="#${C.border}" stroke-width="4" filter="url(#shadow)"/>
       <rect x="55" y="50" width="165" height="440" rx="24" fill="#${C.dark}"/>
       ${svgText("BrewMaster", 78, 98, 24, "F8EFE3", 800)}
-      ${svgText("POS bán hàng", 80, 135, 18, "E6D5C3", 500)}
-      ${svgPill("Tổng quan", 78, 178, 105, 42, "EFE5DA")}
-      ${svgPill("POS", 78, 232, 105, 42, C.brown2, "FFFFFF")}
-      ${svgPill("Kho", 78, 286, 105, 42, "EFE5DA")}
-      ${svgText("Danh sách món", 255, 105, 28, C.text, 800)}
+      ${svgText("POS Sales", 80, 135, 18, "E6D5C3", 500)}
+      ${svgPillSmall("Dashboard", 75, 178, 132, 42, "EFE5DA")}
+      ${svgPillSmall("POS", 75, 232, 132, 42, C.brown2, "FFFFFF")}
+      ${svgPillSmall("Inventory", 75, 286, 132, 42, "EFE5DA")}
+      ${svgText("Menu Items", 255, 105, 28, C.text, 800)}
       <rect x="255" y="135" width="330" height="40" rx="12" fill="#FFFFFF" stroke="#${C.border}" stroke-width="2"/>
-      ${svgText("Tìm mã, món hoặc danh mục", 275, 162, 18, "A99A8E", 400)}
-      ${["CF01 Cà phê đen đá", "CF02 Cà phê sữa đá", "TEA01 Trà đào cam sả", "MT01 Trà sữa oolong"].map((t, i) =>
+      ${svgText("Search code, item, or category", 275, 162, 18, "A99A8E", 400)}
+      ${["CF01 Iced Black Coffee", "CF02 Iced Milk Coffee", "TEA01 Peach Orange Tea", "MT01 Oolong Milk Tea"].map((t, i) =>
         `<rect x="255" y="${205 + i * 52}" width="350" height="38" rx="8" fill="#FFFFFF" stroke="#EEE5DC"/>
          ${svgText(t, 270, 230 + i * 52, 17, C.text, 600)}
          <rect x="515" y="${212 + i * 52}" width="70" height="24" rx="8" fill="#${C.brown2}"/>
-         ${svgText("Thêm", 550, 230 + i * 52, 14, "FFFFFF", 700, "middle")}`
+         ${svgText("Add", 550, 230 + i * 52, 14, "FFFFFF", 700, "middle")}`
       ).join("")}
       <rect x="625" y="118" width="190" height="245" rx="18" fill="#FFFFFF" stroke="#${C.border}" stroke-width="2"/>
-      ${svgText("Giỏ hàng", 650, 158, 24, C.text, 800)}
-      ${svgText("3 món", 650, 210, 20, C.muted, 600)}
-      ${svgText("116,000 đ", 650, 255, 30, C.text, 900)}
+      ${svgText("Cart", 650, 158, 24, C.text, 800)}
+      ${svgText("3 items", 650, 210, 20, C.muted, 600)}
+      ${svgText("116,000 VND", 650, 255, 28, C.text, 900)}
       <rect x="650" y="300" width="140" height="42" rx="10" fill="#${C.brown2}"/>
-      ${svgText("Xác nhận", 720, 328, 18, "FFFFFF", 800, "middle")}
+      ${svgText("Confirm", 720, 328, 18, "FFFFFF", 800, "middle")}
     `);
   }
   if (type === "problem") {
     return wrapSvg(`
-      ${svgText("Từ thủ công đến POS", 450, 65, 34, C.text, 900, "middle")}
+      ${svgText("From Manual Work to POS", 450, 65, 34, C.text, 900, "middle")}
       <rect x="80" y="125" width="300" height="300" rx="24" fill="#FFFFFF" stroke="#${C.border}" stroke-width="3"/>
       <rect x="520" y="125" width="300" height="300" rx="24" fill="#FFFFFF" stroke="#${C.border}" stroke-width="3"/>
-      ${svgText("Thủ công", 230, 180, 28, C.red, 900, "middle")}
-      ${svgText("Sai đơn", 230, 240, 24, C.muted, 700, "middle")}
-      ${svgText("Chậm thanh toán", 230, 290, 24, C.muted, 700, "middle")}
-      ${svgText("Khó theo dõi kho", 230, 340, 24, C.muted, 700, "middle")}
+      ${svgText("Manual", 230, 180, 28, C.red, 900, "middle")}
+      ${svgText("Order mistakes", 230, 240, 24, C.muted, 700, "middle")}
+      ${svgText("Slow checkout", 230, 290, 24, C.muted, 700, "middle")}
+      ${svgText("Weak stock tracking", 230, 340, 24, C.muted, 700, "middle")}
       ${svgText("BrewMaster POS", 670, 180, 28, C.green, 900, "middle")}
-      ${svgText("Tạo đơn nhanh", 670, 240, 24, C.muted, 700, "middle")}
-      ${svgText("Tính tiền tự động", 670, 290, 24, C.muted, 700, "middle")}
-      ${svgText("Có dashboard/kho", 670, 340, 24, C.muted, 700, "middle")}
+      ${svgText("Fast ordering", 670, 240, 24, C.muted, 700, "middle")}
+      ${svgText("Automatic totals", 670, 290, 24, C.muted, 700, "middle")}
+      ${svgText("Dashboard & inventory", 670, 340, 24, C.muted, 700, "middle")}
       ${arrow(395, 275, 500, 275)}
     `);
   }
   if (type === "goals") {
     return wrapSvg(`
-      ${svgText("Mục tiêu đồ án", 450, 72, 34, C.text, 900, "middle")}
+      ${svgText("Project Goals", 450, 72, 34, C.text, 900, "middle")}
       <polygon points="450,120 150,430 750,430" fill="#FFF3E5" stroke="#${C.border}" stroke-width="4"/>
-      ${svgPill("POS thực dụng", 330, 155, 240, 55, C.brown2, "FFFFFF")}
-      ${svgPill("Client/Server đúng đề", 205, 310, 250, 55, "FFFFFF")}
-      ${svgPill("Dễ demo & setup", 485, 310, 220, 55, "FFFFFF")}
-      ${svgText("Không Spring Boot / REST / Web", 450, 465, 24, C.muted, 700, "middle")}
+      ${svgPill("Practical POS", 330, 155, 240, 55, C.brown2, "FFFFFF")}
+      ${svgPill("Required Client/Server", 190, 310, 285, 55, "FFFFFF")}
+      ${svgPill("Easy demo & setup", 500, 310, 230, 55, "FFFFFF")}
+      ${svgText("No Spring Boot / REST / Web", 450, 465, 24, C.muted, 700, "middle")}
     `);
   }
   if (type === "stack") {
@@ -213,7 +213,7 @@ function visualSvg(type) {
       ${svgPill("JDBC DAO", 595, 330, 190, 55, "FFFFFF")}
       ${arrow(690, 390, 690, 435)}
       ${svgPill("PostgreSQL Docker", 565, 440, 250, 60, C.green, "FFFFFF")}
-      ${svgText("Client không kết nối trực tiếp database", 450, 420, 22, C.muted, 700, "middle")}
+      ${svgText("Client never connects directly to the database", 450, 420, 22, C.muted, 700, "middle")}
     `);
   }
   if (type === "database") {
@@ -227,7 +227,7 @@ function visualSvg(type) {
       }).join("")}
       ${arrow(285, 245, 340, 245)}
       ${arrow(530, 245, 585, 245)}
-      ${svgText("Dữ liệu có mã rõ ràng: CF01, TEA01, MT01, TB001", 450, 470, 22, C.muted, 700, "middle")}
+      ${svgText("Readable operational codes: CF01, TEA01, MT01, TB001", 450, 470, 22, C.muted, 700, "middle")}
     `);
   }
   if (type === "roles") {
@@ -236,13 +236,13 @@ function visualSvg(type) {
       <rect x="85" y="130" width="330" height="290" rx="26" fill="#FFFFFF" stroke="#${C.border}" stroke-width="3"/>
       <rect x="485" y="130" width="330" height="290" rx="26" fill="#FFFFFF" stroke="#${C.border}" stroke-width="3"/>
       ${svgText("STAFF", 250, 185, 34, C.brown2, 900, "middle")}
-      ${["POS bán hàng", "Thanh toán", "Đơn chờ món", "Thông tin cá nhân"].map((t, i) => svgText(t, 145, 245 + i * 45, 23, C.text, 700)).join("")}
+      ${["POS Sales", "Checkout", "Pending Orders", "Profile"].map((t, i) => svgText(t, 145, 245 + i * 45, 23, C.text, 700)).join("")}
       ${svgText("ADMIN", 650, 185, 34, C.brown2, 900, "middle")}
-      ${["Dashboard", "Thực đơn / Kho", "Nhân viên", "CSV / Hóa đơn"].map((t, i) => svgText(t, 545, 245 + i * 45, 23, C.text, 700)).join("")}
+      ${["Dashboard", "Menu / Inventory", "Employees", "CSV / Invoices"].map((t, i) => svgText(t, 545, 245 + i * 45, 23, C.text, 700)).join("")}
     `);
   }
   if (type === "demo") {
-    const steps = ["Login", "Tìm món", "Giỏ hàng", "Thanh toán", "Mã đơn", "Hoàn thành"];
+    const steps = ["Login", "Search", "Cart", "Checkout", "Order Code", "Complete"];
     return wrapSvg(`
       ${svgText("Demo Flow POS", 450, 64, 34, C.text, 900, "middle")}
       ${steps.map((s, i) => {
@@ -252,7 +252,7 @@ function visualSvg(type) {
         ${svgText(s, x, 330, 22, C.text, 800, "middle")}
         ${i < steps.length - 1 ? arrow(x + 50, 250, x + 92, 250) : ""}`;
       }).join("")}
-      ${svgText("Luồng chính để bảo vệ đồ án: nhanh, rõ, bám nghiệp vụ quầy thu ngân", 450, 435, 22, C.muted, 700, "middle")}
+      ${svgText("Primary demo flow: fast, clear, and aligned with cashier operations", 450, 435, 22, C.muted, 700, "middle")}
     `);
   }
   if (type === "security") {
@@ -264,17 +264,17 @@ function visualSvg(type) {
       ${svgText("AES", 705, 170, 24, C.text, 800, "middle")}
       ${svgText("Session Token", 185, 385, 24, C.text, 800, "middle")}
       ${svgText("Role Permission", 715, 385, 24, C.text, 800, "middle")}
-      ${svgText("Chặn Admin tự khóa / tự hạ quyền", 450, 500, 24, C.muted, 800, "middle")}
+      ${svgText("Prevent Admin self-lock and self-demotion", 450, 500, 24, C.muted, 800, "middle")}
     `);
   }
   return wrapSvg(`
-    ${svgText("Kết luận & Hướng phát triển", 450, 65, 34, C.text, 900, "middle")}
-    ${svgPillSmall("Hoàn thành POS MVP", 70, 145, 245, 70, C.green, "FFFFFF")}
+    ${svgText("Conclusion & Future Work", 450, 65, 34, C.text, 900, "middle")}
+    ${svgPillSmall("Completed POS MVP", 70, 145, 245, 70, C.green, "FFFFFF")}
     ${arrow(325, 180, 380, 180)}
-    ${svgPillSmall("Đủ Client/Server", 390, 145, 220, 70, "FFFFFF")}
+    ${svgPillSmall("Client/Server Ready", 390, 145, 220, 70, "FFFFFF")}
     ${arrow(620, 180, 675, 180)}
-    ${svgPillSmall("Dễ setup Windows", 685, 145, 180, 70, C.brown2, "FFFFFF")}
-    ${["In hóa đơn", "Discount/khuyến mãi", "Report nâng cao", "UI test tự động"].map((t, i) =>
+    ${svgPillSmall("Windows Setup", 685, 145, 180, 70, C.brown2, "FFFFFF")}
+    ${["Receipt printing", "Discounts", "Advanced reports", "Automated UI tests"].map((t, i) =>
       svgPillSmall(t, 110 + (i % 2) * 350, 295 + Math.floor(i / 2) * 90, 260, 58, "FFFFFF")
     ).join("")}
   `);
