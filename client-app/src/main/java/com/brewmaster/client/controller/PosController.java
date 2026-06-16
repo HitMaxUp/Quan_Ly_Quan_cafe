@@ -736,6 +736,7 @@ public class PosController {
             private final Button addButton = new Button("Thêm");
 
             {
+                setAlignment(Pos.CENTER);
                 addButton.getStyleClass().addAll("primary-button", "table-action-button");
                 addButton.setMaxWidth(Double.MAX_VALUE);
                 addButton.setOnAction(event -> {
@@ -760,6 +761,7 @@ public class PosController {
             private final Button completeButton = new Button("Hoàn thành");
 
             {
+                setAlignment(Pos.CENTER);
                 completeButton.getStyleClass().addAll("primary-button", "table-action-button");
                 completeButton.setMaxWidth(Double.MAX_VALUE);
                 completeButton.setOnAction(event -> {
@@ -786,6 +788,7 @@ public class PosController {
             private final HBox controls = new HBox(6, decreaseButton, quantityLabel, increaseButton);
 
             {
+                setAlignment(Pos.CENTER);
                 decreaseButton.getStyleClass().addAll("secondary-button", "quantity-button");
                 increaseButton.getStyleClass().addAll("secondary-button", "quantity-button");
                 quantityLabel.getStyleClass().add("quantity-label");

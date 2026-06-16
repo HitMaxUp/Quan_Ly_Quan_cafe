@@ -1,6 +1,7 @@
 package com.brewmaster.client.util;
 
 import com.brewmaster.shared.enums.PaymentMethod;
+import javafx.geometry.Pos;
 import javafx.scene.control.TableCell;
 import javafx.scene.control.TableColumn;
 
@@ -54,6 +55,10 @@ public final class UiFormatters {
 
     public static <S> void useMoneyFormat(TableColumn<S, BigDecimal> column) {
         column.setCellFactory(ignored -> new TableCell<>() {
+            {
+                setAlignment(Pos.CENTER);
+            }
+
             @Override
             protected void updateItem(BigDecimal item, boolean empty) {
                 super.updateItem(item, empty);
@@ -64,6 +69,10 @@ public final class UiFormatters {
 
     public static <S> void useNumberFormat(TableColumn<S, BigDecimal> column) {
         column.setCellFactory(ignored -> new TableCell<>() {
+            {
+                setAlignment(Pos.CENTER);
+            }
+
             @Override
             protected void updateItem(BigDecimal item, boolean empty) {
                 super.updateItem(item, empty);
@@ -74,6 +83,10 @@ public final class UiFormatters {
 
     public static <S> void useDateTimeFormat(TableColumn<S, LocalDateTime> column) {
         column.setCellFactory(ignored -> new TableCell<>() {
+            {
+                setAlignment(Pos.CENTER);
+            }
+
             @Override
             protected void updateItem(LocalDateTime item, boolean empty) {
                 super.updateItem(item, empty);
@@ -84,6 +97,10 @@ public final class UiFormatters {
 
     public static <S> void usePaymentMethodFormat(TableColumn<S, PaymentMethod> column) {
         column.setCellFactory(ignored -> new TableCell<>() {
+            {
+                setAlignment(Pos.CENTER);
+            }
+
             @Override
             protected void updateItem(PaymentMethod item, boolean empty) {
                 super.updateItem(item, empty);
