@@ -14,14 +14,12 @@ import javafx.collections.ObservableList;
 import javafx.concurrent.Task;
 import javafx.fxml.FXML;
 import javafx.fxml.FXMLLoader;
-import javafx.geometry.Pos;
 import javafx.scene.Parent;
 import javafx.scene.control.Alert;
 import javafx.scene.control.Button;
 import javafx.scene.control.ButtonType;
 import javafx.scene.control.ComboBox;
 import javafx.scene.control.Label;
-import javafx.scene.control.TableCell;
 import javafx.scene.control.TableColumn;
 import javafx.scene.control.TableView;
 import javafx.scene.control.TextArea;
@@ -67,9 +65,6 @@ public class MenuController {
     private TableColumn<MenuItemResponse, MenuItemStatus> statusColumn;
 
     @FXML
-    private TableColumn<MenuItemResponse, Void> deleteActionColumn;
-
-    @FXML
     private TextField codeField;
 
     @FXML
@@ -104,7 +99,6 @@ public class MenuController {
         priceColumn.setCellValueFactory(new PropertyValueFactory<>("price"));
         UiFormatters.useMoneyFormat(priceColumn);
         statusColumn.setCellValueFactory(new PropertyValueFactory<>("status"));
-        configureDeleteActionColumn();
         UiTableSupport.fitColumns(menuTable);
         menuTable.setItems(menuItems);
 
@@ -204,32 +198,6 @@ public class MenuController {
             setBusy(false);
         });
         startTask(task);
-    }
-
-    private void configureDeleteActionColumn() {
-        deleteActionColumn.setCellFactory(column -> new TableCell<>() {
-            private final Button deleteRowButton = new Button("Xóa");
-
-            {
-                setAlignment(Pos.CENTER);
-                deleteRowButton.getStyleClass().addAll("danger-button", "table-action-button");
-                deleteRowButton.setMaxWidth(Double.MAX_VALUE);
-                deleteRowButton.setOnAction(event -> {
-                    if (getIndex() < 0 || getIndex() >= getTableView().getItems().size()) {
-                        return;
-                    }
-                    MenuItemResponse item = getTableView().getItems().get(getIndex());
-                    menuTable.getSelectionModel().select(item);
-                    deleteMenuItem(item);
-                });
-            }
-
-            @Override
-            protected void updateItem(Void item, boolean empty) {
-                super.updateItem(item, empty);
-                setGraphic(empty ? null : deleteRowButton);
-            }
-        });
     }
 
     @FXML
