@@ -8,6 +8,14 @@ from pathlib import Path
 ROOT = Path(__file__).resolve().parents[1]
 REPORTS = ROOT / "reports"
 DOCX_OUT = REPORTS / "BrewMaster_Report.docx"
+PPTX_IN = REPORTS / "BrewMaster_Presentation.pptx"
+
+REPORT_IMAGES = [
+    (1, "Hình 1. Mockup màn hình POS bán hàng"),
+    (5, "Hình 2. Kiến trúc JavaFX Client - TCP Socket - Server - PostgreSQL"),
+    (6, "Hình 3. Nhóm bảng dữ liệu chính của hệ thống"),
+    (8, "Hình 4. Demo flow bán hàng tại quầy"),
+]
 
 
 def esc(text: object) -> str:
@@ -90,20 +98,16 @@ REPORT_SECTIONS = [
             "Hướng phát triển tiếp theo gồm in hóa đơn, khuyến mãi/discount, báo cáo nâng cao, quản lý nhà cung cấp và UI test tự động.",
         ],
     ),
-]
-
-
-SLIDES = [
-    ("Problem", "Small cafes need fast order entry and reliable operational data.", ["Manual selling slows service", "Generic CRUD apps do not feel like POS", "Revenue and stock need immediate updates"]),
-    ("Solution", "BrewMaster provides a desktop POS-centered cafe system.", ["JavaFX client for cashier workflows", "TCP socket server for business logic", "PostgreSQL backend in Docker"]),
-    ("Product Overview", "The product is built around the cafe counter workflow.", ["Login by role", "Search menu items", "Build cart", "Confirm cash payment", "Track pending drinks"]),
-    ("Architecture", "Client and database are separated by a socket server.", ["JavaFX native client", "Shared DTO contracts", "ExecutorService TCP server", "Service layer + JDBC DAO", "Dockerized PostgreSQL"]),
-    ("Database", "Relational schema supports POS, management, and audit data.", ["users and encrypted employees", "coded menu_items and cafe_tables", "orders, order_items, payments", "ingredients and inventory_logs", "audit_logs"]),
-    ("Security", "Server-side security protects every business operation.", ["BCrypt password verification", "Session token validation", "Role-based permission checks", "AES for employee phone/email", "Self-lock prevention"]),
-    ("Demo Flow", "A staff member can complete the main cafe order cycle.", ["Login as staff", "Search and add drinks", "Confirm order summary", "Enter customer cash", "Complete pending order"]),
-    ("Dashboard", "Dashboard turns POS actions into operational visibility.", ["Revenue today", "Orders today", "Active tables", "Low stock alerts", "Best-selling item list"]),
-    ("Packaging", "The project is prepared for Windows testing.", ["Docker backend scripts", "JavaFX build/run batch files", "Database reset script", "CSV sample templates", "README setup checklist"]),
-    ("Future Improvements", "Next iterations can strengthen reporting and operations.", ["Receipt printing", "Discounts and promotions", "Supplier purchase orders", "Advanced report filters", "Automated UI tests"]),
+    (
+        "9. Nội dung slide và hình minh họa",
+        [
+            "Bộ slide được thiết kế theo phong cách Warm Terracotta phù hợp với sản phẩm POS quán cà phê, dùng nền kem, nâu đậm và điểm nhấn cam cà phê.",
+            "Mỗi slide có một hình minh họa raster riêng: mockup POS, so sánh thủ công/POS, mục tiêu đồ án, tech stack, kiến trúc client-server, database, phân quyền, demo flow, bảo mật và roadmap.",
+            "Slide kiến trúc thể hiện rõ JavaFX Client giao tiếp TCP Socket đến Server, sau đó đi qua Handler, Service, JDBC DAO và PostgreSQL Docker.",
+            "Slide demo flow dùng timeline để trình bày luồng staff: đăng nhập, tìm món, thêm giỏ, xác nhận, thanh toán, tạo mã đơn và hoàn thành đơn chờ món.",
+            "Slide bảo mật nhấn mạnh BCrypt, AES, session token, role permission và cơ chế chặn Admin tự khóa hoặc tự hạ quyền chính mình.",
+        ],
+    ),
 ]
 
 
@@ -141,7 +145,46 @@ def w_table(rows: list[list[str]]) -> str:
     )
 
 
+def w_image(rid: str, caption: str, doc_pr_id: int) -> str:
+    cx = 5486400
+    cy = 3291840
+    return f'''
+<w:p><w:pPr><w:jc w:val="center"/></w:pPr><w:r><w:drawing>
+  <wp:inline xmlns:wp="http://schemas.openxmlformats.org/drawingml/2006/wordprocessingDrawing" distT="0" distB="0" distL="0" distR="0">
+    <wp:extent cx="{cx}" cy="{cy}"/>
+    <wp:effectExtent l="0" t="0" r="0" b="0"/>
+    <wp:docPr id="{doc_pr_id}" name="{esc(caption)}"/>
+    <wp:cNvGraphicFramePr><a:graphicFrameLocks xmlns:a="http://schemas.openxmlformats.org/drawingml/2006/main" noChangeAspect="1"/></wp:cNvGraphicFramePr>
+    <a:graphic xmlns:a="http://schemas.openxmlformats.org/drawingml/2006/main">
+      <a:graphicData uri="http://schemas.openxmlformats.org/drawingml/2006/picture">
+        <pic:pic xmlns:pic="http://schemas.openxmlformats.org/drawingml/2006/picture">
+          <pic:nvPicPr><pic:cNvPr id="0" name="{esc(caption)}"/><pic:cNvPicPr/></pic:nvPicPr>
+          <pic:blipFill><a:blip xmlns:r="http://schemas.openxmlformats.org/officeDocument/2006/relationships" r:embed="{rid}"/><a:stretch><a:fillRect/></a:stretch></pic:blipFill>
+          <pic:spPr><a:xfrm><a:off x="0" y="0"/><a:ext cx="{cx}" cy="{cy}"/></a:xfrm><a:prstGeom prst="rect"><a:avLst/></a:prstGeom></pic:spPr>
+        </pic:pic>
+      </a:graphicData>
+    </a:graphic>
+  </wp:inline>
+</w:drawing></w:r></w:p>
+<w:p><w:pPr><w:jc w:val="center"/><w:spacing w:after="180"/></w:pPr><w:r><w:rPr><w:i/><w:color w:val="67594D"/></w:rPr><w:t>{esc(caption)}</w:t></w:r></w:p>'''
+
+
+def read_report_images() -> list[tuple[str, str, bytes]]:
+    if not PPTX_IN.exists():
+        return []
+
+    images: list[tuple[str, str, bytes]] = []
+    with zipfile.ZipFile(PPTX_IN) as z:
+        for image_no, caption in REPORT_IMAGES:
+            name = f"ppt/media/image-{image_no}-1.png"
+            if name in z.namelist():
+                rid = f"rIdImage{image_no}"
+                images.append((rid, caption, z.read(name)))
+    return images
+
+
 def generate_docx() -> None:
+    report_images = read_report_images()
     body = [
         w_p("BrewMaster Cafe Management System", "Title"),
         w_p("Báo cáo đồ án Java Desktop POS", "Subtitle"),
@@ -161,6 +204,9 @@ def generate_docx() -> None:
         body.append(w_p(title, "Heading1"))
         for paragraph in paragraphs:
             body.append(w_bullet(paragraph))
+        if title.startswith("9."):
+            for idx, (rid, caption, _) in enumerate(report_images, start=1):
+                body.append(w_image(rid, caption, idx))
     body.append(w_p("Appendix: Technology Stack", "Heading1"))
     for item in [
         "Java 21, Maven multi-module, JavaFX Client",
@@ -199,6 +245,7 @@ def generate_docx() -> None:
 <Types xmlns="http://schemas.openxmlformats.org/package/2006/content-types">
   <Default Extension="rels" ContentType="application/vnd.openxmlformats-package.relationships+xml"/>
   <Default Extension="xml" ContentType="application/xml"/>
+  <Default Extension="png" ContentType="image/png"/>
   <Override PartName="/word/document.xml" ContentType="application/vnd.openxmlformats-officedocument.wordprocessingml.document.main+xml"/>
   <Override PartName="/word/styles.xml" ContentType="application/vnd.openxmlformats-officedocument.wordprocessingml.styles+xml"/>
   <Override PartName="/word/numbering.xml" ContentType="application/vnd.openxmlformats-officedocument.wordprocessingml.numbering+xml"/>
@@ -210,107 +257,18 @@ def generate_docx() -> None:
         z.writestr("word/document.xml", document_xml)
         z.writestr("word/styles.xml", styles_xml)
         z.writestr("word/numbering.xml", numbering_xml)
-        z.writestr("word/_rels/document.xml.rels", '''<?xml version="1.0" encoding="UTF-8" standalone="yes"?>
+        image_rels = "".join(
+            f'<Relationship Id="{rid}" Type="http://schemas.openxmlformats.org/officeDocument/2006/relationships/image" Target="media/report-image-{idx}.png"/>'
+            for idx, (rid, _, _) in enumerate(report_images, start=1)
+        )
+        z.writestr("word/_rels/document.xml.rels", f'''<?xml version="1.0" encoding="UTF-8" standalone="yes"?>
 <Relationships xmlns="http://schemas.openxmlformats.org/package/2006/relationships">
   <Relationship Id="rId1" Type="http://schemas.openxmlformats.org/officeDocument/2006/relationships/styles" Target="styles.xml"/>
   <Relationship Id="rId2" Type="http://schemas.openxmlformats.org/officeDocument/2006/relationships/numbering" Target="numbering.xml"/>
+  {image_rels}
 </Relationships>''')
-
-
-def tx_body(text: str, size: int = 2400, bold: bool = False, color: str = "2D2018") -> str:
-    bold_xml = ' b="1"' if bold else ""
-    return (
-        '<a:txBody><a:bodyPr wrap="square"/><a:lstStyle/><a:p>'
-        f'<a:r><a:rPr lang="en-US" sz="{size}"{bold_xml}><a:solidFill><a:srgbClr val="{color}"/></a:solidFill></a:rPr><a:t>{esc(text)}</a:t></a:r>'
-        '</a:p></a:txBody>'
-    )
-
-
-def shape(shape_id: int, x: int, y: int, cx: int, cy: int, text: str, fill: str, font: int = 2200, bold: bool = False, color: str = "2D2018") -> str:
-    return f'''<p:sp>
-<p:nvSpPr><p:cNvPr id="{shape_id}" name="Text {shape_id}"/><p:cNvSpPr txBox="1"/><p:nvPr/></p:nvSpPr>
-<p:spPr><a:xfrm><a:off x="{x}" y="{y}"/><a:ext cx="{cx}" cy="{cy}"/></a:xfrm><a:prstGeom prst="roundRect"><a:avLst/></a:prstGeom><a:solidFill><a:srgbClr val="{fill}"/></a:solidFill><a:ln><a:solidFill><a:srgbClr val="{fill}"/></a:solidFill></a:ln></p:spPr>
-{tx_body(text, font, bold, color)}
-</p:sp>'''
-
-
-def slide_xml(index: int, title: str, subtitle: str, bullets: list[str], dark: bool) -> str:
-    bg = "2D2018" if dark else "F6F2EC"
-    title_color = "F8EFE3" if dark else "2D2018"
-    accent = "D99B5F"
-    shapes = [
-        shape(2, 500000, 380000, 6500000, 750000, title, bg, 3600, True, title_color),
-        shape(3, 500000, 1150000, 6500000, 650000, subtitle, bg, 1900, False, title_color),
-        shape(4, 8200000, 450000, 2600000, 2600000, f"{index:02d}", accent, 5400, True, "FFFFFF"),
-    ]
-    y = 2300000
-    for i, bullet in enumerate(bullets, start=5):
-        shapes.append(shape(i, 700000, y, 5600000, 540000, bullet, "FFFFFF" if not dark else "4A3528", 1700, False, "2D2018" if not dark else "F8EFE3"))
-        y += 700000
-    shapes.append(shape(20, 7600000, 3500000, 3200000, 1200000, "BrewMaster Cafe POS", "8F4D2E", 2100, True, "FFFFFF"))
-    return f'''<?xml version="1.0" encoding="UTF-8" standalone="yes"?>
-<p:sld xmlns:a="http://schemas.openxmlformats.org/drawingml/2006/main" xmlns:r="http://schemas.openxmlformats.org/officeDocument/2006/relationships" xmlns:p="http://schemas.openxmlformats.org/presentationml/2006/main">
-  <p:cSld><p:bg><p:bgPr><a:solidFill><a:srgbClr val="{bg}"/></a:solidFill></p:bgPr></p:bg><p:spTree>
-    <p:nvGrpSpPr><p:cNvPr id="1" name=""/><p:cNvGrpSpPr/><p:nvPr/></p:nvGrpSpPr><p:grpSpPr><a:xfrm><a:off x="0" y="0"/><a:ext cx="0" cy="0"/><a:chOff x="0" y="0"/><a:chExt cx="0" cy="0"/></a:xfrm></p:grpSpPr>
-    {''.join(shapes)}
-  </p:spTree></p:cSld><p:clrMapOvr><a:masterClrMapping/></p:clrMapOvr>
-</p:sld>'''
-
-
-def generate_pptx() -> None:
-    slide_overrides = "\n".join(
-        f'<Override PartName="/ppt/slides/slide{i}.xml" ContentType="application/vnd.openxmlformats-officedocument.presentationml.slide+xml"/>'
-        for i in range(1, len(SLIDES) + 1)
-    )
-    sld_ids = "\n".join(f'<p:sldId id="{255+i}" r:id="rId{i+1}"/>' for i in range(1, len(SLIDES) + 1))
-    rels = ['<Relationship Id="rId1" Type="http://schemas.openxmlformats.org/officeDocument/2006/relationships/slideMaster" Target="slideMasters/slideMaster1.xml"/>']
-    rels.extend(
-        f'<Relationship Id="rId{i+1}" Type="http://schemas.openxmlformats.org/officeDocument/2006/relationships/slide" Target="slides/slide{i}.xml"/>'
-        for i in range(1, len(SLIDES) + 1)
-    )
-    presentation = f'''<?xml version="1.0" encoding="UTF-8" standalone="yes"?>
-<p:presentation xmlns:a="http://schemas.openxmlformats.org/drawingml/2006/main" xmlns:r="http://schemas.openxmlformats.org/officeDocument/2006/relationships" xmlns:p="http://schemas.openxmlformats.org/presentationml/2006/main">
-  <p:sldMasterIdLst><p:sldMasterId id="2147483648" r:id="rId1"/></p:sldMasterIdLst>
-  <p:sldIdLst>{sld_ids}</p:sldIdLst>
-  <p:sldSz cx="12192000" cy="6858000" type="wide"/><p:notesSz cx="6858000" cy="9144000"/>
-</p:presentation>'''
-
-    with zipfile.ZipFile(PPTX_OUT, "w", compression=zipfile.ZIP_DEFLATED) as z:
-        z.writestr("[Content_Types].xml", f'''<?xml version="1.0" encoding="UTF-8" standalone="yes"?>
-<Types xmlns="http://schemas.openxmlformats.org/package/2006/content-types">
-  <Default Extension="rels" ContentType="application/vnd.openxmlformats-package.relationships+xml"/>
-  <Default Extension="xml" ContentType="application/xml"/>
-  <Override PartName="/ppt/presentation.xml" ContentType="application/vnd.openxmlformats-officedocument.presentationml.presentation.main+xml"/>
-  <Override PartName="/ppt/slideMasters/slideMaster1.xml" ContentType="application/vnd.openxmlformats-officedocument.presentationml.slideMaster+xml"/>
-  <Override PartName="/ppt/slideLayouts/slideLayout1.xml" ContentType="application/vnd.openxmlformats-officedocument.presentationml.slideLayout+xml"/>
-  <Override PartName="/ppt/theme/theme1.xml" ContentType="application/vnd.openxmlformats-officedocument.theme+xml"/>
-  {slide_overrides}
-</Types>''')
-        z.writestr("_rels/.rels", '''<?xml version="1.0" encoding="UTF-8" standalone="yes"?>
-<Relationships xmlns="http://schemas.openxmlformats.org/package/2006/relationships">
-  <Relationship Id="rId1" Type="http://schemas.openxmlformats.org/officeDocument/2006/relationships/officeDocument" Target="ppt/presentation.xml"/>
-</Relationships>''')
-        z.writestr("ppt/presentation.xml", presentation)
-        z.writestr("ppt/_rels/presentation.xml.rels", f'''<?xml version="1.0" encoding="UTF-8" standalone="yes"?>
-<Relationships xmlns="http://schemas.openxmlformats.org/package/2006/relationships">{''.join(rels)}</Relationships>''')
-        z.writestr("ppt/slideMasters/slideMaster1.xml", '''<?xml version="1.0" encoding="UTF-8" standalone="yes"?>
-<p:sldMaster xmlns:a="http://schemas.openxmlformats.org/drawingml/2006/main" xmlns:r="http://schemas.openxmlformats.org/officeDocument/2006/relationships" xmlns:p="http://schemas.openxmlformats.org/presentationml/2006/main">
-<p:cSld><p:spTree><p:nvGrpSpPr><p:cNvPr id="1" name=""/><p:cNvGrpSpPr/><p:nvPr/></p:nvGrpSpPr><p:grpSpPr><a:xfrm><a:off x="0" y="0"/><a:ext cx="0" cy="0"/><a:chOff x="0" y="0"/><a:chExt cx="0" cy="0"/></a:xfrm></p:grpSpPr></p:spTree></p:cSld><p:sldLayoutIdLst><p:sldLayoutId id="2147483649" r:id="rId1"/></p:sldLayoutIdLst><p:txStyles><p:titleStyle/><p:bodyStyle/><p:otherStyle/></p:txStyles></p:sldMaster>''')
-        z.writestr("ppt/slideMasters/_rels/slideMaster1.xml.rels", '''<?xml version="1.0" encoding="UTF-8" standalone="yes"?>
-<Relationships xmlns="http://schemas.openxmlformats.org/package/2006/relationships">
-<Relationship Id="rId1" Type="http://schemas.openxmlformats.org/officeDocument/2006/relationships/slideLayout" Target="../slideLayouts/slideLayout1.xml"/>
-<Relationship Id="rId2" Type="http://schemas.openxmlformats.org/officeDocument/2006/relationships/theme" Target="../theme/theme1.xml"/>
-</Relationships>''')
-        z.writestr("ppt/slideLayouts/slideLayout1.xml", '''<?xml version="1.0" encoding="UTF-8" standalone="yes"?>
-<p:sldLayout xmlns:a="http://schemas.openxmlformats.org/drawingml/2006/main" xmlns:r="http://schemas.openxmlformats.org/officeDocument/2006/relationships" xmlns:p="http://schemas.openxmlformats.org/presentationml/2006/main" type="blank"><p:cSld name="Blank"><p:spTree><p:nvGrpSpPr><p:cNvPr id="1" name=""/><p:cNvGrpSpPr/><p:nvPr/></p:nvGrpSpPr><p:grpSpPr><a:xfrm><a:off x="0" y="0"/><a:ext cx="0" cy="0"/><a:chOff x="0" y="0"/><a:chExt cx="0" cy="0"/></a:xfrm></p:grpSpPr></p:spTree></p:cSld></p:sldLayout>''')
-        z.writestr("ppt/slideLayouts/_rels/slideLayout1.xml.rels", '''<?xml version="1.0" encoding="UTF-8" standalone="yes"?>
-<Relationships xmlns="http://schemas.openxmlformats.org/package/2006/relationships"><Relationship Id="rId1" Type="http://schemas.openxmlformats.org/officeDocument/2006/relationships/slideMaster" Target="../slideMasters/slideMaster1.xml"/></Relationships>''')
-        z.writestr("ppt/theme/theme1.xml", '''<?xml version="1.0" encoding="UTF-8" standalone="yes"?>
-<a:theme xmlns:a="http://schemas.openxmlformats.org/drawingml/2006/main" name="BrewMaster"><a:themeElements><a:clrScheme name="BrewMaster"><a:dk1><a:srgbClr val="2D2018"/></a:dk1><a:lt1><a:srgbClr val="F6F2EC"/></a:lt1><a:dk2><a:srgbClr val="8F4D2E"/></a:dk2><a:lt2><a:srgbClr val="FFFFFF"/></a:lt2><a:accent1><a:srgbClr val="D99B5F"/></a:accent1><a:accent2><a:srgbClr val="8F4D2E"/></a:accent2><a:accent3><a:srgbClr val="137333"/></a:accent3><a:accent4><a:srgbClr val="B42318"/></a:accent4><a:accent5><a:srgbClr val="67594D"/></a:accent5><a:accent6><a:srgbClr val="EADFD3"/></a:accent6><a:hlink><a:srgbClr val="8F4D2E"/></a:hlink><a:folHlink><a:srgbClr val="67594D"/></a:folHlink></a:clrScheme><a:fontScheme name="Arial"><a:majorFont><a:latin typeface="Arial"/></a:majorFont><a:minorFont><a:latin typeface="Arial"/></a:minorFont></a:fontScheme><a:fmtScheme name="BrewMaster"><a:fillStyleLst/><a:lnStyleLst/><a:effectStyleLst/><a:bgFillStyleLst/></a:fmtScheme></a:themeElements></a:theme>''')
-        for i, (title, subtitle, bullets) in enumerate(SLIDES, start=1):
-            z.writestr(f"ppt/slides/slide{i}.xml", slide_xml(i, title, subtitle, bullets, dark=i in {1, 10}))
-            z.writestr(f"ppt/slides/_rels/slide{i}.xml.rels", '''<?xml version="1.0" encoding="UTF-8" standalone="yes"?>
-<Relationships xmlns="http://schemas.openxmlformats.org/package/2006/relationships"><Relationship Id="rId1" Type="http://schemas.openxmlformats.org/officeDocument/2006/relationships/slideLayout" Target="../slideLayouts/slideLayout1.xml"/></Relationships>''')
+        for idx, (_, _, data) in enumerate(report_images, start=1):
+            z.writestr(f"word/media/report-image-{idx}.png", data)
 
 
 def main() -> None:
