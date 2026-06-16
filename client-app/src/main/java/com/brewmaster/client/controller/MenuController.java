@@ -34,9 +34,10 @@ import java.util.concurrent.Callable;
 
 public class MenuController {
     private static final String DEFAULT_CATEGORY = "Cà phê";
-    private static final List<String> MENU_CATEGORIES = List.of(DEFAULT_CATEGORY, "Trà", "Trà sữa");
+    private static final List<String> MENU_CATEGORIES = List.of(DEFAULT_CATEGORY, "Trà", "Trà Sữa");
 
     private final MenuClientService menuClientService = new MenuClientService();
+    private final ObservableList<MenuItemResponse> allMenuItems = FXCollections.observableArrayList();
     private final ObservableList<MenuItemResponse> menuItems = FXCollections.observableArrayList();
 
     @FXML
@@ -106,6 +107,7 @@ public class MenuController {
 
         categoryComboBox.getItems().setAll(MENU_CATEGORIES);
         categoryComboBox.setValue(DEFAULT_CATEGORY);
+        categoryComboBox.valueProperty().addListener((observable, oldValue, newValue) -> updateGeneratedCodeForNewItem());
         statusComboBox.getItems().setAll(MenuItemStatus.values());
         statusComboBox.setValue(MenuItemStatus.ACTIVE);
 
@@ -114,18 +116,18 @@ public class MenuController {
         }
 
         menuTable.getSelectionModel().selectedItemProperty().addListener((observable, oldValue, selectedItem) -> populateForm(selectedItem));
-        runListTask(() -> menuClientService.listAll(), "Đã tải danh sách menu.");
+        runListTask(() -> menuClientService.listAll(), "Đã tải danh sách menu.", true);
     }
 
     @FXML
     private void handleSearch() {
-        runListTask(() -> menuClientService.search(searchField.getText()), "Đã tìm kiếm menu.");
+        runListTask(() -> menuClientService.search(searchField.getText()), "Đã tìm kiếm menu.", false);
     }
 
     @FXML
     private void handleRefresh() {
         searchField.clear();
-        runListTask(() -> menuClientService.listAll(), "Đã làm mới danh sách menu.");
+        runListTask(() -> menuClientService.listAll(), "Đã làm mới danh sách menu.", true);
     }
 
     @FXML
@@ -150,7 +152,7 @@ public class MenuController {
             showSuccess(selectedItem == null ? "Đã tạo món mới." : "Đã cập nhật món.");
             clearForm();
             setBusy(false);
-            runListTask(() -> menuClientService.listAll(), "Đã tải lại danh sách menu.");
+            runListTask(() -> menuClientService.listAll(), "Đã tải lại danh sách menu.", true);
         });
         task.setOnFailed(event -> {
             showError(errorMessage(task.getException()));
@@ -192,7 +194,7 @@ public class MenuController {
             menuItems.remove(selectedItem);
             clearForm();
             setBusy(false);
-            runListTask(() -> menuClientService.listAll(), "Đã tải lại danh sách menu.");
+            runListTask(() -> menuClientService.listAll(), "Đã tải lại danh sách menu.", true);
         });
         task.setOnFailed(event -> {
             showError(errorMessage(task.getException()));
@@ -284,7 +286,7 @@ public class MenuController {
         }
     }
 
-    private void runListTask(Callable<List<MenuItemResponse>> callable, String successMessage) {
+    private void runListTask(Callable<List<MenuItemResponse>> callable, String successMessage, boolean updateCodeSource) {
         setBusy(true);
         Task<List<MenuItemResponse>> task = new Task<>() {
             @Override
@@ -293,7 +295,12 @@ public class MenuController {
             }
         };
         task.setOnSucceeded(event -> {
-            menuItems.setAll(task.getValue());
+            List<MenuItemResponse> loadedItems = task.getValue();
+            if (updateCodeSource) {
+                allMenuItems.setAll(loadedItems);
+            }
+            menuItems.setAll(loadedItems);
+            updateGeneratedCodeForNewItem();
             showSuccess(successMessage);
             setBusy(false);
         });
@@ -305,9 +312,10 @@ public class MenuController {
     }
 
     private MenuItemRequest buildRequest(Long id) {
-        String code = requiredText(codeField, "Mã món là bắt buộc. Ví dụ: CF01.");
         String name = requiredText(nameField, "Tên món là bắt buộc.");
         String category = requiredComboValue(categoryComboBox, "Nhóm món là bắt buộc.");
+        String code = id == null ? generateMenuCode(category) : requiredText(codeField, "Mã món là bắt buộc.");
+        codeField.setText(code);
         BigDecimal price;
         try {
             price = new BigDecimal(requiredText(priceField, "Giá là bắt buộc."));
@@ -338,9 +346,9 @@ public class MenuController {
 
     private void clearForm() {
         menuTable.getSelectionModel().clearSelection();
-        codeField.clear();
         nameField.clear();
         categoryComboBox.setValue(DEFAULT_CATEGORY);
+        updateGeneratedCodeForNewItem();
         priceField.clear();
         descriptionField.clear();
         statusComboBox.setValue(MenuItemStatus.ACTIVE);
@@ -350,6 +358,40 @@ public class MenuController {
     private void setBusy(boolean busy) {
         saveButton.setDisable(busy);
         deleteButton.setDisable(busy);
+    }
+
+    private void updateGeneratedCodeForNewItem() {
+        if (menuTable.getSelectionModel().getSelectedItem() != null) {
+            return;
+        }
+        String category = categoryComboBox.getValue();
+        if (category == null || category.isBlank()) {
+            codeField.clear();
+            return;
+        }
+        codeField.setText(generateMenuCode(category));
+    }
+
+    private String generateMenuCode(String category) {
+        String prefix = codePrefix(category);
+        int nextNumber = allMenuItems.stream()
+                .map(MenuItemResponse::getCode)
+                .filter(code -> code != null && code.toUpperCase().startsWith(prefix))
+                .map(code -> code.substring(prefix.length()))
+                .filter(value -> value.matches("\\d+"))
+                .mapToInt(Integer::parseInt)
+                .max()
+                .orElse(0) + 1;
+        return prefix + String.format("%02d", nextNumber);
+    }
+
+    private static String codePrefix(String category) {
+        return switch (category) {
+            case "Cà phê" -> "CF";
+            case "Trà Sữa" -> "MT";
+            case "Trà" -> "TEA";
+            default -> "MI";
+        };
     }
 
     private void showError(String message) {
