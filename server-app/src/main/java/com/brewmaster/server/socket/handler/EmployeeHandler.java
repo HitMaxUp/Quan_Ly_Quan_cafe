@@ -24,10 +24,11 @@ public class EmployeeHandler {
     }
 
     public ResponseEnvelope<?> handle(RequestEnvelope<?> request) {
-        ResponseEnvelope<Void> authFailure = validateEmployeePermission(request);
-        if (authFailure != null) {
-            return authFailure;
+        AuthResult authResult = validateEmployeePermission(request);
+        if (authResult.failure() != null) {
+            return authResult.failure();
         }
+        UserSession session = authResult.session();
 
         try {
             CommandType command = request.getType();
@@ -35,10 +36,11 @@ public class EmployeeHandler {
                 return ResponseBuilder.success(request.getRequestId(), "Đã tạo nhân viên.", employeeService.create((EmployeeRequest) request.getPayload()));
             }
             if (command == CommandType.EMPLOYEE_UPDATE) {
-                return ResponseBuilder.success(request.getRequestId(), "Đã cập nhật nhân viên.", employeeService.update((EmployeeRequest) request.getPayload()));
+                return ResponseBuilder.success(request.getRequestId(), "Đã cập nhật nhân viên.",
+                        employeeService.update((EmployeeRequest) request.getPayload(), session.getUserId()));
             }
             if (command == CommandType.EMPLOYEE_DELETE) {
-                employeeService.delete((EmployeeDeleteRequest) request.getPayload());
+                employeeService.delete((EmployeeDeleteRequest) request.getPayload(), session.getUserId());
                 return ResponseBuilder.success(request.getRequestId(), "Đã vô hiệu hóa nhân viên.", null);
             }
             if (command == CommandType.EMPLOYEE_LIST) {
@@ -54,17 +56,20 @@ public class EmployeeHandler {
         }
     }
 
-    private ResponseEnvelope<Void> validateEmployeePermission(RequestEnvelope<?> request) {
+    private AuthResult validateEmployeePermission(RequestEnvelope<?> request) {
         if (request == null || request.getType() == null) {
-            return ResponseBuilder.failure(null, ErrorCode.VALIDATION_ERROR, "Yêu cầu nhân viên không hợp lệ.");
+            return new AuthResult(null, ResponseBuilder.failure(null, ErrorCode.VALIDATION_ERROR, "Yêu cầu nhân viên không hợp lệ."));
         }
         UserSession session = sessionManager.resolve(request.getAuthToken()).orElse(null);
         if (session == null) {
-            return ResponseBuilder.failure(request.getRequestId(), ErrorCode.AUTH_SESSION_EXPIRED, "Phiên đăng nhập đã hết hạn.");
+            return new AuthResult(null, ResponseBuilder.failure(request.getRequestId(), ErrorCode.AUTH_SESSION_EXPIRED, "Phiên đăng nhập đã hết hạn."));
         }
         if (!session.getPermissions().contains(Permission.EMPLOYEE_MANAGE.name())) {
-            return ResponseBuilder.failure(request.getRequestId(), ErrorCode.AUTH_PERMISSION_DENIED, "Bạn không có quyền quản lý nhân viên.");
+            return new AuthResult(null, ResponseBuilder.failure(request.getRequestId(), ErrorCode.AUTH_PERMISSION_DENIED, "Bạn không có quyền quản lý nhân viên."));
         }
-        return null;
+        return new AuthResult(session, null);
+    }
+
+    private record AuthResult(UserSession session, ResponseEnvelope<Void> failure) {
     }
 }

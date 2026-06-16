@@ -42,7 +42,12 @@ public class EmployeeService {
     }
 
     public EmployeeResponse update(EmployeeRequest request) {
+        return update(request, -1);
+    }
+
+    public EmployeeResponse update(EmployeeRequest request, long currentUserId) {
         validateEmployeeRequest(request, false);
+        validateSelfProtection(request, currentUserId);
         return employeeDAO.update(
                         request.getEmployeeId(),
                         request.getUserId(),
@@ -59,11 +64,18 @@ public class EmployeeService {
     }
 
     public void delete(EmployeeDeleteRequest request) {
+        delete(request, -1);
+    }
+
+    public void delete(EmployeeDeleteRequest request, long currentUserId) {
         if (request == null || request.getEmployeeId() <= 0) {
             throw new ValidationException("Mã nội bộ của nhân viên là bắt buộc.");
         }
         Employee employee = employeeDAO.findById(request.getEmployeeId())
                 .orElseThrow(() -> new ValidationException("Không tìm thấy nhân viên."));
+        if (employee.getUserId() == currentUserId) {
+            throw new ValidationException("Không thể vô hiệu hóa tài khoản đang đăng nhập.");
+        }
         if (employee.getRole() == Role.ADMIN) {
             throw new ValidationException("Không thể vô hiệu hóa tài khoản quản trị.");
         }
@@ -117,6 +129,15 @@ public class EmployeeService {
         }
         if (request.getRole() == Role.ADMIN && request.getStatus() != UserStatus.ACTIVE) {
             throw new ValidationException("Tài khoản quản trị phải luôn hoạt động.");
+        }
+    }
+
+    private static void validateSelfProtection(EmployeeRequest request, long currentUserId) {
+        if (currentUserId <= 0 || request.getUserId() == null || request.getUserId() != currentUserId) {
+            return;
+        }
+        if (request.getRole() != Role.ADMIN || request.getStatus() != UserStatus.ACTIVE) {
+            throw new ValidationException("Không thể tự đổi vai trò hoặc trạng thái làm mất quyền đăng nhập/quản trị.");
         }
     }
 
