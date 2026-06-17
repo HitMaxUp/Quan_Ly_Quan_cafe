@@ -1,0 +1,284 @@
+<html xmlns:o='urn:schemas-microsoft-com:office:office' xmlns:w='urn:schemas-microsoft-com:office:word' xmlns='http://www.w3.org/TR/REC-html40'>
+<head>
+<meta charset="utf-8">
+<title>Kich Ban Thuyet Trinh BrewMaster</title>
+<style>
+    body {
+        font-family: 'Segoe UI', 'Arial', sans-serif;
+        line-height: 1.6;
+        color: #333333;
+        margin: 40px;
+    }
+    h1 {
+        color: #1a5f7a;
+        border-bottom: 2px solid #1a5f7a;
+        padding-bottom: 8px;
+        margin-top: 30px;
+        font-size: 22px;
+    }
+    h2 {
+        color: #2c3e50;
+        border-bottom: 1px solid #bdc3c7;
+        padding-bottom: 5px;
+        margin-top: 25px;
+        font-size: 16px;
+    }
+    .speaker-1 {
+        background-color: #eaf2f8;
+        border-left: 5px solid #2980b9;
+        padding: 12px;
+        margin: 10px 0;
+        border-radius: 4px;
+    }
+    .speaker-2 {
+        background-color: #fcf3cf;
+        border-left: 5px solid #f1c40f;
+        padding: 12px;
+        margin: 10px 0;
+        border-radius: 4px;
+    }
+    .action-guide {
+        background-color: #ebf5fb;
+        border: 1px dashed #3498db;
+        padding: 10px;
+        margin: 10px 0;
+        font-style: italic;
+        color: #2980b9;
+        font-size: 13px;
+    }
+    .tech-tip {
+        background-color: #e8f8f5;
+        border-left: 5px solid #2ecc71;
+        padding: 10px;
+        margin: 10px 0;
+        font-size: 13px;
+        color: #117864;
+    }
+    .slide-box {
+        background-color: #f4f6f7;
+        border: 1px solid #d5dbdb;
+        padding: 15px;
+        margin: 20px 0;
+        border-radius: 6px;
+    }
+    .text-center {
+        text-align: center;
+    }
+    .banner {
+        background-color: #1a5f7a;
+        color: #ffffff;
+        padding: 20px;
+        text-align: center;
+        border-radius: 6px;
+        font-size: 22px;
+        font-weight: bold;
+        margin-bottom: 30px;
+    }
+</style>
+</head>
+<body>
+
+<div class="text-center">
+    <h1 style="border-bottom: none; font-size: 26px; margin-bottom: 5px;">KỊCH BẢN THUYẾT TRÌNH BẢO VỆ ĐỒ ÁN</h1>
+    <h2 style="border-bottom: none; color: #7f8c8d; margin-top: 0; font-size: 18px;">HỆ THỐNG QUẢN LÝ QUÁN CAFE BREWMASTER</h2>
+    <p style="font-style: italic;">(Kịch bản lời thoại chi tiết chia vai cho 2 thành viên từ đầu đến cuối buổi bảo vệ)</p>
+</div>
+
+<hr style="border: 0; border-top: 1px solid #bdc3c7; margin: 25px 0;">
+
+<div class="banner">
+    KỊCH BẢN THUYẾT TRÌNH CHI TIẾT
+</div>
+
+<div class="alert-box" style="background-color: #fcf3cf; border: 1px solid #f39c12; padding: 15px; border-radius: 4px; margin-bottom: 25px;">
+    <b>Quy ước ký hiệu viết tắt:</b><br>
+    - <b>[N1]:</b> Lời thoại của Người 1 (Phụ trách Backend, Database, Bảo mật).<br>
+    - <b>[N2]:</b> Lời thoại của Người 2 (Phụ trách Frontend, Giao diện JavaFX, Client Network).<br>
+    - <b>[Hành động]:</b> Hướng dẫn tương tác trên màn hình demo tương ứng với lời thoại.<br>
+    - <b>[Gợi ý ghi điểm]:</b> Các ý chính cần nhấn mạnh để thuyết phục Hội đồng chấm thi.
+</div>
+
+<!-- Slide 1 -->
+<div class="slide-box">
+    <h2>SLIDE 1: GIỚI THIỆU ĐỀ TÀI & CÔNG NGHỆ (Tech Stack)</h2>
+    
+    <div class="speaker-1">
+        <b>[N1]:</b> "Kính chào thầy cô trong Hội đồng chấm đồ án tốt nghiệp/đồ án môn học. Nhóm em gồm 2 thành viên. Hôm nay nhóm em xin phép được trình bày đề tài cuối kỳ: <b>Hệ thống quản lý quán cà phê POS-centered mang tên BrewMaster</b>. 
+        <br><br>
+        Hệ thống của chúng em hướng tới giải quyết bài toán bán hàng tại quầy cho các quán cà phê quy mô vừa và nhỏ, tối ưu quy trình chọn món, quản lý bàn, thanh toán, kiểm soát kho và quản trị nhân sự. 
+        <br><br>
+        Về mặt công nghệ, dự án sử dụng ngôn ngữ <b>Java 21</b> và kiến trúc Maven đa module. Ứng dụng Desktop sử dụng <b>JavaFX</b> kết hợp CSS làm UI, backend xử lý qua <b>TCP Socket</b> truyền đối tượng trực tiếp. Cơ sở dữ liệu sử dụng <b>PostgreSQL 16</b> chạy trên môi trường Docker để tối ưu hiệu năng."
+    </div>
+    
+    <div class="action-guide">
+        <b>[Hành động]:</b> Người 2 chiếu Slide 1 có hình ảnh kiến trúc hệ thống và Tech Stack.
+    </div>
+</div>
+
+<!-- Slide 2 -->
+<div class="slide-box">
+    <h2>SLIDE 2: KIẾN TRÚC PHÂN LỚP & DATABASE (Architecture & Database)</h2>
+    
+    <div class="speaker-1">
+        <b>[N1]:</b> "Để dự án dễ bảo trì và mở rộng, chúng em chia dự án thành 3 module chính là:
+        <ul>
+            <li><code>shared</code>: Chứa các DTO chung và cấu trúc gói tin truyền tải.</li>
+            <li><code>server-app</code>: Chứa logic xử lý, quản lý đa luồng Socket và truy xuất DB.</li>
+            <li><code>client-app</code>: Chứa giao diện JavaFX và logic tương tác người dùng.</li>
+        </ul>
+        Để đảm bảo tính bảo mật và đúng chuẩn kiến trúc Client/Server, Client của chúng em hoàn toàn không kết nối trực tiếp đến database mà mọi yêu cầu đều phải đi qua Server xử lý. 
+        <br><br>
+        Về cơ sở dữ liệu, chúng em thiết kế CSDL PostgreSQL gồm <b>11 bảng</b> được chuẩn hóa cao, thiết lập các chỉ mục (Index) trên các trường thường xuyên tìm kiếm như <code>action</code> trong bảng audit, <code>paid_at</code> trong bảng hóa đơn để tối ưu truy vấn."
+    </div>
+
+    <div class="action-guide">
+        <b>[Hành động]:</b> Người 2 chiếu Slide 2 có hình ảnh sơ đồ ERD (CSDL gồm 11 bảng) và cấu trúc thư mục Maven.
+    </div>
+</div>
+
+<!-- Slide 3 -->
+<div class="slide-box">
+    <h2>SLIDE 3: GIAO TIẾP MẠNG ĐA LUỒNG (Multi-threading & Socket)</h2>
+    
+    <div class="speaker-2">
+        <b>[N2]:</b> "Sau đây em xin phép được trình bày cách thức giao tiếp mạng giữa Client và Server. Hệ thống giao tiếp qua TCP Socket thuần. 
+        <br><br>
+        Phía Client gửi đi một đối tượng <code>RequestEnvelope</code> chứa ID yêu cầu, token định danh phiên làm việc và dữ liệu nghiệp vụ. Phía Server nhận được và phản hồi về một đối tượng <code>ResponseEnvelope</code>.
+        <br><br>
+        Để giải quyết bài toán đa luồng tại Server khi nhiều Client kết nối đồng thời, Server của chúng em đã cấu hình một <b>Fixed Thread Pool gồm 12 luồng</b> thông qua lớp <code>TcpServer</code>. Khi có kết nối mới, Server lập tức submit tác vụ vào ThreadPool để xử lý độc lập mà không gây nghẽn Server."
+    </div>
+
+    <div class="speaker-2">
+        <b>[N2]:</b> "Về phía Client JavaFX, một lỗi rất phổ biến khi lập trình ứng dụng Desktop là giao diện bị treo cứng (Not Responding) khi phải chờ mạng phản hồi. 
+        <br><br>
+        Để khắc phục điều này, chúng em đã tách toàn bộ thao tác I/O gửi nhận dữ liệu Socket ra khỏi luồng xử lý giao diện chính (JavaFX Application Thread) và chạy trên các luồng phụ ngầm bằng lớp <code>javafx.concurrent.Task</code>. Vì vậy, giao diện ứng dụng luôn phản hồi cực kỳ mượt mà."
+    </div>
+
+    <div class="action-guide">
+        <b>[Hành động]:</b> Người 2 chiếu Slide 3 có hình vẽ luồng đi của gói tin Socket và sơ đồ hoạt động đa luồng (Main Thread vs Background Thread).
+    </div>
+</div>
+
+<!-- Slide 4 -->
+<div class="slide-box">
+    <h2>SLIDE 4: DEMO CHỨC NĂNG ĐĂNG NHẬP & BẢO MẬT (Security Demo)</h2>
+    
+    <div class="action-guide">
+        <b>[Hành động]:</b> Người 2 chuyển sang màn hình phần mềm đang chạy thực tế ở màn hình đăng nhập.
+    </div>
+
+    <div class="speaker-2">
+        <b>[N2]:</b> "Sau đây chúng em xin phép được demo thực tế ứng dụng. Trước hết là chức năng đăng nhập. Để minh họa tính năng an toàn thông tin, em sẽ thử đăng nhập sai liên tiếp nhiều lần."
+    </div>
+
+    <div class="action-guide">
+        <b>[Hành động]:</b> Người 2 nhập tài khoản sai mật khẩu và nhấn Đăng nhập 5 lần liên tiếp. Hệ thống hiển thị thông báo màu đỏ: <i>"Sai mật khẩu 5 lần. Tài khoản bị khóa tạm thời 10 giây."</i> Người 2 thử ấn lại nút đăng nhập, hệ thống hiển thị khóa và không cho thực hiện tiếp.
+    </div>
+
+    <div class="speaker-1">
+        <b>[N1]:</b> "Tính năng khóa tài khoản tạm thời này được chúng em xử lý tại lớp <code>AuthService</code> ở Server. Khi số lần đăng nhập sai vượt quá 5 lần, Server sẽ ghi nhận thời điểm khóa vào trường <code>locked_until</code> trong bảng users tại database. Mọi yêu cầu đăng nhập tiếp theo trong khoảng thời gian này đều bị chặn ngay từ phía Server để tránh tấn công dò mật khẩu."
+    </div>
+
+    <div class="speaker-1">
+        <b>[N1]:</b> "Đồng thời, toàn bộ mật khẩu trong hệ thống của chúng em được băm một chiều bằng thư viện <b>BCrypt</b> trước khi lưu trữ. Các thông tin nhạy cảm của nhân viên như số điện thoại và email cũng được mã hóa đối xứng hai chiều bằng thuật toán mạnh **AES-GCM (NoPadding)** thông qua lớp <code>AesEncryptor</code>, giúp bảo vệ dữ liệu khách hàng/nhân sự ngay cả khi database bị rò rỉ."
+    </div>
+
+    <div class="action-guide">
+        <b>[Hành động]:</b> Chờ đủ 10 giây, Người 2 nhập mật khẩu chính xác của tài khoản Admin (<code>admin / Admin@123</code>) và đăng nhập thành công vào hệ thống.
+    </div>
+</div>
+
+<!-- Slide 5 -->
+<div class="slide-box">
+    <h2>SLIDE 5: DEMO NGHIỆP VỤ BÁN HÀNG & TRANSACTION (POS & Transaction Demo)</h2>
+    
+    <div class="action-guide">
+        <b>[Hành động]:</b> Người 2 click vào menu <b>"POS bán hàng"</b> trên sidebar. Chọn bàn số 2, click chọn một vài sản phẩm nước uống (ví dụ: Cà phê sữa đá, Bạc xỉu) rồi bấm nút <b>"Thanh toán"</b>.
+    </div>
+
+    <div class="speaker-2">
+        <b>[N2]:</b> "Đây là giao diện POS bán hàng của chúng em. Nhân viên có thể dễ dàng quản lý trạng thái các bàn (Trống/Đang có khách), chọn món nước từ danh mục thực đơn và tính tổng tiền hóa đơn tự động."
+    </div>
+
+    <div class="speaker-1">
+        <b>[N1]:</b> "Phía dưới tầng database, thao tác lưu hóa đơn bán hàng là một thao tác phức tạp, gồm nhiều bước: chèn thông tin hóa đơn tổng, chèn danh sách sản phẩm chi tiết hóa đơn, cập nhật trạng thái bàn và trừ số lượng nguyên vật liệu trong kho. 
+        <br><br>
+        Để đảm bảo tính toàn vẹn dữ liệu (ACID), chúng em đã triển khai thủ công cơ chế **Transaction với JDBC thuần**. Khi thực hiện thanh toán, chúng em tắt tự động commit: <code>connection.setAutoCommit(false)</code>. 
+        <br><br>
+        Nếu tất cả các bước chèn dữ liệu và cập nhật kho thành công, lệnh <code>connection.commit()</code> sẽ được gọi. Ngược lại, nếu bất kỳ bước nào xảy ra lỗi (ví dụ: nguyên liệu trong kho không đủ), hệ thống sẽ lập tức chạy lệnh <code>connection.rollback()</code> để trả dữ liệu về trạng thái ban đầu, ngăn chặn tình trạng hóa đơn bị lỗi nửa chừng."
+    </div>
+
+    <div class="tech-tip">
+        <b>[Gợi ý ghi điểm]:</b> Đây là điểm nhấn kỹ thuật rất lớn vì chứng minh được sinh viên hiểu sâu sắc về Transaction trong hệ cơ sở dữ liệu quan hệ khi viết JDBC thuần.
+    </div>
+</div>
+
+<!-- Slide 6 -->
+<div class="slide-box">
+    <h2>SLIDE 6: DEMO IMPORT/EXPORT CSV & KIỂM TRA ĐỊNH DẠNG LỖI (CSV Processing Demo)</h2>
+    
+    <div class="action-guide">
+        <b>[Hành động]:</b> Người 2 click chọn menu <b>"Công cụ CSV"</b> trên sidebar. Chọn thực thể "Thực đơn" (Menu Items), nhấn nút <b>"Nhập CSV"</b> và chọn file dữ liệu lỗi dòng để import.
+    </div>
+
+    <div class="speaker-2">
+        <b>[N2]:</b> "Chúng em cũng xây dựng tính năng Nhập/Xuất file CSV để tiện lợi cho việc quản lý danh sách lớn. Tuy nhiên, việc người dùng nhập sai định dạng file là rất phổ biến. 
+        <br><br>
+        Ở đây, em thực hiện import một file CSV bị lỗi cố ý ở dòng số 3. Quý thầy cô có thể thấy, giao diện lập tức đưa ra báo cáo chi tiết: <i>Dòng 3 lỗi: Cột giá trị price không hợp lệ...</i>. Các dòng khác đúng định dạng vẫn được import vào database bình thường."
+    </div>
+
+    <div class="speaker-1">
+        <b>[N1]:</b> "Phía Backend xử lý việc này bằng cách kiểm tra cấu trúc tiêu đề cột (header) trước. Khi lặp qua từng dòng của file CSV, chúng em đặt lệnh chèn dữ liệu vào trong khối <code>try-catch</code> độc lập. 
+        <br><br>
+        Dòng nào bị lỗi validate sẽ bị bắt ngoại lệ và ghi vào danh sách lỗi trả về client, các dòng tiếp theo vẫn được xử lý tiếp. Điều này giúp tối ưu hóa việc sửa đổi dữ liệu cho người quản trị mà không làm hỏng dữ liệu hệ thống."
+    </div>
+</div>
+
+<!-- Slide 7 -->
+<div class="slide-box">
+    <h2>SLIDE 7: THỐNG KÊ DASHBOARD & TỰ ĐỘNG KHÔI PHỤC MẠNG (Dashboard & Reconnect Demo)</h2>
+    
+    <div class="action-guide">
+        <b>[Hành động]:</b> Người 2 click chọn menu <b>"Dashboard"</b> trên sidebar.
+    </div>
+
+    <div class="speaker-2">
+        <b>[N2]:</b> "Màn hình Dashboard cung cấp cho người quản lý cái nhìn tổng quan về tình hình kinh doanh của quán theo thời gian thực: Doanh thu trong ngày, số đơn hàng hoàn thành, số bàn đang hoạt động, danh sách món bán chạy nhất và đặc biệt là biểu đồ đường <code>LineChart</code> trực quan hóa xu hướng doanh thu của quán."
+    </div>
+
+    <div class="action-guide">
+        <b>[Hành động]:</b> Người 1 tiến hành ngắt Server (Ví dụ: tắt docker-compose bằng lệnh cmd hoặc nhấn nút Stop Server). Người 2 click vào nút <b>"Làm mới"</b> trên giao diện Dashboard.
+    </div>
+
+    <div class="speaker-2">
+        <b>[N2]:</b> "Sau đây em xin demo tính năng nâng cao: **Tự động khôi phục kết nối (Auto-Reconnect)**. Khi Server đột ngột bị ngắt kết nối (ví dụ do sự cố mạng), nếu người dùng thao tác, giao diện JavaFX sẽ không bị treo đơ mà hiển thị thông báo lỗi thân thiện: <i>Đang thử kết nối lại...</i>"
+    </div>
+
+    <div class="action-guide">
+        <b>[Hành động]:</b> Người 1 khởi động lại Server. Màn hình của người 2 tự động kết nối thành công và tải lại dữ liệu Dashboard bình thường.
+    </div>
+
+    <div class="speaker-2">
+        <b>[N2]:</b> "Nhờ lớp <code>ReconnectStrategy</code> sử dụng cơ chế thử lại tăng dần khoảng thời gian chờ, Client có khả năng tự động khôi phục phiên kết nối ngay khi Server hoạt động trở lại mà người dùng không cần phải khởi động lại ứng dụng."
+    </div>
+</div>
+
+<!-- Slide 8 -->
+<div class="slide-box">
+    <h2>SLIDE 8: TỔNG KẾT & CÂU HỎI PHẢN BIỆN (Q&A)</h2>
+    
+    <div class="speaker-1">
+        <b>[N1]:</b> "Tóm lại, dự án BrewMaster của nhóm chúng em đã giải quyết trọn vẹn bài toán quản lý cửa hàng cafe theo mô hình Client/Server thông qua TCP Socket đa luồng. 
+        <br><br>
+        Ứng dụng đáp ứng đầy đủ các tiêu chuẩn bảo mật dữ liệu nhạy cảm (BCrypt, AES-GCM), tối ưu hóa trải nghiệm người dùng bằng cách xử lý bất đồng bộ phía Client và khôi phục kết nối tự động. 
+        <br><br>
+        Nhóm chúng em xin chân thành cảm ơn quý thầy cô trong Hội đồng đã dành thời gian lắng nghe. Chúng em rất mong nhận được những ý kiến đóng góp và câu hỏi phản biện từ thầy cô để hoàn thiện đồ án này hơn nữa. Nhóm em xin cảm ơn ạ!"
+    </div>
+
+    <div class="action-guide">
+        <b>[Hành động]:</b> Người 2 chiếu Slide Cảm ơn & Q&A. Hai bạn đứng nghiêm chỉnh sẵn sàng trả lời câu hỏi của Hội đồng.
+    </div>
+</div>
+
+</body>
+</html>

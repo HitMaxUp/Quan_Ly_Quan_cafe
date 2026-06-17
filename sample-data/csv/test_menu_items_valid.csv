@@ -1,0 +1,6 @@
+code,name,category,price,description,status
+CF101,Cà phê trứng Hà Nội,Cà phê,49000,Cà phê phin truyền thống với lớp kem trứng béo ngậy,ACTIVE
+CF102,Espresso Double,Cà phê,35000,Cà phê Ý pha máy đậm vị Arabica,ACTIVE
+TEA101,Trà Thạch Đào,Trà,45000,Trà đen kết hợp đào miếng và thạch giòn,ACTIVE
+MT101,Trà Sữa Thái Xanh,Trà Sữa,38000,Trà thái xanh thơm mát kèm trân châu trắng,ACTIVE
+BK101,Bánh Tiramisu Mini,Bánh ngọt,40000,Bánh ngọt chuẩn vị Ý thơm hương cà phê cacao,ACTIVE

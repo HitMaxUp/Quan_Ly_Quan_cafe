@@ -1,0 +1,5 @@
+code,name,category,price,description,status
+CF103,Cà phê Muối Huế,Cà phê,abc,Cà phê phin kết hợp lớp kem muối mặn béo,ACTIVE
+CF104,Cà phê Dừa Đá,Cà phê,39000,Cà phê sữa dừa đá xay thơm béo,INVALID_STATUS
+TEA102,Trà Chanh Dây Hạt Chia,Trà,32000,Trà chanh dây giải nhiệt mùa hè,ACTIVE
+MT102,Trà Sữa Trân Châu Hoàng Kim,Trà Sữa,-45000,Trà sữa béo ngậy vị sữa tươi caramel,ACTIVE

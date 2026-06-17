@@ -1,0 +1,11 @@
+code,name,category,price,description,status
+CF01,Cà Phê Đen Đá,Cà phê,29000,Cà phê đen pha phin đậm đà truyền thống,ACTIVE
+CF02,Cà Phê Sữa Đá,Cà phê,35000,Cà phê pha phin truyền thống kết hợp sữa đặc,ACTIVE
+CF03,Bạc Xỉu,Cà phê,39000,Nhiều sữa ít cà phê phù hợp cho người hảo ngọt,ACTIVE
+TEA01,Trà Đào Hạt Chia,Trà,45000,Trà đào thanh ngọt kết hợp hạt chia bổ dưỡng,ACTIVE
+TEA02,Trà Dâu Đông Vy,Trà,48000,Trà dâu tươi mát chua ngọt dễ chịu,ACTIVE
+TEA03,Trà Oolong Sen Vàng,Trà,55000,Trà oolong kem sữa kết hợp hạt sen bùi béo,ACTIVE
+MT01,Trà Sữa Truyền Thống,Trà Sữa,39000,Trà sữa đậm vị trà béo ngậy vị sữa,ACTIVE
+MT02,Trà Sữa Khoai Môn,Trà Sữa,45000,Trà sữa khoai môn màu sắc bắt mắt thơm béo,ACTIVE
+BK01,Croissant Bơ Tỏi,Bánh ngọt,35000,Bánh sừng bò ngập vị bơ tỏi thơm ngon,ACTIVE
+BK02,Tiramisu,Bánh ngọt,45000,Bánh ngọt chuẩn vị Ý mềm mịn thơm hương cà phê,ACTIVE

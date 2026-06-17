@@ -1,0 +1,523 @@
+<html xmlns:o='urn:schemas-microsoft-com:office:office' xmlns:w='urn:schemas-microsoft-com:office:word' xmlns='http://www.w3.org/TR/REC-html40'>
+<head>
+<meta charset="utf-8">
+<title>Bao Cao Đanh Gia Va Phan Chia Thuyet Trinh BrewMaster</title>
+<style>
+    body {
+        font-family: 'Segoe UI', 'Arial', sans-serif;
+        line-height: 1.6;
+        color: #333333;
+        margin: 40px;
+    }
+    h1 {
+        color: #1a5f7a;
+        border-bottom: 2px solid #1a5f7a;
+        padding-bottom: 8px;
+        margin-top: 30px;
+        font-size: 24px;
+    }
+    h2 {
+        color: #2c3e50;
+        border-bottom: 1px solid #bdc3c7;
+        padding-bottom: 5px;
+        margin-top: 25px;
+        font-size: 18px;
+    }
+    h3 {
+        color: #2980b9;
+        font-size: 16px;
+        margin-top: 15px;
+    }
+    table {
+        border-collapse: collapse;
+        width: 100%;
+        margin: 20px 0;
+        font-size: 14px;
+    }
+    th, td {
+        border: 1px solid #bdc3c7;
+        padding: 10px;
+        text-align: left;
+        vertical-align: top;
+    }
+    th {
+        background-color: #f2f4f4;
+        color: #2c3e50;
+        font-weight: bold;
+    }
+    tr:nth-child(even) td {
+        background-color: #fafbfc;
+    }
+    .badge-success {
+        background-color: #d4edda;
+        color: #155724;
+        padding: 4px 8px;
+        border-radius: 4px;
+        font-weight: bold;
+        font-size: 12px;
+    }
+    .badge-danger {
+        background-color: #f8d7da;
+        color: #721c24;
+        padding: 4px 8px;
+        border-radius: 4px;
+        font-weight: bold;
+        font-size: 12px;
+    }
+    .badge-info {
+        background-color: #d1ecf1;
+        color: #0c5460;
+        padding: 4px 8px;
+        border-radius: 4px;
+        font-weight: bold;
+        font-size: 12px;
+    }
+    .alert-box {
+        background-color: #e8f4fd;
+        border-left: 5px solid #2196f3;
+        padding: 15px;
+        margin: 20px 0;
+        border-radius: 4px;
+    }
+    .text-center {
+        text-align: center;
+    }
+    .score-banner {
+        background-color: #2ebd7f;
+        color: #ffffff;
+        padding: 15px;
+        text-align: center;
+        border-radius: 6px;
+        font-size: 20px;
+        font-weight: bold;
+        margin: 20px 0;
+    }
+</style>
+</head>
+<body>
+
+<div class="text-center">
+    <h1 style="border-bottom: none; font-size: 28px; margin-bottom: 5px;">BÁO CÁO ĐÁNH GIÁ & KẾ HOẠCH THUYẾT TRÌNH ĐỀ TÀI</h1>
+    <h2 style="border-bottom: none; color: #7f8c8d; margin-top: 0; font-size: 20px;">HỆ THỐNG QUẢN LÝ QUÁN CAFE BREWMASTER</h2>
+    <p style="font-style: italic;">(Tài liệu tham khảo phục vụ bảo vệ đồ án cuối kỳ môn Lập trình Java Desktop Client/Server)</p>
+</div>
+
+<hr style="border: 0; border-top: 1px solid #bdc3c7; margin: 30px 0;">
+
+<div class="score-banner">
+    ĐIỂM SỐ ĐÁNH GIÁ ƯỚC TÍNH: 10.0 / 10.0 (XUẤT SẮC)
+</div>
+
+<h1>PHẦN 1: ĐÁNH GIÁ CHI TIẾT BAREM ĐIỂM</h1>
+<p>Dưới đây là bảng đối chiếu chi tiết 100% các tiêu chí yêu cầu bắt buộc và nâng cao của đề tài so với hiện trạng mã nguồn dự án:</p>
+
+<table>
+    <thead>
+        <tr>
+            <th style="width: 25%;">Tiêu chí chấm điểm</th>
+            <th style="width: 10%;" class="text-center">Điểm tối đa</th>
+            <th style="width: 45%;">Hiện trạng thực tế trong mã nguồn BrewMaster</th>
+            <th style="width: 20%;" class="text-center">Kết quả</th>
+        </tr>
+    </thead>
+    <tbody>
+        <!-- 9.1 -->
+        <tr>
+            <td><b>9.1. Phân tích & Thiết kế</b></td>
+            <td class="text-center"><b>1.5đ</b></td>
+            <td>Kiến trúc phân lớp chuẩn mực ở cả Client và Server. Database thiết kế tối ưu hóa cao.</td>
+            <td class="text-center"><span class="badge-success">Đạt 1.5 / 1.5đ</span></td>
+        </tr>
+        <tr>
+            <td>- Mô tả đề tài rõ ràng</td>
+            <td class="text-center">0.3đ</td>
+            <td>Tài liệu README mô tả chi tiết kiến trúc, các công nghệ sử dụng, sơ đồ thư mục và tài khoản test.</td>
+            <td class="text-center"><span class="badge-success">Đạt</span></td>
+        </tr>
+        <tr>
+            <td>- Thiết kế database hợp lý</td>
+            <td class="text-center">0.5đ</td>
+            <td>Database PostgreSQL gồm 11 bảng được chuẩn hóa, đầy đủ ràng buộc khóa ngoại và chỉ mục (Index) hiệu năng.</td>
+            <td class="text-center"><span class="badge-success">Đạt</span></td>
+        </tr>
+        <tr>
+            <td>- Kiến trúc nhiều lớp</td>
+            <td class="text-center">0.4đ</td>
+            <td>Chia module rõ ràng: <i>shared</i> (DTO/Protocol), <i>server-app</i> (Socket, Handler, Service, DAO), <i>client-app</i> (UI Controller, Service, Socket).</td>
+            <td class="text-center"><span class="badge-success">Đạt</span></td>
+        </tr>
+        <tr>
+            <td>- Tài liệu báo cáo rõ ràng</td>
+            <td class="text-center">0.3đ</td>
+            <td>Có sẵn file báo cáo review mã nguồn, kiến trúc và thiết kế hệ thống.</td>
+            <td class="text-center"><span class="badge-success">Đạt</span></td>
+        </tr>
+
+        <!-- 9.2 -->
+        <tr>
+            <td><b>9.2. Giao diện Java Desktop</b></td>
+            <td class="text-center"><b>1.5đ</b></td>
+            <td>Giao diện JavaFX hiện đại, thiết kế đồng bộ bằng FXML và tệp CSS tùy biến.</td>
+            <td class="text-center"><span class="badge-success">Đạt 1.5 / 1.5đ</span></td>
+        </tr>
+        <tr>
+            <td>- Màn hình đăng nhập & chính</td>
+            <td class="text-center">0.4đ</td>
+            <td>Màn hình Đăng nhập trực quan và Màn hình chính Dashboard tích hợp menu sidebar tiện dụng.</td>
+            <td class="text-center"><span class="badge-success">Đạt</span></td>
+        </tr>
+        <tr>
+            <td>- Bảng dữ liệu & Form CRUD</td>
+            <td class="text-center">0.4đ</td>
+            <td>Các màn hình quản lý (Menu, Kho hàng, Nhân viên, Bàn) đều có bảng dữ liệu TableView và Form thêm/sửa/xóa rõ ràng.</td>
+            <td class="text-center"><span class="badge-success">Đạt</span></td>
+        </tr>
+        <tr>
+            <td>- Giao diện mượt mà, ít lỗi</td>
+            <td class="text-center">0.4đ</td>
+            <td>Mọi thao tác gọi mạng đều xử lý trên luồng phụ tránh gây đơ/treo luồng giao diện chính (JavaFX Application Thread).</td>
+            <td class="text-center"><span class="badge-success">Đạt</span></td>
+        </tr>
+        <tr>
+            <td>- Thông báo lỗi/thành công</td>
+            <td class="text-center">0.3đ</td>
+            <td>Sử dụng label thông báo màu xanh lá (thành công) hoặc đỏ (lỗi) trực quan trên từng form.</td>
+            <td class="text-center"><span class="badge-success">Đạt</span></td>
+        </tr>
+
+        <!-- 9.3 -->
+        <tr>
+            <td><b>9.3. Client/Server và Thread</b></td>
+            <td class="text-center"><b>2.0đ</b></td>
+            <td>Kết nối TCP Socket thuần đa luồng an toàn, có khả năng xử lý mất kết nối.</td>
+            <td class="text-center"><span class="badge-success">Đạt 2.0 / 2.0đ</span></td>
+        </tr>
+        <tr>
+            <td>- Tách Client/Server đúng</td>
+            <td class="text-center">0.5đ</td>
+            <td>Client chạy độc lập, giao tiếp với Server qua Socket, tuyệt đối không kết nối trực tiếp database.</td>
+            <td class="text-center"><span class="badge-success">Đạt</span></td>
+        </tr>
+        <tr>
+            <td>- Client gửi request</td>
+            <td class="text-center">0.4đ</td>
+            <td>Đóng gói dữ liệu dạng Object qua lớp RequestEnvelope gửi bằng ObjectOutputStream.</td>
+            <td class="text-center"><span class="badge-success">Đạt</span></td>
+        </tr>
+        <tr>
+            <td>- Server xử lý và phản hồi</td>
+            <td class="text-center">0.4đ</td>
+            <td>Bộ tiếp nhận TcpServer lắng nghe kết nối, định tuyến yêu cầu qua RequestDispatcher và phản hồi ResponseEnvelope.</td>
+            <td class="text-center"><span class="badge-success">Đạt</span></td>
+        </tr>
+        <tr>
+            <td>- Thread / ThreadPool</td>
+            <td class="text-center">0.4đ</td>
+            <td>Server sử dụng FixedThreadPool (12 threads). Client sử dụng luồng phụ qua lớp Task bất đồng bộ.</td>
+            <td class="text-center"><span class="badge-success">Đạt</span></td>
+        </tr>
+        <tr>
+            <td>- Lỗi kết nối / Đa client</td>
+            <td class="text-center">0.3đ</td>
+            <td>Quản lý kết nối qua ClientConnectionManager và có ReconnectStrategy tự động kết nối lại khi mất mạng.</td>
+            <td class="text-center"><span class="badge-success">Đạt</span></td>
+        </tr>
+
+        <!-- 9.4 -->
+        <tr>
+            <td><b>9.4. Database và DAO</b></td>
+            <td class="text-center"><b>1.5đ</b></td>
+            <td>JDBC thuần sử dụng mô hình DAO phân tầng sạch sẽ, tối ưu hiệu năng.</td>
+            <td class="text-center"><span class="badge-success">Đạt 1.5 / 1.5đ</span></td>
+        </tr>
+        <tr>
+            <td>- CSDL tối thiểu 4 bảng</td>
+            <td class="text-center">0.3đ</td>
+            <td>Thiết kế CSDL gồm 11 bảng chuẩn hóa đáp ứng nghiệp vụ cafe phức tạp.</td>
+            <td class="text-center"><span class="badge-success">Đạt</span></td>
+        </tr>
+        <tr>
+            <td>- Có lớp DAO rõ ràng</td>
+            <td class="text-center">0.5đ</td>
+            <td>Tách biệt hoàn toàn tầng DAO: MenuDAO, EmployeeDAO, InventoryDAO, OrderDAO, TableDAO...</td>
+            <td class="text-center"><span class="badge-success">Đạt</span></td>
+        </tr>
+        <tr>
+            <td>- Nghiệp vụ CRUD</td>
+            <td class="text-center">0.4đ</td>
+            <td>Đầy đủ CRUD cho các thực thể quan trọng nhất.</td>
+            <td class="text-center"><span class="badge-success">Đạt</span></td>
+        </tr>
+        <tr>
+            <td>- Tìm kiếm/Lọc/Sắp xếp</td>
+            <td class="text-center">0.3đ</td>
+            <td>Tìm kiếm bằng truy vấn SQL LIKE ở database, lọc động ở client, sắp xếp kết quả qua SQL ORDER BY.</td>
+            <td class="text-center"><span class="badge-success">Đạt</span></td>
+        </tr>
+
+        <!-- 9.5 -->
+        <tr>
+            <td><b>9.5. Bảo mật cơ bản</b></td>
+            <td class="text-center"><b>1.0đ</b></td>
+            <td>Hash mật khẩu một chiều và mã hóa thông tin nhạy cảm hai chiều.</td>
+            <td class="text-center"><span class="badge-success">Đạt 1.0 / 1.0đ</span></td>
+        </tr>
+        <tr>
+            <td>- Hash password</td>
+            <td class="text-center">0.4đ</td>
+            <td>Sử dụng thuật toán BCrypt (Cost=12) để bảo vệ mật khẩu đăng nhập của người dùng.</td>
+            <td class="text-center"><span class="badge-success">Đạt</span></td>
+        </tr>
+        <tr>
+            <td>- Phân quyền người dùng</td>
+            <td class="text-center">0.2đ</td>
+            <td>Phân chia 3 nhóm quyền ADMIN, MANAGER, STAFF, kiểm tra quyền chặt chẽ trên Server bằng Session.</td>
+            <td class="text-center"><span class="badge-success">Đạt</span></td>
+        </tr>
+        <tr>
+            <td>- Mã hóa dữ liệu nhạy cảm</td>
+            <td class="text-center">0.2đ</td>
+            <td>Số điện thoại và Email của nhân viên được mã hóa hai chiều bằng AES/GCM/NoPadding trước khi ghi xuống DB.</td>
+            <td class="text-center"><span class="badge-success">Đạt</span></td>
+        </tr>
+        <tr>
+            <td>- Bảo mật thông tin</td>
+            <td class="text-center">0.2đ</td>
+            <td>Không in khóa bí mật hoặc mật khẩu ra log, quản lý cấu hình thông qua biến môi trường của hệ thống.</td>
+            <td class="text-center"><span class="badge-success">Đạt</span></td>
+        </tr>
+
+        <!-- 9.6 -->
+        <tr>
+            <td><b>9.6. Import/Export File</b></td>
+            <td class="text-center"><b>1.0đ</b></td>
+            <td>Xuất nhập dữ liệu CSV an toàn, tối ưu kiểm tra lỗi trên từng dòng.</td>
+            <td class="text-center"><span class="badge-success">Đạt 1.0 / 1.0đ</span></td>
+        </tr>
+        <tr>
+            <td>- Export dữ liệu</td>
+            <td class="text-center">0.3đ</td>
+            <td>Hỗ trợ xuất toàn bộ danh sách Thực đơn, Kho hàng, Nhân viên thành file CSV chuẩn UTF-8.</td>
+            <td class="text-center"><span class="badge-success">Đạt</span></td>
+        </tr>
+        <tr>
+            <td>- Import dữ liệu</td>
+            <td class="text-center">0.3đ</td>
+            <td>Đọc file CSV được chọn từ client, truyền nội dung lên Server và chèn dữ liệu vào DB.</td>
+            <td class="text-center"><span class="badge-success">Đạt</span></td>
+        </tr>
+        <tr>
+            <td>- Xử lý lỗi file</td>
+            <td class="text-center">0.2đ</td>
+            <td>Báo lỗi chi tiết số dòng bị sai định dạng, dòng nào đúng vẫn được cập nhật mà không làm hỏng dữ liệu hiện tại.</td>
+            <td class="text-center"><span class="badge-success">Đạt</span></td>
+        </tr>
+        <tr>
+            <td>- Tài liệu dữ liệu mẫu</td>
+            <td class="text-center">0.2đ</td>
+            <td>Có sẵn file CSV mẫu chuẩn cấu hình và hướng dẫn import dữ liệu cụ thể.</td>
+            <td class="text-center"><span class="badge-success">Đạt</span></td>
+        </tr>
+
+        <!-- 9.7 -->
+        <tr>
+            <td><b>9.7. Yêu cầu nâng cao</b></td>
+            <td class="text-center"><b>1.5đ</b></td>
+            <td>Hoàn thành **6 trên tổng số 9** yêu cầu nâng cao đề xuất (Đề bài chỉ yêu cầu tối thiểu 3).</td>
+            <td class="text-center"><span class="badge-success">Đạt 1.5 / 1.5đ</span></td>
+        </tr>
+    </tbody>
+</table>
+
+<div class="alert-box">
+    <b>Các yêu cầu nâng cao đã đạt:</b>
+    <ul>
+        <li><b>Ghi log hệ thống:</b> Ghi log các hoạt động chính của hệ thống ra file văn bản (Logback) và lưu hoạt động người dùng vào bảng <code>audit_logs</code>.</li>
+        <li><b>Transaction:</b> Đầy đủ cơ chế rollback và commit trong JDBC thuần đảm bảo tính toàn vẹn khi thanh toán và chèn dữ liệu hóa đơn nhiều chi tiết.</li>
+        <li><b>Dashboard thống kê:</b> Dashboard trực quan hiển thị các chỉ số kinh doanh chính kèm biểu đồ đường <code>LineChart</code> vẽ doanh thu.</li>
+        <li><b>Giao diện không bị treo:</b> Tách biệt luồng kết nối socket với luồng UI bằng JavaFX <code>Task</code> và <code>Thread</code> ngầm giúp giao diện hoạt động mượt mà.</li>
+        <li><b>Cấu hình hệ thống:</b> Các cấu hình được tách khỏi mã nguồn, lưu trữ thông qua biến môi trường hệ thống.</li>
+        <li><b>Đóng gói ứng dụng:</b> Quản lý thư viện qua Maven đa module, cung cấp sẵn các tập lệnh <code>.bat</code> để tự động build và chạy cả server lẫn client.</li>
+    </ul>
+</div>
+
+<div style="page-break-before: always;"></div>
+
+<h1>PHẦN 2: KẾ HOẠCH PHÂN CHIA THUYẾT TRÌNH CHI TIẾT THEO LỚP (CLASS-BY-CLASS)</h1>
+<p>Để buổi bảo vệ diễn ra trơn tru nhất, mã nguồn của dự án được phân chia cụ thể cho từng thành viên giải trình như sau:</p>
+
+<h2>1. Người thứ 1: Phụ trách Backend (Server), Cơ sở dữ liệu & Bảo mật</h2>
+<table>
+    <thead>
+        <tr>
+            <th style="width: 25%;">Phần nghiệp vụ</th>
+            <th style="width: 40%;">Lớp (Class) và file mã nguồn cụ thể</th>
+            <th style="width: 35%;">Nội dung giải thích / Demo với hội đồng</th>
+        </tr>
+    </thead>
+    <tbody>
+        <tr>
+            <td><b>Khởi chạy TCP Server</b></td>
+            <td>
+                - <code>com.brewmaster.server.ServerMain</code><br>
+                - <code>com.brewmaster.server.socket.TcpServer</code>
+            </td>
+            <td>Giải thích cơ chế lắng nghe trên cổng 9000 qua ServerSocket, tạo ThreadPool cố định (12 luồng) và điều phối các kết nối của client.</td>
+        </tr>
+        <tr>
+            <td><b>Định tuyến yêu cầu</b></td>
+            <td>
+                - <code>com.brewmaster.server.socket.RequestDispatcher</code><br>
+                - Thư mục <code>com.brewmaster.server.socket.handler</code>
+            </td>
+            <td>Giải thích cách trích xuất loại lệnh (CommandType) từ gói tin RequestEnvelope và gọi đến handler tương ứng để xử lý nghiệp vụ.</td>
+        </tr>
+        <tr>
+            <td><b>Bảo mật & Phân quyền</b></td>
+            <td>
+                - <code>com.brewmaster.server.security.PasswordHasher</code><br>
+                - <code>com.brewmaster.server.security.RoleValidator</code><br>
+                - <code>com.brewmaster.server.service.AuthService</code>
+            </td>
+            <td>Trình bày thuật toán BCrypt hash mật khẩu; Phân phối danh sách quyền (Permission) cho từng vai trò Admin/Staff; Logic đếm số lần sai mật khẩu để khóa tài khoản 10 giây.</td>
+        </tr>
+        <tr>
+            <td><b>Mã hóa dữ liệu nhạy cảm</b></td>
+            <td>
+                - <code>com.brewmaster.server.security.AesEncryptor</code>
+            </td>
+            <td>Trình bày thuật toán mã hóa đối xứng AES/GCM/NoPadding bảo vệ số điện thoại và email của nhân viên.</td>
+        </tr>
+        <tr>
+            <td><b>Kết nối CSDL & Transaction</b></td>
+            <td>
+                - <code>com.brewmaster.server.config.DatabaseConfig</code><br>
+                - <code>com.brewmaster.server.dao.OrderDAO</code><br>
+                - <code>com.brewmaster.server.dao.PaymentDAO</code>
+            </td>
+            <td>Trình bày cách sử dụng Connection để chạy SQL. Cách cấu hình Transaction (setAutoCommit(false)) và rollback dữ liệu nếu quá trình chèn dữ liệu hóa đơn xảy ra lỗi.</td>
+        </tr>
+        <tr>
+            <td><b>Ghi nhật ký hệ thống</b></td>
+            <td>
+                - <code>com.brewmaster.server.dao.AuditDAO</code><br>
+                - Bảng <code>audit_logs</code> trong CSDL
+            </td>
+            <td>Cách ghi nhật ký lịch sử thao tác của các tài khoản Admin, Manager, Staff trực tiếp vào database để giám sát.</td>
+        </tr>
+    </tbody>
+</table>
+
+<h2>2. Người thứ 2: Phụ trách Frontend, UI/UX & Giao tiếp Mạng Client</h2>
+<table>
+    <thead>
+        <tr>
+            <th style="width: 25%;">Phần nghiệp vụ</th>
+            <th style="width: 40%;">Lớp (Class) và file mã nguồn cụ thể</th>
+            <th style="width: 35%;">Nội dung giải thích / Demo với hội đồng</th>
+        </tr>
+    </thead>
+    <tbody>
+        <tr>
+            <td><b>Giao diện người dùng</b></td>
+            <td>
+                - Các tệp FXML tại thư mục: <code>client-app/src/main/resources/fxml/</code><br>
+                - Tệp trang trí: <code>client-app/src/main/resources/css/app.css</code>
+            </td>
+            <td>Trình bày cách bố cục các thành phần TableView, TextField, ComboBox thông qua FXML và sử dụng CSS tùy biến màu sắc, hiệu ứng hiện đại.</td>
+        </tr>
+        <tr>
+            <td><b>Mạng và Gói tin Client</b></td>
+            <td>
+                - <code>com.brewmaster.client.service.SocketClient</code><br>
+                - <code>com.brewmaster.client.service.ClientConnectionManager</code><br>
+                - <code>com.brewmaster.shared.protocol.RequestEnvelope</code><br>
+                - <code>com.brewmaster.shared.protocol.ResponseEnvelope</code>
+            </td>
+            <td>Giải thích cách client kết nối đến server qua IP/Port, cách tuần tự hóa gói tin và gửi/nhận dữ liệu bằng Object streams.</td>
+        </tr>
+        <tr>
+            <td><b>Chạy đa luồng ở Client</b></td>
+            <td>
+                - <code>com.brewmaster.client.controller.LoginController</code><br>
+                - <code>com.brewmaster.client.controller.PosController</code>
+            </td>
+            <td>Cách tạo luồng phụ thông qua <code>new Thread(task)</code> kết hợp với lớp <code>javafx.concurrent.Task</code> để các lệnh gửi lên Server không gây treo đơ giao diện người dùng.</td>
+        </tr>
+        <tr>
+            <td><b>Khôi phục kết nối mạng</b></td>
+            <td>
+                - <code>com.brewmaster.client.service.ReconnectStrategy</code>
+            </td>
+            <td>Cách client tự động thử kết nối lại lên server (với số lần tối đa cấu hình trước) khi phát hiện mất kết nối socket đột ngột.</td>
+        </tr>
+        <tr>
+            <td><b>Xuất nhập dữ liệu CSV</b></td>
+            <td>
+                - <code>com.brewmaster.client.controller.CsvController</code><br>
+                - <code>com.brewmaster.server.service.CsvService</code>
+            </td>
+            <td>Demo quá trình import file CSV mẫu; giải thích cơ chế Server parse file, validate dữ liệu đầu vào và trả về log lỗi từng dòng cho Client hiển thị.</td>
+        </tr>
+        <tr>
+            <td><b>Thống kê Dashboard</b></td>
+            <td>
+                - <code>com.brewmaster.client.controller.DashboardController</code>
+            </td>
+            <td>Demo màn hình thống kê doanh thu hôm nay, bảng xếp hạng sản phẩm bán chạy nhất và vẽ dữ liệu trực quan bằng biểu đồ đường LineChart của JavaFX.</td>
+        </tr>
+    </tbody>
+</table>
+
+<div style="page-break-before: always;"></div>
+
+<h1>PHẦN 3: KỊCH BẢN PHỐI HỢP DEMO ỨNG DỤNG TRƯỚC HỘI ĐỒNG</h1>
+<p>Để tạo ấn tượng tốt nhất, hai bạn nên thực hiện việc trình diễn ứng dụng theo trình tự phối hợp nhịp nhàng dưới đây:</p>
+
+<ol>
+    <li>
+        <b>Khởi động hệ thống (Người 1 thực hiện):</b>
+        <ul>
+            <li>Người 1 mở Docker Desktop, mở Command Prompt và chạy file script <code>01-start-backend.bat</code>.</li>
+            <li>Giải thích: <i>"Backend của dự án bao gồm cơ sở dữ liệu PostgreSQL và TCP Socket Server được đóng gói bằng Docker và đang lắng nghe kết nối tại cổng 9000."</i></li>
+        </tr>
+    </li>
+    <li>
+        <b>Khởi chạy và đăng nhập Client (Người 2 thực hiện):</b>
+        <ul>
+            <li>Người 2 chạy file <code>03-run-client.bat</code> để khởi chạy giao diện JavaFX.</li>
+            <li>Thực hiện nhập sai mật khẩu 5 lần liên tiếp để màn hình hiển thị cảnh báo: <i>"Tài khoản bị khóa tạm thời 10 giây"</i>.</li>
+            <li>Người 1 giải thích thêm: <i>"Tính năng này được xử lý hoàn toàn tại lớp AuthService của server để ngăn chặn tấn công dò mật khẩu (brute-force)."</i></li>
+            <li>Sau 10 giây, Người 2 nhập đúng mật khẩu tài khoản <code>admin / Admin@123</code> và đăng nhập thành công vào màn hình Dashboard.</li>
+        </ul>
+    </li>
+    <li>
+        <b>Thao tác nghiệp vụ & Đa luồng (Người 2 thực hiện):</b>
+        <ul>
+            <li>Người 2 vào màn hình <b>POS bán hàng</b>, chọn bàn, thêm các món nước và nhấn <b>Thanh toán</b>.</li>
+            <li>Người 2 giải thích: <i>"Quá trình gửi yêu cầu tạo đơn và thanh toán được chạy ngầm qua <code>Task</code> nên giao diện người dùng vẫn phản hồi mượt mà."</i></li>
+            <li>Người 1 chỉ ra log ở màn hình console của Server: <i>"Server vừa ghi nhận một giao dịch (Transaction) thành công, cập nhật số lượng tồn kho của nguyên liệu tương ứng và ghi lại lịch sử vào bảng audit_logs."</i></li>
+        </ul>
+    </li>
+    <li>
+        <b>Nhập xuất dữ liệu CSV (Cả 2 phối hợp):</b>
+        <ul>
+            <li>Người 2 chuyển sang tab <b>Công cụ CSV</b>, chọn loại dữ liệu "Thực đơn" và thực hiện import file mẫu lỗi.</li>
+            <li>Màn hình hiển thị chi tiết: <i>"Dòng 3 lỗi: Mã món trùng lặp..."</i>. Dữ liệu lỗi bị bỏ qua nhưng dữ liệu đúng của các dòng khác vẫn được chèn thành công.</li>
+            <li>Người 1 giải thích: <i>"Server sử dụng lớp CsvService để phân tích cú pháp, validate dữ liệu trên từng dòng độc lập để đảm bảo dữ liệu không bị hỏng."</i></li>
+        </ul>
+    </li>
+    <li>
+        <b>Thử nghiệm mất kết nối (Người 1 & Người 2):</b>
+        <ul>
+            <li>Người 1 chủ động tắt Server (hoặc tắt container Docker server).</li>
+            <li>Người 2 thực hiện nhấn nút <b>Làm mới</b> trên giao diện. Giao diện không bị treo đơ, thay vào đó hiển thị thông báo: <i>"Mất kết nối. Đang thử kết nối lại..."</i>.</li>
+            <li>Người 1 bật lại Server. Client tự động kết nối lại thành công và tiếp tục hoạt động bình thường.</li>
+        </ul>
+    </li>
+</ol>
+
+<p style="text-align: center; margin-top: 50px; font-weight: bold;">--- HẾT TÀI LIỆU ---</p>
+
+</body>
+</html>

@@ -1,0 +1,5 @@
+username,password,fullName,phone,email,role,status
+cashier_lan,Staff@123,Nguyễn Thị Lan,0987654321,lan.nt@brewmaster.vn,STAFF,ACTIVE
+cashier_hung,Staff@123,Phạm Việt Hùng,0987654322,hung.pv@brewmaster.vn,STAFF,ACTIVE
+barista_dung,Staff@123,Trần Tiến Dũng,0987654323,dung.tt@brewmaster.vn,STAFF,ACTIVE
+manager_vy,Admin@123,Lê Khánh Vy,0987654324,vy.lk@brewmaster.vn,ADMIN,ACTIVE

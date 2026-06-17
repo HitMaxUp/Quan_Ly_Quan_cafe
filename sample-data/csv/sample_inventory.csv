@@ -1,0 +1,11 @@
+name,unit,quantityOnHand,lowStockThreshold,status
+Hạt Cà Phê Robusta,g,10000,2000,ACTIVE
+Hạt Cà Phê Arabica,g,5000,1000,ACTIVE
+Sữa Đặc Ngôi Sao Phương Nam,ml,15000,3000,ACTIVE
+Sữa Tươi TH True Milk,ml,20000,5000,ACTIVE
+Trà Đen Phúc Long,g,3000,500,ACTIVE
+Đường Cát Trắng,g,8000,2000,ACTIVE
+Siro Đào Monin,ml,3000,800,ACTIVE
+Bột Matcha Uji,g,1500,300,ACTIVE
+Trân Châu Đen Caramel,g,6000,1500,ACTIVE
+Bột Kem Béo,g,5000,1000,ACTIVE

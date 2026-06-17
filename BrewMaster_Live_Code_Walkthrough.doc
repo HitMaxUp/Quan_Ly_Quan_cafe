@@ -1,0 +1,262 @@
+<html xmlns:o='urn:schemas-microsoft-com:office:office' xmlns:w='urn:schemas-microsoft-com:office:word' xmlns='http://www.w3.org/TR/REC-html40'>
+<head>
+<meta charset="utf-8">
+<title>Huong Dan Demo Ket Hop Giai Thich Code BrewMaster</title>
+<style>
+    body {
+        font-family: 'Segoe UI', 'Arial', sans-serif;
+        line-height: 1.6;
+        color: #333333;
+        margin: 40px;
+    }
+    h1 {
+        color: #1a5f7a;
+        border-bottom: 2px solid #1a5f7a;
+        padding-bottom: 8px;
+        margin-top: 30px;
+        font-size: 22px;
+    }
+    h2 {
+        color: #2c3e50;
+        border-bottom: 1px solid #bdc3c7;
+        padding-bottom: 5px;
+        margin-top: 25px;
+        font-size: 16px;
+    }
+    .demo-step {
+        background-color: #f8f9f9;
+        border: 1px solid #d5dbdb;
+        padding: 20px;
+        margin: 25px 0;
+        border-radius: 6px;
+    }
+    .ui-action {
+        background-color: #ebf5fb;
+        border-left: 5px solid #3498db;
+        padding: 10px;
+        margin-bottom: 15px;
+        font-weight: bold;
+        color: #2980b9;
+    }
+    .code-action {
+        background-color: #fdf2e9;
+        border-left: 5px solid #e67e22;
+        padding: 10px;
+        margin-bottom: 15px;
+        font-weight: bold;
+        color: #d35400;
+    }
+    .speak-script {
+        background-color: #f4f6f7;
+        border-left: 5px solid #7f8c8d;
+        padding: 15px;
+        margin-top: 10px;
+        font-style: italic;
+    }
+    .code-symbol {
+        font-family: 'Consolas', 'Courier New', monospace;
+        color: #c7254e;
+        background-color: #f9f2f4;
+        padding: 2px 4px;
+        border-radius: 4px;
+    }
+</style>
+</head>
+<body>
+
+<div class="text-center" style="text-align: center;">
+    <h1 style="border-bottom: none; font-size: 26px; margin-bottom: 5px;">HƯỚNG DẪN DEMO TƯƠNG TÁC KẾT HỢP GIẢI THÍCH CODE</h1>
+    <h2 style="border-bottom: none; color: #7f8c8d; margin-top: 0; font-size: 18px;">DỰ ÁN QUẢN LÝ QUÁN CAFE BREWMASTER</h2>
+    <p style="font-style: italic;">(Kịch bản giúp bạn vừa thao tác phần mềm, vừa mở IDE để thuyết trình code tương ứng cho Hội đồng chấm thi)</p>
+</div>
+
+<hr style="border: 0; border-top: 1px solid #bdc3c7; margin: 25px 0;">
+
+<!-- BUOC 1 -->
+<div class="demo-step">
+    <h1>BƯỚC 1: MÀN HÌNH ĐĂNG NHẬP & BẢO MẬT HỆ THỐNG</h1>
+    
+    <div class="ui-action">
+        🖥️ Thao tác trên giao diện:
+        <br>
+        1. Mở màn hình Đăng nhập (chưa đăng nhập vội).
+        <br>
+        2. Nhập sai mật khẩu liên tiếp 5 lần để hiển thị thông báo khóa tài khoản tạm thời 10 giây.
+    </div>
+
+    <div class="code-action">
+        💻 Code cần mở sẵn trong IDE (IntelliJ / Eclipse):
+        <br>
+        1. <span class="code-symbol">LoginController.java</span> (Client-app)
+        <br>
+        2. <span class="code-symbol">AuthService.java</span> (Server-app)
+        <br>
+        3. <span class="code-symbol">PasswordHasher.java</span> (Server-app)
+    </div>
+
+    <div class="speak-script">
+        🗣️ <b>Lời thoại thuyết trình:</b>
+        <br><br>
+        "Kính thưa thầy cô, đầu tiên khi ứng dụng khởi chạy, giao diện đăng nhập được hiển thị thông qua lớp FXML và được điều khiển bởi lớp <b>[Mở LoginController.java]</b>. 
+        <br><br>
+        Khi em nhấn nút đăng nhập, hệ thống sẽ thực hiện cuộc gọi Socket gửi gói tin yêu cầu đến Server thông qua một luồng ngầm chạy bất đồng bộ để tránh bị đơ giao diện.
+        <br><br>
+        Tại phía Server <b>[Mở AuthService.java]</b>, phương thức <code>login(LoginRequest request)</code> sẽ tiếp nhận xử lý. Tại đây, chúng em thực hiện kiểm tra bảo mật ở mức cao:
+        <br><br>
+        Thứ nhất, mật khẩu của người dùng được kiểm tra bằng cách băm mật khẩu họ vừa nhập và so sánh với mật khẩu băm đã lưu trong database thông qua lớp <b>[Mở PasswordHasher.java]</b> sử dụng thuật toán băm một chiều <b>BCrypt</b>. 
+        <br><br>
+        Thứ hai, để chống dò mật khẩu (brute-force), chúng em có cơ chế khóa tạm thời. Thầy cô có thể thấy ở dòng 67-78 trong <code>AuthService</code>, khi phát hiện đăng nhập sai quá 5 lần (<code>MAX_FAILED_LOGIN_ATTEMPTS = 5</code>), Server sẽ tự động cập nhật thời gian khóa vào DB. Nếu người dùng tiếp tục gửi yêu cầu đăng nhập trong vòng 10 giây này, Server sẽ lập tức từ chối và báo lỗi khóa tài khoản."
+    </div>
+</div>
+
+<!-- BUOC 2 -->
+<div class="demo-step">
+    <h1>BƯỚC 2: TRANG DASHBOARD & XỬ LÝ ĐA LUỒNG CLIENT</h1>
+    
+    <div class="ui-action">
+        🖥️ Thao tác trên giao diện:
+        <br>
+        1. Nhập mật khẩu đúng (<code>admin / Admin@123</code>) để đăng nhập thành công vào trang chủ Dashboard.
+        <br>
+        2. Nhấn nút <b>"Làm mới" (Refresh)</b> để tải dữ liệu thống kê doanh thu và món ăn bán chạy nhất.
+    </div>
+
+    <div class="code-action">
+        💻 Code cần mở sẵn trong IDE (IntelliJ / Eclipse):
+        <br>
+        1. <span class="code-symbol">DashboardController.java</span> (Client-app)
+        <br>
+        2. <span class="code-symbol">DashboardService.java</span> (Server-app)
+    </div>
+
+    <div class="speak-script">
+        🗣️ <b>Lời thoại thuyết trình:</b>
+        <br><br>
+        "Sau khi đăng nhập thành công, hệ thống chuyển sang màn hình chính Dashboard. Màn hình này được điều khiển bởi lớp <b>[Mở DashboardController.java]</b>. 
+        <br><br>
+        Để load dữ liệu thống kê doanh thu hôm nay và danh sách sản phẩm bán chạy, chúng em sử dụng một luồng ngầm riêng. Thầy cô có thể quan sát ở dòng 242-246, chúng em khởi tạo một Thread phụ độc lập: 
+        <br>
+        <code>Thread thread = new Thread(task, "dashboard-client-task");</code>
+        <br>
+        Luồng này sẽ thực hiện gửi yêu cầu lấy dữ liệu thống kê lên Server mà không làm treo luồng vẽ giao diện chính của JavaFX.
+        <br><br>
+        Phía Server <b>[Mở DashboardService.java]</b> tiếp nhận và xử lý. Tại phương thức <code>getRevenueTrend()</code>, Server chạy truy vấn SQL để lấy dữ liệu bán hàng nhóm theo ngày và vẽ trực quan lên biểu đồ đường <code>LineChart</code> trên giao diện của Client."
+    </div>
+</div>
+
+<!-- BUOC 3 -->
+<div class="demo-step">
+    <h1>BƯỚC 3: POS BÁN HÀNG & GIAO DỊCH DATABASE (JDBC Transaction)</h1>
+    
+    <div class="ui-action">
+        🖥️ Thao tác trên giao diện:
+        <br>
+        1. Click vào menu <b>"POS bán hàng"</b> trên sidebar.
+        <br>
+        2. Chọn bàn số 2. Chọn một vài món nước uống (như Cà phê sữa đá, Bạc xỉu) và bấm nút <b>"Thanh toán"</b>.
+    </div>
+
+    <div class="code-action">
+        💻 Code cần mở sẵn trong IDE (IntelliJ / Eclipse):
+        <br>
+        1. <span class="code-symbol">PosController.java</span> (Client-app)
+        <br>
+        2. <span class="code-symbol">OrderDAO.java</span> (Server-app)
+    </div>
+
+    <div class="speak-script">
+        🗣️ <b>Lời thoại thuyết trình:</b>
+        <br><br>
+        "Đây là phân hệ POS bán hàng của quán, được điều khiển bởi lớp <b>[Mở PosController.java]</b>. Nhân viên có thể thực hiện chọn món nước, quản lý giỏ hàng và thanh toán. 
+        <br><br>
+        Khi nhấn nút thanh toán, một yêu cầu tạo đơn hàng chứa danh sách món nước được gửi lên Server. Việc tạo một hóa đơn bán hàng là một quy trình gồm nhiều bước truy xuất cơ sở dữ liệu phức tạp. Để đảm bảo tính toàn vẹn của dữ liệu, chúng em đã triển khai cơ chế **Transaction thủ công** ở tầng DAO.
+        <br><br>
+        Thầy cô có thể quan sát lớp <b>[Mở OrderDAO.java]</b> tại phương thức <code>create(...)</code>:
+        <br>
+        Trước tiên, chúng em tắt chế độ tự động commit bằng lệnh: <code>connection.setAutoCommit(false);</code>.
+        <br>
+        Sau đó, chúng em thực hiện chèn dữ liệu hóa đơn tổng (lớp <code>insertOrder</code>), rồi chèn danh sách chi tiết các món nước của hóa đơn (lớp <code>insertOrMergeOrderItems</code>), và cập nhật trạng thái bàn.
+        <br><br>
+        Nếu tất cả các thao tác trên diễn ra thành công mà không gặp bất kỳ lỗi xung đột dữ liệu hay lỗi hệ thống nào, Server mới chính thức lưu dữ liệu xuống database bằng lệnh <code>connection.commit()</code> ở dòng 132.
+        <br><br>
+        Trong trường hợp gặp lỗi ở bất kỳ bước nào (bị bắt ở khối catch), Server sẽ ngay lập tức thực hiện <code>connection.rollback()</code> ở dòng 138 để hủy bỏ toàn bộ quá trình chèn dữ liệu dở dang trước đó, đảm bảo cơ sở dữ liệu không bao giờ bị sai lệch trạng thái."
+    </div>
+</div>
+
+<!-- BUOC 4 -->
+<div class="demo-step">
+    <h1>BƯỚC 4: QUẢN LÝ NHÂN VIÊN & MÃ HÓA AES-GCM</h1>
+    
+    <div class="ui-action">
+        🖥️ Thao tác trên giao diện:
+        <br>
+        1. Click chọn menu <b>"Nhân viên"</b> trên sidebar.
+        <br>
+        2. Thực hiện thêm mới một nhân viên mẫu và nhập Số điện thoại, Email.
+    </div>
+
+    <div class="code-action">
+        💻 Code cần mở sẵn trong IDE (IntelliJ / Eclipse):
+        <br>
+        1. <span class="code-symbol">EmployeeController.java</span> (Client-app)
+        <br>
+        2. <span class="code-symbol">AesEncryptor.java</span> (Server-app)
+        <br>
+        3. <span class="code-symbol">EmployeeService.java</span> (Server-app)
+    </div>
+
+    <div class="speak-script">
+        🗣️ <b>Lời thoại thuyết trình:</b>
+        <br><br>
+        "Đây là giao diện quản lý nhân sự, được điều phối bởi lớp <b>[Mở EmployeeController.java]</b>. Màn hình này cho phép Admin thêm, sửa, xóa thông tin và cấp quyền đăng nhập cho nhân viên.
+        <br><br>
+        Để tuân thủ các nguyên tắc bảo mật và quyền riêng tư thông tin, dữ liệu nhạy cảm của nhân viên bao gồm số điện thoại và địa chỉ email không được lưu trữ dưới dạng văn bản thường (plain text) trong database.
+        <br><br>
+        Chúng em sử dụng lớp utility <b>[Mở AesEncryptor.java]</b> để thực hiện mã hóa. Chúng em sử dụng thuật toán mã hóa đối xứng mạnh **AES/GCM/NoPadding** với độ dài khóa 256-bit được tạo ra từ khóa bí mật đặt trong file cấu hình hệ thống.
+        <br><br>
+        Thầy cô có thể thấy trong lớp <b>[Mở EmployeeService.java]</b> ở các dòng 37-38: trước khi chuyển dữ liệu cho DAO ghi vào DB, hệ thống gọi phương thức <code>aesEncryptor.encryptNullable(...)</code> để mã hóa số điện thoại và email. Ngược lại, khi tải dữ liệu từ DB lên để hiển thị lên bảng giao diện cho người dùng, ở các dòng 169-170, Server sẽ gọi hàm <code>decryptNullable(...)</code> để giải mã trở lại."
+    </div>
+</div>
+
+<!-- BUOC 5 -->
+<div class="demo-step">
+    <h1>BƯỚC 5: CÔNG CỤ CSV & ĐỘC LẬP LỖI TỪNG DÒNG (CSV Import Validation)</h1>
+    
+    <div class="ui-action">
+        🖥️ Thao tác trên giao diện:
+        <br>
+        1. Click chọn menu <b>"Công cụ CSV"</b> trên sidebar.
+        <br>
+        2. Chọn nhập file CSV "Thực đơn". Chọn file CSV mẫu có chứa dòng lỗi để import.
+        <br>
+        3. Hệ thống hiển thị hộp thoại báo cáo nhập xong nhưng ghi chú chi tiết dòng bị lỗi.
+    </div>
+
+    <div class="code-action">
+        💻 Code cần mở sẵn trong IDE (IntelliJ / Eclipse):
+        <br>
+        1. <span class="code-symbol">CsvController.java</span> (Client-app)
+        <br>
+        2. <span class="code-symbol">CsvService.java</span> (Server-app)
+    </div>
+
+    <div class="speak-script">
+        🗣️ <b>Lời thoại thuyết trình:</b>
+        <br><br>
+        "Cuối cùng là phân hệ Nhập xuất dữ liệu CSV, được quản lý bởi lớp <b>[Mở CsvController.java]</b> ở client để người dùng chọn tệp. 
+        <br><br>
+        Khi client tải file lên, nội dung tệp CSV sẽ được gửi lên Server để xử lý bằng lớp <b>[Mở CsvService.java]</b>.
+        <br><br>
+        Tại phương thức <code>importCsv(...)</code> từ dòng 49, Server thực hiện các bước kiểm tra dữ liệu chặt chẽ:
+        <br>
+        - Dòng 61: Validate cấu trúc tiêu đề (Header) của file để đảm bảo người dùng chọn đúng loại file import.<br>
+        - Dòng 65-76: Server lặp qua từng dòng của file CSV. Để đảm bảo một dòng dữ liệu lỗi không làm ảnh hưởng đến quá trình xử lý của toàn bộ file, chúng em đặt dòng lệnh import của từng dòng <code>importRow(...)</code> vào trong khối <code>try-catch</code> riêng biệt.
+        <br><br>
+        Nếu một dòng bị sai định dạng dữ liệu (ví dụ: giá tiền bị âm hoặc định dạng chữ thay vì số), Server sẽ bắt ngoại lệ, ghi nhận số dòng bị lỗi kèm nguyên nhân cụ thể để trả về hiển thị cho client, trong khi các dòng đúng định dạng khác vẫn được chèn thành công vào database mà không bị mất dữ liệu."
+    </div>
+</div>
+
+<p style="text-align: center; margin-top: 50px; font-weight: bold;">--- HẾT HƯỚNG DẪN WALKTHROUGH ---</p>
+
+</body>
+</html>
